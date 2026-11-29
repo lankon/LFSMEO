@@ -12,9 +12,6 @@ namespace DeviceCore
     {
         void UpdateParmeter();
         void SaveCameraParameter();
-        void BindingDisplayEvent();
-        void SwitchToCameraDisplay(int ccd);
-        void DockDisplayToPanel(object container);
         //int Connect();
         //int StartGrabbing(string id);
         //int StopGrabbing(string id);

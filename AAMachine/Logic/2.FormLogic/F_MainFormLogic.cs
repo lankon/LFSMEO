@@ -58,7 +58,7 @@ namespace AAMachine.Logic
             ProbeTesterMachine.CCD.LoadCameraConfig();
             ProbeTesterMachine.CCD.BindingCamera();
             IF_CameraSetting f_CameraSetting = ServiceProvider.GetRequiredService<IF_CameraSetting>();
-            f_CameraSetting.BindingDisplayEvent();
+            //f_CameraSetting.BindingDisplayEvent();
         }
         #endregion
 
