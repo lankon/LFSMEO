@@ -61,7 +61,10 @@ namespace Device_PCIS_DASK
                     short res = DASK64.GetCardType(i, out ushort _card);
 
                     if(_card == pCI_Parm.CardType && (card >= 0 && card < 65000))
+                    {
                         initial_success = true;
+                        short result = DASK64.EDO_9111_Config(card, DASK64.P9111_EDO_OUT_EDO);
+                    }
                 }
             }
             catch
@@ -124,6 +127,11 @@ namespace Device_PCIS_DASK
         //[Digital Output]
         public void UpdateOutput(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0)
         {
+            // lineNo:99拿來判斷是否為Extend通道
+            bool IsExtend = false;
+            if (lineNo == 99)
+                IsExtend = true;
+
             if (pCI_Parm.CardType == DASK64.PCI_9111DG || pCI_Parm.CardType == DASK64.PCI_9111HR)
             {
                 if (port < 0 || port >= portMaxCount)
@@ -133,7 +141,12 @@ namespace Device_PCIS_DASK
                 if (lineNo < 0 || lineNo >= lineMaxCount)
                     return;
 
-                short err = DASK64.DO_ReadPort(devNo, DASK64.P9111_CHANNEL_DO, out uint res);
+                short err = DASK64.ErrorUnknownCardType;
+                uint res = 0;
+                if (IsExtend)
+                    err = DASK64.DO_ReadPort(devNo, DASK64.P9111_CHANNEL_EDO, out res);
+                else
+                    err = DASK64.DO_ReadPort(devNo, DASK64.P9111_CHANNEL_DO, out res);
 
                 if (err != DASK64.NoError)
                     return;
@@ -159,6 +172,11 @@ namespace Device_PCIS_DASK
         }
         public bool SetOutputStatus(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0, bool truefalse = false)
         {
+            // lineNo:99拿來判斷是否為Extend通道
+            bool IsExtend = false;
+            if (lineNo == 99)
+                IsExtend = true;
+            
             ushort intput;
             if (truefalse == true)
                 intput = 1;
@@ -174,7 +192,13 @@ namespace Device_PCIS_DASK
                 if (lineNo < 0 || lineNo >= lineMaxCount)
                     return false;
 
-                if (DASK64.DO_WriteLine(devNo, DASK64.P9111_CHANNEL_DO, port, intput) == DASK64.NoError)
+                short res = DASK64.ErrorUnknownCardType;
+                if (IsExtend)
+                    res = DASK64.DO_WriteLine(devNo, DASK64.P9111_CHANNEL_EDO, port, intput);
+                else
+                    res = DASK64.DO_WriteLine(devNo, DASK64.P9111_CHANNEL_DO, port, intput);
+
+                if (res == DASK64.NoError)
                     return true;
                 else
                     return false;
