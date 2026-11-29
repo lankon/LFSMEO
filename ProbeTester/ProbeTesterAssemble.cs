@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 using Microsoft.Extensions.DependencyInjection;
 
 using ProbeTester.Base;
-using ProbeTester.UI;
 using ProbeTester.Logic;
+using ProbeTester.UI;
+using ProbeTester.Series;
 
 namespace ProbeTester
 {
@@ -56,6 +56,7 @@ namespace ProbeTester
             //[Logic]
             //services.AddSingleton<IWriteFile, RGBTesterDataFile>();
             services.AddSingleton<ProbeTesterFunction>();
+            services.AddSingleton<MachineContext>();
             //services.AddSingleton<TestResultDataBase>();
 
             return services;

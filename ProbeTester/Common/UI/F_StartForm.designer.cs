@@ -595,6 +595,7 @@ namespace ProbeTester.UI
             this.Btn_MoveX_P.TabIndex = 0;
             this.Btn_MoveX_P.Text = "X";
             this.Btn_MoveX_P.UseVisualStyleBackColor = true;
+            this.Btn_MoveX_P.Click += new System.EventHandler(this.Btn_MoveX_P_Click);
             // 
             // Btn_MoveY_P
             // 

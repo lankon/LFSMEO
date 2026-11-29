@@ -475,6 +475,11 @@ namespace ProbeTester.UI
             }
         }
 
+        private void Btn_MoveX_P_Click(object sender, EventArgs e)
+        {
+
+        }
+
         //private void ShowFinderResult(string imageFile, HousingFindConer.FindCenterResult result)
         //{
         //    Bitmap resultImage;
