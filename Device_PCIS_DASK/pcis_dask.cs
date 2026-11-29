@@ -78,6 +78,26 @@ namespace Device_PCIS_DASK
             return true;
         }
 
+        // [Analog Output]
+        public int SetAOutput(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0, double voltage = 0, string range = "")
+        {
+            short result = -1;
+
+            if (voltage < -10 || voltage > 10)
+                return DASK64.ErrorInvalidAdRange;
+
+            if(range == "+-10V")
+                result = DASK64.AO_9111_Config(card, DASK64.P9111_AO_BIPOLAR);
+            else if(range == "+10V")
+                result = DASK64.AO_9111_Config(card, DASK64.P9111_AO_UNIPOLAR);
+
+            if (result != DASK64.NoError)
+                return (int)result;
+
+            return DASK64.AO_VWriteChannel(devNo, port, voltage);
+        }
+
+        // [Analog Input]
         public double GetAInput(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0, string range = "")
         {
             if (devNo < 0 || devNo > 255)

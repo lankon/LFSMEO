@@ -85,6 +85,7 @@ namespace ProbeTester.UI
             this.Btn_MoveTY_P = new System.Windows.Forms.Button();
             this.Btn_MoveTZ_P = new System.Windows.Forms.Button();
             this.TxtBx_X = new System.Windows.Forms.TextBox();
+            this.Btn_TestFunction = new System.Windows.Forms.Button();
             this.Pnl_MainButton.SuspendLayout();
             this.panel3.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -694,11 +695,22 @@ namespace ProbeTester.UI
             this.TxtBx_X.Size = new System.Drawing.Size(94, 29);
             this.TxtBx_X.TabIndex = 12;
             // 
+            // Btn_TestFunction
+            // 
+            this.Btn_TestFunction.Location = new System.Drawing.Point(901, 258);
+            this.Btn_TestFunction.Name = "Btn_TestFunction";
+            this.Btn_TestFunction.Size = new System.Drawing.Size(172, 76);
+            this.Btn_TestFunction.TabIndex = 13;
+            this.Btn_TestFunction.Text = "Test";
+            this.Btn_TestFunction.UseVisualStyleBackColor = true;
+            this.Btn_TestFunction.Click += new System.EventHandler(this.Btn_TestFunction_Click);
+            // 
             // F_StartForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(217)))), ((int)(((byte)(217)))));
             this.ClientSize = new System.Drawing.Size(1896, 967);
+            this.Controls.Add(this.Btn_TestFunction);
             this.Controls.Add(this.Btn_45Test);
             this.Controls.Add(this.Btn_TestConfocal);
             this.Controls.Add(this.tableLayoutPanel3);
@@ -789,5 +801,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.TextBox TxtBx_TX;
         private System.Windows.Forms.TextBox TxtBx_Z;
         private System.Windows.Forms.TextBox TxtBx_Y;
+        private System.Windows.Forms.Button Btn_TestFunction;
     }
 }

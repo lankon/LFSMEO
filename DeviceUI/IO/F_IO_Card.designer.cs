@@ -30,10 +30,18 @@ namespace DeviceUI.IO
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.DGV_IO = new System.Windows.Forms.DataGridView();
+            this.Btn_Save = new System.Windows.Forms.Button();
+            this.Btn_RowDown = new System.Windows.Forms.Button();
+            this.Btn_RowUp = new System.Windows.Forms.Button();
+            this.Btn_Remove = new System.Windows.Forms.Button();
+            this.Btn_Add = new System.Windows.Forms.Button();
+            this.Btn_Load = new System.Windows.Forms.Button();
+            this.Timer_IO = new System.Windows.Forms.Timer(this.components);
+            this.Btn_IO_Test = new System.Windows.Forms.Button();
             this.Title_IO = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Title_Name = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Title_Description = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -45,14 +53,6 @@ namespace DeviceUI.IO
             this.Title_CardNum = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Title_LineNum = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Title_DevNum = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Btn_Save = new System.Windows.Forms.Button();
-            this.Btn_RowDown = new System.Windows.Forms.Button();
-            this.Btn_RowUp = new System.Windows.Forms.Button();
-            this.Btn_Remove = new System.Windows.Forms.Button();
-            this.Btn_Add = new System.Windows.Forms.Button();
-            this.Btn_Load = new System.Windows.Forms.Button();
-            this.Timer_IO = new System.Windows.Forms.Timer(this.components);
-            this.Btn_IO_Test = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_IO)).BeginInit();
             this.SuspendLayout();
             // 
@@ -62,14 +62,14 @@ namespace DeviceUI.IO
             this.DGV_IO.AllowUserToDeleteRows = false;
             this.DGV_IO.AllowUserToResizeColumns = false;
             this.DGV_IO.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGV_IO.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGV_IO.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.DGV_IO.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.DGV_IO.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Title_IO,
@@ -83,14 +83,14 @@ namespace DeviceUI.IO
             this.Title_CardNum,
             this.Title_LineNum,
             this.Title_DevNum});
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DGV_IO.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DGV_IO.DefaultCellStyle = dataGridViewCellStyle3;
             this.DGV_IO.Location = new System.Drawing.Point(5, 5);
             this.DGV_IO.Name = "DGV_IO";
             this.DGV_IO.RowHeadersVisible = false;
@@ -99,93 +99,6 @@ namespace DeviceUI.IO
             this.DGV_IO.TabIndex = 13;
             this.DGV_IO.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_IO_CellClick);
             this.DGV_IO.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_IO_CellValueChanged);
-            // 
-            // Title_IO
-            // 
-            this.Title_IO.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.Title_IO.DefaultCellStyle = dataGridViewCellStyle5;
-            this.Title_IO.HeaderText = "I/O";
-            this.Title_IO.Items.AddRange(new object[] {
-            "None",
-            "Input",
-            "Output"});
-            this.Title_IO.Name = "Title_IO";
-            this.Title_IO.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Title_IO.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // Title_Name
-            // 
-            this.Title_Name.HeaderText = "Name";
-            this.Title_Name.Name = "Title_Name";
-            this.Title_Name.Width = 162;
-            // 
-            // Title_Description
-            // 
-            this.Title_Description.HeaderText = "Description";
-            this.Title_Description.Name = "Title_Description";
-            this.Title_Description.Width = 162;
-            // 
-            // Title_CardType
-            // 
-            this.Title_CardType.HeaderText = "Card Type";
-            this.Title_CardType.Items.AddRange(new object[] {
-            "None",
-            "Virtual",
-            "AMP_204C",
-            "MN200",
-            "PCI_9111DG",
-            "P32C32",
-            "PCI_9111HR"});
-            this.Title_CardType.Name = "Title_CardType";
-            this.Title_CardType.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Title_CardType.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.Title_CardType.Width = 120;
-            // 
-            // Title_IO_Num
-            // 
-            this.Title_IO_Num.HeaderText = "I/O No.";
-            this.Title_IO_Num.Name = "Title_IO_Num";
-            this.Title_IO_Num.Width = 120;
-            // 
-            // Title_Status
-            // 
-            this.Title_Status.HeaderText = "Status";
-            this.Title_Status.Name = "Title_Status";
-            this.Title_Status.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            // 
-            // Title_Range
-            // 
-            this.Title_Range.HeaderText = "Range";
-            this.Title_Range.Items.AddRange(new object[] {
-            "Digital",
-            "+-5V",
-            "+10V"});
-            this.Title_Range.Name = "Title_Range";
-            // 
-            // Title_Inverse
-            // 
-            this.Title_Inverse.HeaderText = "Inverse";
-            this.Title_Inverse.Name = "Title_Inverse";
-            this.Title_Inverse.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Title_Inverse.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // Title_CardNum
-            // 
-            this.Title_CardNum.HeaderText = "Card No.";
-            this.Title_CardNum.Name = "Title_CardNum";
-            this.Title_CardNum.Width = 120;
-            // 
-            // Title_LineNum
-            // 
-            this.Title_LineNum.HeaderText = "Line No.";
-            this.Title_LineNum.Name = "Title_LineNum";
-            // 
-            // Title_DevNum
-            // 
-            this.Title_DevNum.HeaderText = "Dev No.";
-            this.Title_DevNum.Name = "Title_DevNum";
             // 
             // Btn_Save
             // 
@@ -269,6 +182,94 @@ namespace DeviceUI.IO
             this.Btn_IO_Test.UseVisualStyleBackColor = true;
             this.Btn_IO_Test.Click += new System.EventHandler(this.Btn_IO_Test_Click);
             // 
+            // Title_IO
+            // 
+            this.Title_IO.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Title_IO.DefaultCellStyle = dataGridViewCellStyle2;
+            this.Title_IO.HeaderText = "I/O";
+            this.Title_IO.Items.AddRange(new object[] {
+            "None",
+            "Input",
+            "Output"});
+            this.Title_IO.Name = "Title_IO";
+            this.Title_IO.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Title_IO.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // Title_Name
+            // 
+            this.Title_Name.HeaderText = "Name";
+            this.Title_Name.Name = "Title_Name";
+            this.Title_Name.Width = 162;
+            // 
+            // Title_Description
+            // 
+            this.Title_Description.HeaderText = "Description";
+            this.Title_Description.Name = "Title_Description";
+            this.Title_Description.Width = 162;
+            // 
+            // Title_CardType
+            // 
+            this.Title_CardType.HeaderText = "Card Type";
+            this.Title_CardType.Items.AddRange(new object[] {
+            "None",
+            "Virtual",
+            "AMP_204C",
+            "MN200",
+            "PCI_9111DG",
+            "P32C32",
+            "PCI_9111HR"});
+            this.Title_CardType.Name = "Title_CardType";
+            this.Title_CardType.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Title_CardType.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.Title_CardType.Width = 120;
+            // 
+            // Title_IO_Num
+            // 
+            this.Title_IO_Num.HeaderText = "I/O No.";
+            this.Title_IO_Num.Name = "Title_IO_Num";
+            this.Title_IO_Num.Width = 120;
+            // 
+            // Title_Status
+            // 
+            this.Title_Status.HeaderText = "Status";
+            this.Title_Status.Name = "Title_Status";
+            this.Title_Status.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            // 
+            // Title_Range
+            // 
+            this.Title_Range.HeaderText = "Range";
+            this.Title_Range.Items.AddRange(new object[] {
+            "Digital",
+            "+-5V",
+            "+10V",
+            "+-10V"});
+            this.Title_Range.Name = "Title_Range";
+            // 
+            // Title_Inverse
+            // 
+            this.Title_Inverse.HeaderText = "Inverse";
+            this.Title_Inverse.Name = "Title_Inverse";
+            this.Title_Inverse.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Title_Inverse.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // Title_CardNum
+            // 
+            this.Title_CardNum.HeaderText = "Card No.";
+            this.Title_CardNum.Name = "Title_CardNum";
+            this.Title_CardNum.Width = 120;
+            // 
+            // Title_LineNum
+            // 
+            this.Title_LineNum.HeaderText = "Line No.";
+            this.Title_LineNum.Name = "Title_LineNum";
+            // 
+            // Title_DevNum
+            // 
+            this.Title_DevNum.HeaderText = "Dev No.";
+            this.Title_DevNum.Name = "Title_DevNum";
+            // 
             // F_IO_Card
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -301,6 +302,7 @@ namespace DeviceUI.IO
         private System.Windows.Forms.Button Btn_Add;
         private System.Windows.Forms.Button Btn_Load;
         private System.Windows.Forms.Timer Timer_IO;
+        private System.Windows.Forms.Button Btn_IO_Test;
         private System.Windows.Forms.DataGridViewComboBoxColumn Title_IO;
         private System.Windows.Forms.DataGridViewTextBoxColumn Title_Name;
         private System.Windows.Forms.DataGridViewTextBoxColumn Title_Description;
@@ -312,6 +314,5 @@ namespace DeviceUI.IO
         private System.Windows.Forms.DataGridViewTextBoxColumn Title_CardNum;
         private System.Windows.Forms.DataGridViewTextBoxColumn Title_LineNum;
         private System.Windows.Forms.DataGridViewTextBoxColumn Title_DevNum;
-        private System.Windows.Forms.Button Btn_IO_Test;
     }
 }

@@ -415,6 +415,11 @@ namespace Device_MN200
         {
             return 0;
         }
+
+        public int SetAOutput(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0, double voltage = 0, string range = "")
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 
