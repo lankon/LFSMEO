@@ -11,7 +11,7 @@ namespace ProbeTester.Base
     public interface IBaseMainTask
     {
         void SetTask<T>(string method = "Default") where T : IF_BaseTask;
-        void Run();
+        void Run(); 
         void GoToPause();
         void GoToAbort();
         void GoToContinue();
