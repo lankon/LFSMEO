@@ -477,7 +477,7 @@ namespace ProbeTester.UI
 
         private void Btn_TestFunction_Click(object sender, EventArgs e)
         {
-            double value = 43;
+            double value = 50;
             double v = (float)(value * 0.01 * (10 - 1.5) + 1.5);
             Machine.DIOL.SetAOutputValue(EIOName.LIGHT, v);
         }

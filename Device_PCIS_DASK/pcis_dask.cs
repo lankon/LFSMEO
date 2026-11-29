@@ -87,9 +87,9 @@ namespace Device_PCIS_DASK
                 return DASK64.ErrorInvalidAdRange;
 
             if(range == "+-10V")
-                result = DASK64.AO_9111_Config(card, DASK64.P9111_AO_BIPOLAR);
+                result = DASK64.AO_9111_Config(devNo, DASK64.P9111_AO_BIPOLAR);
             else if(range == "+10V")
-                result = DASK64.AO_9111_Config(card, DASK64.P9111_AO_UNIPOLAR);
+                result = DASK64.AO_9111_Config(devNo, DASK64.P9111_AO_UNIPOLAR);
 
             if (result != DASK64.NoError)
                 return (int)result;
@@ -112,8 +112,9 @@ namespace Device_PCIS_DASK
             else if (range == "+10V")
                 u_range = DASK64.AD_B_10_V;
 
-            DASK64.AI_ReadChannel((ushort)devNo, port, u_range, out rawValue);
-            DASK64.AI_VoltScale((ushort)devNo, u_range, (short)rawValue, out voltage);
+            short res;
+            res = DASK64.AI_ReadChannel((ushort)devNo, port, u_range, out rawValue);
+            res = DASK64.AI_VoltScale((ushort)devNo, u_range, (short)rawValue, out voltage);
 
             return voltage;
         }
@@ -194,7 +195,7 @@ namespace Device_PCIS_DASK
         {
             // lineNo:99拿來判斷是否為Extend通道
             bool IsExtend = false;
-            if (lineNo == 99)
+            if (cardNo == 99)
                 IsExtend = true;
             
             ushort intput;
