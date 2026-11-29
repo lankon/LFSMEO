@@ -26,6 +26,7 @@ namespace DeviceFunction
         #region parameter define
         private IEnumerable<ICamera> Camera;        // 外部注入的相機驅動集合，例如海康與虛擬相機驅動
         private int[] CCD_Info2List;                // 各 CCD 編號對應的 CameraList 驅動索引，-1 表示尚未找到對應驅動
+        private long[] FpsTimeCount;                // 控制Live間隔
         private bool[] PauseLiveFlag { get; set; }  // 各 CCD 的 Live 暫停旗標，true 為暫停，false 為恢復
         private List<ICamera> CameraList = new List<ICamera>();         // Connect() 成功的相機驅動清單，一個驅動可管理多台相機
         private List<CAMERA_INFO> CCD_INFO = new List<CAMERA_INFO>();   // 依 CCD 編號保存的相機設定，包含類型、ID/IP、啟用狀態、名稱與 FPS
@@ -77,6 +78,7 @@ namespace DeviceFunction
 
             OnImageUpdates = new EventHandler<ImageReadyEventArgs>[Enum.GetNames(typeof(CCD_NAME)).Length];
             PauseLiveFlag = new bool[Enum.GetNames(typeof(CCD_NAME)).Length];
+            FpsTimeCount = new long[Enum.GetNames(typeof(CCD_NAME)).Length];
         }
         private void Project2CameraInfo(int camera, string item, string value)
         {
@@ -180,6 +182,7 @@ namespace DeviceFunction
             WORK state = WORK.INIT;
             WORK temp = WORK.INIT;
             int index = ccdIndex;
+            Tool.ResetTimeCount(out FpsTimeCount[ccdIndex]);  
 
             try
             {
@@ -190,6 +193,11 @@ namespace DeviceFunction
                         temp = state;
                         state = WORK.PAUSE;
                     }
+
+                    int fps = CCD_INFO[ccdIndex].FPS <= 0 ? 10 : CCD_INFO[ccdIndex].FPS;
+                    int interval = (int)1000 / fps;
+                    if (Tool.GetTime(FpsTimeCount[ccdIndex], time: "ms") < interval)
+                        continue;
                     
                     switch(state)
                     {
@@ -244,9 +252,6 @@ namespace DeviceFunction
                             }
                             break;
                     }
-
-                    int fps = CCD_INFO[ccdIndex].FPS <= 0 ? 10 : CCD_INFO[ccdIndex].FPS;
-                    Thread.Sleep(1000/fps);
                 }
             }
             catch (Exception ex) 

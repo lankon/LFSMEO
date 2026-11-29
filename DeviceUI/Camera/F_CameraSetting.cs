@@ -84,6 +84,8 @@ namespace DeviceUI.Camera
                 {
                     isMouseInCameraConfig = false;
                     CameraSettingLogic.SaveCamera();
+                    CameraSettingLogic.UpdateCameraInfo2Form(CameraButton.GetCurrentBtnNum());
+                    Function_Camera.ApplySettings(CameraButton.GetCurrentBtnNum());
                 }
             }));
         }

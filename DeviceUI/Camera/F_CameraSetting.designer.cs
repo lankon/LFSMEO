@@ -320,7 +320,7 @@ namespace DeviceUI.Camera
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(209, 35);
             this.label3.TabIndex = 14;
-            this.label3.Text = "ExposureTime (ms)";
+            this.label3.Text = "ExposureTime (us)";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // TxtBx_ExposureTime

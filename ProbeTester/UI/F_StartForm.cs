@@ -484,6 +484,32 @@ namespace ProbeTester.UI
             }
         }
 
+        private void button3_MouseDown(object sender, MouseEventArgs e)
+        {
+            bool res = Machine.DML.SingleMove(0, 0, 0);
+        }
+
+        private void button3_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (Machine.DML.GetSingleMoveMode() == SINGLE_MOVE_MODE.INDEX)
+                return;
+
+            bool res = Machine.DML.StopAxisMove(0);
+        }
+
+        private void button1_MouseDown(object sender, MouseEventArgs e)
+        {
+            bool res = Machine.DML.SingleMove(0, 1, 0);
+        }
+
+        private void button1_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (Machine.DML.GetSingleMoveMode() == SINGLE_MOVE_MODE.INDEX)
+                return;
+
+            bool res = Machine.DML.StopAxisMove(0);
+        }
+
         //private void ShowFinderResult(string imageFile, HousingFindConer.FindCenterResult result)
         //{
         //    Bitmap resultImage;

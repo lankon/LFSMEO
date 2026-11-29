@@ -150,6 +150,8 @@ namespace DeviceCore
         /// </summary>
         /// <returns>依 CCD 編號排列的唯讀相機設定清單。</returns>
         IReadOnlyList<CAMERA_INFO> GetCameraConfig();
+
+        bool ApplySettings(int ccd);
         #endregion
     }
 }

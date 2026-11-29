@@ -61,9 +61,6 @@ namespace ProbeTester.UI
             this.panel5 = new System.Windows.Forms.Panel();
             this.button10 = new System.Windows.Forms.Button();
             this.panel6 = new System.Windows.Forms.Panel();
-            //this.Btn_Test = new System.Windows.Forms.Button();
-            //this.Btn_SystemMonitor = new System.Windows.Forms.Button();
-            //this.TxtBx_Value = new System.Windows.Forms.TextBox();
             this.Pnl_MainButton.SuspendLayout();
             this.panel3.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -74,8 +71,6 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).BeginInit();
             this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
-            //((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).BeginInit();
-            //this.tableLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_CCD
@@ -102,7 +97,7 @@ namespace ProbeTester.UI
             // 
             this.Btn_PTPA.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_PTPA.BackgroundImage")));
             this.Btn_PTPA.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_PTPA.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Btn_PTPA.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Btn_PTPA.ForeColor = System.Drawing.SystemColors.ControlText;
             this.Btn_PTPA.Location = new System.Drawing.Point(95, 3);
             this.Btn_PTPA.Name = "Btn_PTPA";
@@ -115,7 +110,7 @@ namespace ProbeTester.UI
             // 
             this.Btn_Start.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_Start.BackgroundImage")));
             this.Btn_Start.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_Start.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Btn_Start.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Btn_Start.ForeColor = System.Drawing.SystemColors.ControlText;
             this.Btn_Start.Location = new System.Drawing.Point(4, 3);
             this.Btn_Start.Name = "Btn_Start";
@@ -164,7 +159,7 @@ namespace ProbeTester.UI
             // textBox4
             // 
             this.textBox4.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBox4.Font = new System.Drawing.Font("Microsoft JhengHei", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox4.Font = new System.Drawing.Font("微軟正黑體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.textBox4.Location = new System.Drawing.Point(390, 4);
             this.textBox4.Name = "textBox4";
             this.textBox4.ReadOnly = true;
@@ -176,7 +171,7 @@ namespace ProbeTester.UI
             // 
             this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label1.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label1.Location = new System.Drawing.Point(3, 7);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(35, 20);
@@ -187,7 +182,7 @@ namespace ProbeTester.UI
             // 
             this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label4.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label4.Location = new System.Drawing.Point(348, 7);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(36, 20);
@@ -197,7 +192,7 @@ namespace ProbeTester.UI
             // textBox1
             // 
             this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox1.Font = new System.Drawing.Font("Microsoft JhengHei", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox1.Font = new System.Drawing.Font("微軟正黑體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.textBox1.Location = new System.Drawing.Point(44, 4);
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
@@ -208,7 +203,7 @@ namespace ProbeTester.UI
             // textBox3
             // 
             this.textBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox3.Font = new System.Drawing.Font("Microsoft JhengHei", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox3.Font = new System.Drawing.Font("微軟正黑體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.textBox3.Location = new System.Drawing.Point(274, 4);
             this.textBox3.Name = "textBox3";
             this.textBox3.ReadOnly = true;
@@ -220,7 +215,7 @@ namespace ProbeTester.UI
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label2.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label2.Location = new System.Drawing.Point(118, 7);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(35, 20);
@@ -231,7 +226,7 @@ namespace ProbeTester.UI
             // 
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft JhengHei", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label3.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label3.Location = new System.Drawing.Point(233, 7);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(35, 20);
@@ -241,7 +236,7 @@ namespace ProbeTester.UI
             // textBox2
             // 
             this.textBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox2.Font = new System.Drawing.Font("Microsoft JhengHei", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox2.Font = new System.Drawing.Font("微軟正黑體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.textBox2.Location = new System.Drawing.Point(159, 4);
             this.textBox2.Name = "textBox2";
             this.textBox2.ReadOnly = true;
@@ -253,11 +248,10 @@ namespace ProbeTester.UI
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel4.Controls.Add(this.tableLayoutPanel2);
-            this.panel4.Location = new System.Drawing.Point(1195, 718);
+            this.panel4.Location = new System.Drawing.Point(863, 657);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(321, 246);
             this.panel4.TabIndex = 4;
-            this.panel4.Visible = false;
             // 
             // tableLayoutPanel2
             // 
@@ -284,7 +278,6 @@ namespace ProbeTester.UI
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(311, 236);
             this.tableLayoutPanel2.TabIndex = 0;
-            this.tableLayoutPanel2.Visible = false;
             // 
             // button3
             // 
@@ -295,6 +288,8 @@ namespace ProbeTester.UI
             this.button3.Size = new System.Drawing.Size(75, 69);
             this.button3.TabIndex = 33;
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.button3_MouseDown);
+            this.button3.MouseUp += new System.Windows.Forms.MouseEventHandler(this.button3_MouseUp);
             // 
             // button7
             // 
@@ -366,6 +361,8 @@ namespace ProbeTester.UI
             this.button1.Size = new System.Drawing.Size(69, 69);
             this.button1.TabIndex = 31;
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.button1_MouseDown);
+            this.button1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.button1_MouseUp);
             // 
             // Btn_Home
             // 
@@ -458,11 +455,7 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
-            //((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).EndInit();
-            //this.tableLayoutPanel3.ResumeLayout(false);
-            //this.tableLayoutPanel3.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
