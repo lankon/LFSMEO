@@ -189,10 +189,10 @@ namespace ProbeTester.UI
 
         private void Btn_Test_Click(object sender, EventArgs e)
         {
-            IFunction_LightControl light = ServiceProvider.GetRequiredService<IFunction_LightControl>();
+            //IFunction_LightControl light = ServiceProvider.GetRequiredService<IFunction_LightControl>();
 
-            int value = Tool.StringToInt(TxtBx_Value.Text);
-            light.SetLightValue(ELightName.LIGHT_1, value);
+            //int value = Tool.StringToInt(TxtBx_Value.Text);
+            //light.SetLightValue(ELightName.LIGHT_1, value);
 
         }
 
@@ -202,93 +202,93 @@ namespace ProbeTester.UI
             f_Monitor.Show();
         }
 
-        private void Btn_Test_Click(object sender, EventArgs e)
-        {
-            //RTCP_Controller rtcp_ctrl = new RTCP_Controller();
+        //private void Btn_Test_Click(object sender, EventArgs e)
+        //{
+        //    //RTCP_Controller rtcp_ctrl = new RTCP_Controller();
 
-            //double[] L1 = new double[] { 0, -178, 0};   // XY平面到 RZ
-            //double[] L2 = new double[] { 0, 0, -50 };   // RZ 到 RX
-            //double[] L3 = new double[] { 0, 0, 0 };     // RX 到 RY
-            //double[] L4 = new double[] { 53.5, 49, 53.5 };  // RY 到 45度懸臂轉折點
-            //double[] Tool = new double[] { -53.316, -49, -53.316 };   // 懸臂轉折點到工具端點
-            ////double[] Tool = new double[] { 100, 0, -100 };
+        //    //double[] L1 = new double[] { 0, -178, 0};   // XY平面到 RZ
+        //    //double[] L2 = new double[] { 0, 0, -50 };   // RZ 到 RX
+        //    //double[] L3 = new double[] { 0, 0, 0 };     // RX 到 RY
+        //    //double[] L4 = new double[] { 53.5, 49, 53.5 };  // RY 到 45度懸臂轉折點
+        //    //double[] Tool = new double[] { -53.316, -49, -53.316 };   // 懸臂轉折點到工具端點
+        //    ////double[] Tool = new double[] { 100, 0, -100 };
 
-            //rtcp_ctrl.SetKinematicParameters(L1, L2, L3, L4, Tool, 225);
+        //    //rtcp_ctrl.SetKinematicParameters(L1, L2, L3, L4, Tool, 225);
 
-            //double cur_x = Machine.DML.GetPosition(0);
-            //double cur_y = Machine.DML.GetPosition(1);
-            //double cur_z = Machine.DML.GetPosition(2);
-            //double cur_tx = Machine.DML.GetPosition(3);
-            //double cur_ty = Machine.DML.GetPosition(4);
-            //double cur_tz = Machine.DML.GetPosition(5);
+        //    //double cur_x = Machine.DML.GetPosition(0);
+        //    //double cur_y = Machine.DML.GetPosition(1);
+        //    //double cur_z = Machine.DML.GetPosition(2);
+        //    //double cur_tx = Machine.DML.GetPosition(3);
+        //    //double cur_ty = Machine.DML.GetPosition(4);
+        //    //double cur_tz = Machine.DML.GetPosition(5);
 
-            //RTCP_Controller.RobotPose pos = new RTCP_Controller.RobotPose();
+        //    //RTCP_Controller.RobotPose pos = new RTCP_Controller.RobotPose();
 
-            //pos = rtcp_ctrl.CalculateRTCPTarget(new RTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
-            //                                    0, -5, 0);
+        //    //pos = rtcp_ctrl.CalculateRTCPTarget(new RTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
+        //    //                                    0, -5, 0);
 
-            ////pos = rtcp_ctrl.CalculateLocalTranslationTarget(new RTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty }, 
-            ////                                                -10, 0, 0);
+        //    ////pos = rtcp_ctrl.CalculateLocalTranslationTarget(new RTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty }, 
+        //    ////                                                -10, 0, 0);
 
-            //Machine.DML.PTP_Move(0, pos.X);
-            //Machine.DML.PTP_Move(1, pos.Y);
-            //Machine.DML.PTP_Move(2, pos.Z);
-            //Machine.DML.PTP_Move(3, pos.Tx);
-            //Machine.DML.PTP_Move(4, pos.Ty);
-            //Machine.DML.PTP_Move(5, pos.Tz);
+        //    //Machine.DML.PTP_Move(0, pos.X);
+        //    //Machine.DML.PTP_Move(1, pos.Y);
+        //    //Machine.DML.PTP_Move(2, pos.Z);
+        //    //Machine.DML.PTP_Move(3, pos.Tx);
+        //    //Machine.DML.PTP_Move(4, pos.Ty);
+        //    //Machine.DML.PTP_Move(5, pos.Tz);
 
 
-            var rtcp = new BlackBoxRTCP_Controller();
+        //    var rtcp = new BlackBoxRTCP_Controller();
 
-            var result = rtcp.Fit(new[]
-            {
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = 0,     Z = 0,     Tx = 0,  Ty = 0,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = 1.8,   Z = -0.4,  Tx = 5,  Ty = 0,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = -1.75, Z = 0.6,   Tx = -5, Ty = 0,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.54, Y = 0,     Z = 0.05,  Tx = 0,  Ty = 5,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.5,   Y = 0,     Z = 0.2,   Tx = 0,  Ty = -5, Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0.68,  Y = 0.04,  Z = 0.1,   Tx = 0,  Ty = 0,  Tz = 5  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -0.63, Y = 0.04,  Z = 0.04,  Tx = 0,  Ty = 0,  Tz = -5 },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.51, Y = 1.82,  Z = -0.28, Tx = 5,  Ty = 5,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.55,  Y = 1.8,   Z = -0.1,  Tx = 5,  Ty = -5, Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.51, Y = -1.76, Z = 0.63,  Tx = -5, Ty = 5,  Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.55,  Y = -1.75, Z = 0.78,  Tx = -5, Ty = -5, Tz = 0  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0.52,  Y = 1.84,  Z = -0.3,  Tx = 5,  Ty = 0,  Tz = 5  },
-                new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -0.84, Y = -1.74, Z = 0.58,  Tx = -5, Ty = 0,  Tz = -5 },
-            });
+        //    var result = rtcp.Fit(new[]
+        //    {
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = 0,     Z = 0,     Tx = 0,  Ty = 0,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = 1.8,   Z = -0.4,  Tx = 5,  Ty = 0,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0,     Y = -1.75, Z = 0.6,   Tx = -5, Ty = 0,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.54, Y = 0,     Z = 0.05,  Tx = 0,  Ty = 5,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.5,   Y = 0,     Z = 0.2,   Tx = 0,  Ty = -5, Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0.68,  Y = 0.04,  Z = 0.1,   Tx = 0,  Ty = 0,  Tz = 5  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -0.63, Y = 0.04,  Z = 0.04,  Tx = 0,  Ty = 0,  Tz = -5 },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.51, Y = 1.82,  Z = -0.28, Tx = 5,  Ty = 5,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.55,  Y = 1.8,   Z = -0.1,  Tx = 5,  Ty = -5, Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -2.51, Y = -1.76, Z = 0.63,  Tx = -5, Ty = 5,  Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 2.55,  Y = -1.75, Z = 0.78,  Tx = -5, Ty = -5, Tz = 0  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = 0.52,  Y = 1.84,  Z = -0.3,  Tx = 5,  Ty = 0,  Tz = 5  },
+        //        new BlackBoxRTCP_Controller.CalibrationSample { Group = "A", X = -0.84, Y = -1.74, Z = 0.58,  Tx = -5, Ty = 0,  Tz = -5 },
+        //    });
 
-            Console.WriteLine($"BlackBox RTCP Fit RMS={result.RmsError:F4} mm, Max={result.MaxError:F4} mm");
-            Console.WriteLine($"A=({result.A[0]:F4}, {result.A[1]:F4}, {result.A[2]:F4})");
-            Console.WriteLine($"B=({result.B[0]:F4}, {result.B[1]:F4}, {result.B[2]:F4})");
-            Console.WriteLine($"C=({result.C[0]:F4}, {result.C[1]:F4}, {result.C[2]:F4})");
+        //    Console.WriteLine($"BlackBox RTCP Fit RMS={result.RmsError:F4} mm, Max={result.MaxError:F4} mm");
+        //    Console.WriteLine($"A=({result.A[0]:F4}, {result.A[1]:F4}, {result.A[2]:F4})");
+        //    Console.WriteLine($"B=({result.B[0]:F4}, {result.B[1]:F4}, {result.B[2]:F4})");
+        //    Console.WriteLine($"C=({result.C[0]:F4}, {result.C[1]:F4}, {result.C[2]:F4})");
 
-            double cur_x = Machine.DML.GetPosition(0);
-            double cur_y = Machine.DML.GetPosition(1);
-            double cur_z = Machine.DML.GetPosition(2);
-            double cur_tx = Machine.DML.GetPosition(3);
-            double cur_ty = Machine.DML.GetPosition(4);
-            double cur_tz = Machine.DML.GetPosition(5);
+        //    double cur_x = Machine.DML.GetPosition(0);
+        //    double cur_y = Machine.DML.GetPosition(1);
+        //    double cur_z = Machine.DML.GetPosition(2);
+        //    double cur_tx = Machine.DML.GetPosition(3);
+        //    double cur_ty = Machine.DML.GetPosition(4);
+        //    double cur_tz = Machine.DML.GetPosition(5);
 
-            BlackBoxRTCP_Controller.RobotPose pos = new BlackBoxRTCP_Controller.RobotPose();
-            //pos = rtcp.CalculateRTCPTargetByMachineAngles(new BlackBoxRTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
-            //                                                1, 0, 0);
+        //    BlackBoxRTCP_Controller.RobotPose pos = new BlackBoxRTCP_Controller.RobotPose();
+        //    //pos = rtcp.CalculateRTCPTargetByMachineAngles(new BlackBoxRTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
+        //    //                                                1, 0, 0);
 
-            pos = rtcp.CalculateRTCPTargetByTcpLocalRotation(new BlackBoxRTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
-                                                            0, 5, 0);
+        //    pos = rtcp.CalculateRTCPTargetByTcpLocalRotation(new BlackBoxRTCP_Controller.RobotPose() { X = cur_x, Y = cur_y, Z = cur_z, Tz = cur_tz, Tx = cur_tx, Ty = cur_ty },
+        //                                                    0, 5, 0);
 
-            if (pos.Z >= 0)
-                Machine.DML.PTP_Move(2, pos.Z);
+        //    if (pos.Z >= 0)
+        //        Machine.DML.PTP_Move(2, pos.Z);
 
-            Machine.DML.PTP_Move(0, pos.X);
-            Machine.DML.PTP_Move(1, pos.Y);
+        //    Machine.DML.PTP_Move(0, pos.X);
+        //    Machine.DML.PTP_Move(1, pos.Y);
 
-            if (pos.Z < 0)
-                Machine.DML.PTP_Move(2, pos.Z);
+        //    if (pos.Z < 0)
+        //        Machine.DML.PTP_Move(2, pos.Z);
 
-            Machine.DML.PTP_Move(3, pos.Tx);
-            Machine.DML.PTP_Move(4, pos.Ty);
-            Machine.DML.PTP_Move(5, pos.Tz);
-        }
+        //    Machine.DML.PTP_Move(3, pos.Tx);
+        //    Machine.DML.PTP_Move(4, pos.Ty);
+        //    Machine.DML.PTP_Move(5, pos.Tz);
+        //}
 
         private void Btn_Calibration_Click(object sender, EventArgs e)
         {

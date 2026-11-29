@@ -232,5 +232,20 @@ namespace Device_MLO
         {
             return;
         }
+
+        public int SetHardwareGain(string id, double gain)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int SetExposureTime(string id, double time)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetVirtualImagePath(string id, string path)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

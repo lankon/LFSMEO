@@ -61,9 +61,9 @@ namespace ProbeTester.UI
             this.panel5 = new System.Windows.Forms.Panel();
             this.button10 = new System.Windows.Forms.Button();
             this.panel6 = new System.Windows.Forms.Panel();
-            this.Btn_Test = new System.Windows.Forms.Button();
-            this.Btn_SystemMonitor = new System.Windows.Forms.Button();
-            this.TxtBx_Value = new System.Windows.Forms.TextBox();
+            //this.Btn_Test = new System.Windows.Forms.Button();
+            //this.Btn_SystemMonitor = new System.Windows.Forms.Button();
+            //this.TxtBx_Value = new System.Windows.Forms.TextBox();
             this.Pnl_MainButton.SuspendLayout();
             this.panel3.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -74,8 +74,8 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).BeginInit();
             this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).BeginInit();
-            this.tableLayoutPanel3.SuspendLayout();
+            //((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).BeginInit();
+            //this.tableLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_CCD
@@ -458,9 +458,9 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).EndInit();
-            this.tableLayoutPanel3.ResumeLayout(false);
-            this.tableLayoutPanel3.PerformLayout();
+            //((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).EndInit();
+            //this.tableLayoutPanel3.ResumeLayout(false);
+            //this.tableLayoutPanel3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
