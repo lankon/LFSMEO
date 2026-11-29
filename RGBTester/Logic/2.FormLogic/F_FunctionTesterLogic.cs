@@ -121,7 +121,8 @@ namespace RGBTester.Logic
             byte regCount = 0x01;
             byte[] data = new byte[] { 0xC0 };
             RGBTesterMachine.LightEngine.Set_RegisterValue(regAddr, regCount, data);
-            Thread.Sleep(1000);
+
+            Thread.Sleep(2500);
 
             RGBTesterMachine.DIOL.Clear_AI_VirtualData();
             StartFormLogic.ReadVirtual_AI_Data();
