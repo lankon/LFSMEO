@@ -11,25 +11,28 @@ using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
 using UserPrivilege.Base;
+using HistoryReader.Base;
 using RGBTester.Base;
 
 namespace RGBTester.UI
 {
     public partial class F_StartForm_ButtonGroup : Form
     {
-        public F_StartForm_ButtonGroup(IServiceProvider serviceProvider)
+        public F_StartForm_ButtonGroup(IServiceProvider serviceProvider, IF_HistoryReader f_HistoryReader)
         {
             InitializeComponent();
 
-            InitialForm();
-
             ServiceProvider = serviceProvider;
+            HistoryReader = f_HistoryReader;
+
+            InitialForm();
         }
 
         #region parameter define
         List<Panel> PnlPartList = new List<Panel>();
         private int curPnlPart = 0;
         private IServiceProvider ServiceProvider;
+        private IF_HistoryReader HistoryReader;
         #endregion
 
         #region private function
@@ -40,6 +43,7 @@ namespace RGBTester.UI
             toolTip1.SetToolTip(Btn_LogIn, "LogIn");
             toolTip1.SetToolTip(Btn_Recipe, "Recipe");
             toolTip1.SetToolTip(Btn_YieldReport, "Yield Report");
+            toolTip1.SetToolTip(Btn_HistoryLog, "History Log");
         }
         private void InitialForm()
         {
@@ -87,7 +91,7 @@ namespace RGBTester.UI
             bool oem = UserPrivilege.AtLeastOEM();
             bool eng = UserPrivilege.AtLeastEng();
 
-            Btn_DAQ_Chart.Visible = oem;
+            Btn_DAQ_Chart.Visible = eng;
             Btn_OEM_Setting.Enabled = oem;
             Btn_ParameterSetting.Enabled = eng;
         }
@@ -114,9 +118,9 @@ namespace RGBTester.UI
 
         private void Btn_ParameterSetting_Click(object sender, EventArgs e)
         {
-            var para_set = ServiceProvider.GetRequiredService<IF_ParameterSetting>();
+            var eng_set = ServiceProvider.GetRequiredService<F_EngineerSetting>();
 
-            if(para_set is Form form)
+            if(eng_set is Form form)
             {
                 Tool.HideElementOnPanel(Scope.MainPanel);
                 Tool.SetForm(Scope.MainPanel, form);
@@ -187,6 +191,11 @@ namespace RGBTester.UI
             Tool.HideElementOnPanel(Scope.MainPanel);
             Tool.SetForm(Scope.MainPanel, yield);
             yield.Show();
+        }
+
+        private void Btn_HistoryLog_Click(object sender, EventArgs e)
+        {
+            HistoryReader.ShowOrActivate();
         }
     }
 }

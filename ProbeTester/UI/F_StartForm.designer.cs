@@ -74,6 +74,8 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).BeginInit();
             this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).BeginInit();
+            this.tableLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_CCD
@@ -251,7 +253,7 @@ namespace ProbeTester.UI
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel4.Controls.Add(this.tableLayoutPanel2);
-            this.panel4.Location = new System.Drawing.Point(863, 718);
+            this.panel4.Location = new System.Drawing.Point(1195, 718);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(321, 246);
             this.panel4.TabIndex = 4;
@@ -425,47 +427,17 @@ namespace ProbeTester.UI
             // 
             this.panel6.Controls.Add(this.panel5);
             this.panel6.Controls.Add(this.panel2);
-            this.panel6.Location = new System.Drawing.Point(1061, 74);
+            this.panel6.Location = new System.Drawing.Point(990, 41);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(759, 519);
+            this.panel6.Size = new System.Drawing.Size(759, 134);
             this.panel6.TabIndex = 7;
             this.panel6.Visible = false;
-            // 
-            // Btn_Test
-            // 
-            this.Btn_Test.Location = new System.Drawing.Point(892, 595);
-            this.Btn_Test.Name = "Btn_Test";
-            this.Btn_Test.Size = new System.Drawing.Size(75, 72);
-            this.Btn_Test.TabIndex = 8;
-            this.Btn_Test.Text = "button8";
-            this.Btn_Test.UseVisualStyleBackColor = true;
-            this.Btn_Test.Click += new System.EventHandler(this.Btn_Test_Click);
-            // 
-            // Btn_SystemMonitor
-            // 
-            this.Btn_SystemMonitor.Location = new System.Drawing.Point(904, 449);
-            this.Btn_SystemMonitor.Name = "Btn_SystemMonitor";
-            this.Btn_SystemMonitor.Size = new System.Drawing.Size(100, 63);
-            this.Btn_SystemMonitor.TabIndex = 9;
-            this.Btn_SystemMonitor.Text = "System Monitor";
-            this.Btn_SystemMonitor.UseVisualStyleBackColor = true;
-            this.Btn_SystemMonitor.Click += new System.EventHandler(this.Btn_SystemMonitor_Click);
-            // 
-            // TxtBx_Value
-            // 
-            this.TxtBx_Value.Location = new System.Drawing.Point(984, 648);
-            this.TxtBx_Value.Name = "TxtBx_Value";
-            this.TxtBx_Value.Size = new System.Drawing.Size(100, 20);
-            this.TxtBx_Value.TabIndex = 10;
             // 
             // F_StartForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(217)))), ((int)(((byte)(217)))));
             this.ClientSize = new System.Drawing.Size(1896, 967);
-            this.Controls.Add(this.TxtBx_Value);
-            this.Controls.Add(this.Btn_SystemMonitor);
-            this.Controls.Add(this.Btn_Test);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
@@ -486,6 +458,9 @@ namespace ProbeTester.UI
             ((System.ComponentModel.ISupportInitialize)(this.PicBx_Mapping)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.PicBox_FinderResult)).EndInit();
+            this.tableLayoutPanel3.ResumeLayout(false);
+            this.tableLayoutPanel3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -524,8 +499,5 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Button Btn_Test;
-        private System.Windows.Forms.Button Btn_SystemMonitor;
-        private System.Windows.Forms.TextBox TxtBx_Value;
     }
 }
