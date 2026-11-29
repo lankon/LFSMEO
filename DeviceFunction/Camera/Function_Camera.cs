@@ -411,10 +411,10 @@ namespace DeviceFunction
         }
 
         // [Get Image]
-        public bool GetImageDisplay(int ccd, string image_path)
+        public IImageFrame GetImage(int ccd, string image_path)
         {
             if (!CheckCameraEnable(ccd))
-                return false;
+                return null;
 
             string ip = CCD_INFO[ccd].IP_ID;
             IntPtr image = IntPtr.Zero;
@@ -425,38 +425,46 @@ namespace DeviceFunction
             CameraList[CCD_Info2List[ccd]].SetVirtualImagePath(ip, image_path);
             int ret = CameraList[CCD_Info2List[ccd]].GetImage(ip, ref image, ref width, ref height, ref pixelFormat);
 
-            if (ret == 0)
+            if (ret != 0)
+                return null;
+
+            int stride = GetAlignedStride(width, pixelFormat);
+            CameraFrame frame = GetFramePool(ccd).TryRent(width, height, stride, pixelFormat);
+            if (frame == null)
+                return null;
+
+            try
             {
-                int stride = GetAlignedStride(width, pixelFormat);
-                CameraFrame frame = GetFramePool(ccd).TryRent(width, height, stride, pixelFormat);
+                CopyImageToFrame(image, frame);
+                return frame;
+            }
+            catch
+            {
+                frame.Dispose();
+                throw;
+            }
+        }
+
+        public bool GetImageDisplay(int ccd, string image_path)
+        {
+            using (IImageFrame frame = GetImage(ccd, image_path))
+            {
                 if (frame == null)
-                    return true;
+                    return false;
 
-                try
+                ImageReadyEventArgs e = new ImageReadyEventArgs
                 {
-                    CopyImageToFrame(image, frame);
+                    Frame = frame,
+                    ImageData = frame.ImageData,
+                    Width = frame.Width,
+                    Height = frame.Height,
+                    Format = frame.Format,
+                    CCD_Index = ccd
+                };
 
-                    ImageReadyEventArgs e = new ImageReadyEventArgs
-                    {
-                        Frame = frame,
-                        ImageData = frame.ImageData,
-                        Width = frame.Width,
-                        Height = frame.Height,
-                        Format = frame.Format,
-                        CCD_Index = ccd
-                    };
-
-                    FireImageUpdate(ccd, e);
-                }
-                finally
-                {
-                    frame.Dispose();
-                }
-
+                FireImageUpdate(ccd, e);
                 return true;
             }
-
-            return false;
         }
 
         //[Read&Save Camera Information]

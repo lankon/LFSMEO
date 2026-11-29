@@ -111,6 +111,13 @@ namespace DeviceCore
         #region [Get Image]
 
         /// <summary>
+        /// 從指定 CCD 取得一張影像，必須搭配Using使用
+        /// </summary>
+        /// <param name="ccd">要取像的 CCD 編號。</param>
+        /// <param name="image_path">虛擬相機要載入的影像檔路徑；</param>
+        IImageFrame GetImage(int ccd, string image_path);
+
+        /// <summary>
         /// 從指定 CCD 取得一張影像，並透過影像更新事件送出。
         /// 若為虛擬相機，<paramref name="image_path"/> 代表要載入的影像檔路徑。
         /// </summary>
