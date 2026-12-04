@@ -11,6 +11,7 @@ namespace Device_MLO
 {
     public class MLO:ICamera
     {
+        // 未實際使用驗證過
         public MLO()
         {
             try
@@ -231,6 +232,21 @@ namespace Device_MLO
         public void SetVirtualImagePath(string path)
         {
             return;
+        }
+
+        public int SetHardwareGain(string id, double gain)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int SetExposureTime(string id, double time)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetVirtualImagePath(string id, string path)
+        {
+            throw new NotImplementedException();
         }
     }
 }

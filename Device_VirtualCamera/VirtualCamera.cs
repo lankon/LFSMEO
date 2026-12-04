@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
 
 using DeviceCore;
 
@@ -14,24 +15,55 @@ namespace Device_VirtualCamera
 {
     public class VirtualCamera : ICamera
     {
-
         #region parameter define
-        private Bitmap _currentBmp;     // 必須作為類別成員，防止被 GC
-        private BitmapData _bmpData;    // 用於紀錄鎖定的狀態
-        private Bitmap _bmpBuffer;
-        private string VirtualImagePath = "";
+        private Dictionary<string, CameraInfo> DeviceId = new Dictionary<string, CameraInfo>();
+
+        private class CameraInfo
+        {
+            public string VirtualImagePath = "";
+            public IntPtr PackedBuffer = IntPtr.Zero;
+            public int PackedCapacity = 0;
+
+            public void Dispose()
+            {
+                if (PackedBuffer != IntPtr.Zero)
+                {
+                    Marshal.FreeHGlobal(PackedBuffer);
+                    PackedBuffer = IntPtr.Zero;
+                    PackedCapacity = 0;
+                }
+            }
+        }
         #endregion
 
         #region private function
-        private void Cleanup()
+        private int GetBytesPerPixel(PixelFormat format)
         {
-            if (_currentBmp != null && _bmpData != null)
+            switch (format)
             {
-                _currentBmp.UnlockBits(_bmpData);
-                _currentBmp.Dispose();
-                _currentBmp = null;
-                _bmpData = null;
+                case PixelFormat.Format8bppIndexed:
+                    return 1;
+                case PixelFormat.Format24bppRgb:
+                    return 3;
+                case PixelFormat.Format32bppArgb:
+                case PixelFormat.Format32bppRgb:
+                case PixelFormat.Format32bppPArgb:
+                    return 4;
+                default:
+                    return Math.Max(1, Image.GetPixelFormatSize(format) / 8);
             }
+        }
+
+        private void EnsurePackedBuffer(CameraInfo cameraInfo, int requiredBytes)
+        {
+            if (cameraInfo.PackedCapacity >= requiredBytes)
+                return;
+
+            if (cameraInfo.PackedBuffer != IntPtr.Zero)
+                Marshal.FreeHGlobal(cameraInfo.PackedBuffer);
+
+            cameraInfo.PackedBuffer = Marshal.AllocHGlobal(requiredBytes);
+            cameraInfo.PackedCapacity = requiredBytes;
         }
         #endregion
 
@@ -46,41 +78,67 @@ namespace Device_VirtualCamera
             return CCD_TYPE.Virtual;
         }
 
+        public int SetHardwareGain(string id, double gain)
+        {
+            return 0;
+        }
+
+        public int SetExposureTime(string id, double time)
+        {
+            return 0;
+        }
+
         public int GetImage(string id, ref IntPtr image, ref int image_width, ref int image_height, ref PixelFormat pixelFormat)
         {
-            if(!File.Exists(VirtualImagePath))
+            if (!DeviceId.TryGetValue(id, out CameraInfo cameraInfo)) 
                 return -1;
-            
+
+            //C:\Users\User\Desktop\GitHub\LFSMEO\LFSMEO\bin\Debug\Setting\Virtual\CCD_LIVE
+
+            if (!File.Exists(cameraInfo.VirtualImagePath)) 
+                return -1;
+
             try
             {
-                //釋放舊資源並讀取新圖
-                Cleanup();
-                _currentBmp = new Bitmap(VirtualImagePath);
-
-                image_width = _currentBmp.Width;
-                image_height = _currentBmp.Height;
-                pixelFormat = _currentBmp.PixelFormat;
-
-                //定義要鎖定的區域（整張圖）
-                Rectangle rect = new Rectangle(0, 0, image_width, image_height);
-
-                if (pixelFormat == PixelFormat.Format8bppIndexed)
+                using (FileStream fs = new FileStream(cameraInfo.VirtualImagePath, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
-                    _bmpData = _currentBmp.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format8bppIndexed);
-                }
-                else
-                {
-                    _bmpData = _currentBmp.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
+                    using (Bitmap temp = (Bitmap)Image.FromStream(fs))
+                    {
+                        image_width = temp.Width;
+                        image_height = temp.Height;
+                        pixelFormat = temp.PixelFormat;
+
+                        int bytesPerPixel = GetBytesPerPixel(pixelFormat);
+                        int packedStride = image_width * bytesPerPixel;
+                        int requiredBytes = packedStride * image_height;
+                        EnsurePackedBuffer(cameraInfo, requiredBytes);
+
+                        BitmapData srcData = temp.LockBits(new Rectangle(0, 0, image_width, image_height), ImageLockMode.ReadOnly, pixelFormat);
+
+                        try
+                        {
+                            int sourceStride = srcData.Stride;
+
+                            for (int y = 0; y < image_height; y++)
+                            {
+                                IntPtr sourceRow = IntPtr.Add(srcData.Scan0, y * sourceStride);
+                                IntPtr destRow = IntPtr.Add(cameraInfo.PackedBuffer, y * packedStride);
+                                NativeMethods.CopyMemory(destRow, sourceRow, new UIntPtr((uint)packedStride));
+                            }
+                        }
+                        finally
+                        {
+                            temp.UnlockBits(srcData);
+                        }
+                    }
                 }
 
-                // Scan0 就是指向像素資料首位址的 IntPtr
-                image = _bmpData.Scan0;
-
-                return 0; // Success
+                image = cameraInfo.PackedBuffer;
+                return 0;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Read Error: {ex.Message}");
+                Console.WriteLine($"GetImage Error: {ex.Message}");
                 return -1;
             }
         }
@@ -92,20 +150,47 @@ namespace Device_VirtualCamera
 
         public int StartGrabbing(string id)
         {
+            DeviceId.TryGetValue(id, out CameraInfo cameraInfo);
+
+            if (cameraInfo != null)
+                return 0;
+
+            CameraInfo new_cameraInfo = new CameraInfo();
+            DeviceId.Add(id, new_cameraInfo);
+
             return 0;
         }
 
         public int StopGrabbing(string id)
         {
+            if (DeviceId.TryGetValue(id, out CameraInfo cameraInfo))
+            {
+                cameraInfo.Dispose();
+                DeviceId.Remove(id);
+            }
+
             return 0;
         }
 
 
         //[Virtual Camera Function]
-        public void SetVirtualImagePath(string path)
+        public void SetVirtualImagePath(string id, string path)
         {
-            VirtualImagePath = path;
+            DeviceId.TryGetValue(id, out CameraInfo cameraInfo);
+
+            if (cameraInfo == null)
+                return;
+
+            cameraInfo.VirtualImagePath = path;
         }
+
+        
         #endregion
+
+        private static class NativeMethods
+        {
+            [DllImport("kernel32.dll", EntryPoint = "RtlMoveMemory", SetLastError = false)]
+            public static extern void CopyMemory(IntPtr dest, IntPtr src, UIntPtr count);
+        }
     }
 }

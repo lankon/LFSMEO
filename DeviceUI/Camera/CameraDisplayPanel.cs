@@ -6,6 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Threading;
+using Microsoft.Extensions.DependencyInjection;
 
 using DeviceCore;
 
@@ -13,9 +15,10 @@ namespace DeviceUI.Camera
 {
     public class CameraDisplayPanel:Panel, ICameraDisplayPanel
     {
-        public CameraDisplayPanel(int number = 0)
+        public CameraDisplayPanel(IFunction_Camera function_Camera, int number = 0)
         {
             Number = number;
+            FuncCamera = function_Camera;
 
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.AllPaintingInWmPaint |
@@ -35,24 +38,32 @@ namespace DeviceUI.Camera
         private int Number = 0;                         //物件編號
         private float _zoomScale = 1.0f;                //影像放大縮小比例
         private PointF _offset = new PointF(0, 0);      //影像放大縮小位移
-        private Point _startPoint;                      // 滑鼠按下時的起點
-        private Point _endPoint;                        // 滑鼠移動時的當前點
-        private bool _isSelecting = false;              // 是否正在拖拉矩形
+        private Point _startPoint;                      //滑鼠按下時的起點
+        private Point _endPoint;                        //滑鼠移動時的當前點
+        private bool _isSelecting = false;              //是否正在拖拉矩形
+        private readonly object _frameLock = new object();
+        private IImageFrame _currentFrame;              //目前 UI 持有的安全影像
+        private IServiceProvider ServiceProvider;
+        private IFunction_Camera FuncCamera;
+
         public Rectangle _selectedRect { get; private set; } // 最終選取的矩形區域
-        private readonly object _imageLock = new object();
-        private Bitmap _currentImage;                   //傳入CCD原始圖像資訊
-        public Bitmap CurrentImage                      //傳入CCD原始圖像資訊
+        public bool IsUpdating = false;                 //判斷UI Invoke是否還在更新
+        public IImageFrame CurrentFrame
         {
-            get => _currentImage;
+            get => _currentFrame;
             set
             {
                 bool isFirstImage = false;
-                lock (_imageLock)
+                IImageFrame oldFrame = null;
+
+                lock (_frameLock)
                 {
-                    if (_currentImage == null && value != null) isFirstImage = true;
-                    _currentImage?.Dispose();
-                    _currentImage = value;
+                    if (_currentFrame == null && value != null) isFirstImage = true;
+                    oldFrame = _currentFrame;
+                    _currentFrame = value;
                 }
+
+                oldFrame?.Dispose();
 
                 if (isFirstImage)
                     FitWindow();
@@ -74,7 +85,8 @@ namespace DeviceUI.Camera
         }
         private void DrawSelectionRectangle(Graphics g)
         {
-            if (!_isSelecting) return;
+            if (!_isSelecting && Math.Abs(_endPoint.X - _startPoint.X) < 10) 
+                return;
 
             Rectangle drawRect = GetNormalizedRect(_startPoint, _endPoint);
 
@@ -118,7 +130,12 @@ namespace DeviceUI.Camera
         {
             //將框選的螢幕矩形範圍推回實際影像的範圍
 
-            if (_currentImage == null) return Rectangle.Empty;
+            IImageFrame frame = null;
+            lock (_frameLock)
+            {
+                frame = _currentFrame;
+                if (frame == null) return Rectangle.Empty;
+            }
 
             int ix = (int)((_selectedRect.X - _offset.X) / _zoomScale);
             int iy = (int)((_selectedRect.Y - _offset.Y) / _zoomScale);
@@ -126,6 +143,33 @@ namespace DeviceUI.Camera
             int ih = (int)(_selectedRect.Height / _zoomScale);
 
             return new Rectangle(ix, iy, iw, ih);
+        }
+        private IImageFrame AcquireCurrentFrame()
+        {
+            lock (_frameLock)
+            {
+                if (_currentFrame == null)
+                    return null;
+
+                if (!_currentFrame.TryAddRef())
+                    return null;
+
+                return _currentFrame;
+            }
+        }
+        private Bitmap CreateBitmapView(IImageFrame frame)
+        {
+            Bitmap bmp = new Bitmap(frame.Width, frame.Height, frame.Stride, frame.Format, frame.ImageData);
+
+            if (frame.Format == PixelFormat.Format8bppIndexed)
+            {
+                ColorPalette palette = bmp.Palette;
+                for (int i = 0; i < 256; i++)
+                    palette.Entries[i] = Color.FromArgb(i, i, i);
+                bmp.Palette = palette;
+            }
+
+            return bmp;
         }
         #endregion
 
@@ -172,28 +216,117 @@ namespace DeviceUI.Camera
 
             return bmp;
         }
+        public Bitmap CreateFastPreview(ImageReadyEventArgs fe, int scale)
+        {
+            if (fe.ImageData == IntPtr.Zero) return null;
+            if (scale < 1) scale = 1;
+
+            int previewWidth = fe.Width / scale;
+            int previewHeight = fe.Height / scale;
+            PixelFormat format = fe.Format;
+
+            // 1. 根據原本 CreateUniversalBitmap 的邏輯決定格式
+            Bitmap preview = new Bitmap(previewWidth, previewHeight, format);
+
+            // 2. 如果是灰階圖，必須比照原邏輯設定調色盤
+            if (format == PixelFormat.Format8bppIndexed)
+            {
+                ColorPalette pal = preview.Palette;
+                for (int i = 0; i < 256; i++)
+                    pal.Entries[i] = Color.FromArgb(i, i, i);
+                preview.Palette = pal;
+            }
+
+            // 3. 使用 LockBits 進行高速抽樣
+            BitmapData destData = preview.LockBits(
+                new Rectangle(0, 0, previewWidth, previewHeight),
+                ImageLockMode.WriteOnly, format);
+
+            try
+            {
+                unsafe
+                {
+                    byte* src = (byte*)fe.ImageData;
+                    byte* dest = (byte*)destData.Scan0;
+
+                    // 重要：考慮影像 Stride (不一定是 Width)
+                    int bytesPerPixel = (format == PixelFormat.Format24bppRgb) ? 3 : 1;
+                    int srcStride = fe.Width * bytesPerPixel;
+                    int destStride = destData.Stride;
+
+                    for (int y = 0; y < previewHeight; y++)
+                    {
+                        byte* srcRow = src + (y * scale * srcStride);
+                        byte* destRow = dest + (y * destStride);
+
+                        if (bytesPerPixel == 1) // Mono8
+                        {
+                            for (int x = 0; x < previewWidth; x++)
+                            {
+                                destRow[x] = srcRow[x * scale];
+                            }
+                        }
+                        else // RGB24
+                        {
+                            for (int x = 0; x < previewWidth; x++)
+                            {
+                                int srcX = x * scale * 3;
+                                int destX = x * 3;
+                                destRow[destX] = srcRow[srcX];     // R
+                                destRow[destX + 1] = srcRow[srcX + 1]; // G
+                                destRow[destX + 2] = srcRow[srcX + 2]; // B
+                            }
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                preview.UnlockBits(destData);
+            }
+
+            return preview;
+        }
         public void FitWindow()
         {
-            if (_currentImage == null) return;
+            int imageWidth;
+            int imageHeight;
+
+            lock (_frameLock)
+            {
+                if (_currentFrame == null)
+                    return;
+
+                imageWidth = _currentFrame.Width;
+                imageHeight = _currentFrame.Height;
 
             // 計算符合視窗的比例
-            float ratio = Math.Min((float)this.Width / _currentImage.Width, (float)this.Height / _currentImage.Height);
+                int panel_width = this.Width;
+                int panel_height = this.Height;
+
+                float ratio = Math.Min((float)panel_width / imageWidth, (float)panel_height / imageHeight);
             _zoomScale = ratio;
 
             // 計算置中位移，並存入 _offset
-            _offset.X = (this.Width - _currentImage.Width * ratio) / 2f;
-            _offset.Y = (this.Height - _currentImage.Height * ratio) / 2f;
-
+                _offset.X = (this.Width - imageWidth * ratio) / 2f;
+                _offset.Y = (this.Height - imageHeight * ratio) / 2f;
+            }
             this.Invalidate();
         }
         public void SaveFullImage(string filePath)
         {
-            lock (_imageLock)
+            IImageFrame frame = AcquireCurrentFrame();
+            if (frame == null)
+                return;
+
+            try
             {
-                if (_currentImage != null)
+                using (Bitmap bmp = CreateBitmapView(frame))
+                    bmp.Save(filePath, System.Drawing.Imaging.ImageFormat.Bmp);
+            }
+            finally
                 {
-                    _currentImage.Save(filePath, System.Drawing.Imaging.ImageFormat.Bmp);
-                }
+                frame.Dispose();
             }
         }
         public void SaveSelectedROI(string filePath)
@@ -203,16 +336,24 @@ namespace DeviceUI.Camera
 
             if (realRect.Width <= 0 || realRect.Height <= 0) return;
 
-            lock (_imageLock)
+            IImageFrame frame = AcquireCurrentFrame();
+            if (frame == null)
+                return;
+
+            try
             {
-                if (_currentImage != null)
+                using (Bitmap bmp = CreateBitmapView(frame))
                 {
                     // 2. 從原始影像中裁切 (Clone) 出該區域
-                    using (Bitmap roiImg = _currentImage.Clone(realRect, _currentImage.PixelFormat))
+                    using (Bitmap roiImg = bmp.Clone(realRect, bmp.PixelFormat))
                     {
                         roiImg.Save(filePath, System.Drawing.Imaging.ImageFormat.Bmp);
                     }
                 }
+            }
+            finally
+            {
+                frame.Dispose();
             }
         }
         #endregion
@@ -224,17 +365,25 @@ namespace DeviceUI.Camera
             g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
 
-            lock (_imageLock)
+            IImageFrame frame = AcquireCurrentFrame();
+            if (frame != null)
             {
-                if (_currentImage != null)
+                try
+            {
+                    using (Bitmap bmp = CreateBitmapView(frame))
                 {
                     g.TranslateTransform(_offset.X, _offset.Y);
                     g.ScaleTransform(_zoomScale, _zoomScale);
 
-                    g.DrawImage(_currentImage, 0, 0);
+                        g.DrawImage(bmp, 0, 0);
 
                     // 重設轉換，避免影響後續畫線
                     g.ResetTransform();
+                }
+            }
+                finally
+                {
+                    frame.Dispose();
                 }
             }
             DrawStatusText(g);
@@ -244,9 +393,29 @@ namespace DeviceUI.Camera
             base.OnPaint(e);
         }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                IImageFrame oldFrame = null;
+
+                lock (_frameLock)
+                {
+                    oldFrame = _currentFrame;
+                    _currentFrame = null;
+                }
+
+                oldFrame?.Dispose();
+            }
+
+            base.Dispose(disposing);
+        }
+
         private void CameraDisplayPanel_MouseWheel(object sender, MouseEventArgs e)
         {
-            if (_currentImage == null) return;
+            IImageFrame frame = AcquireCurrentFrame();
+            if (frame == null) return;
+            frame.Dispose();
 
             float oldScale = _zoomScale;
 
@@ -255,7 +424,8 @@ namespace DeviceUI.Camera
             else _zoomScale /= 1.05f;
 
             // 限制最小縮放倍率，避免影像消失
-            if (_zoomScale < 0.5f) _zoomScale = 0.5f;
+            if (_zoomScale < 0.1f) 
+                _zoomScale = 0.1f;
 
             // 調整 Offset 讓滑鼠指向的像素點不動
             float ratio = _zoomScale / oldScale;
@@ -280,10 +450,13 @@ namespace DeviceUI.Camera
 
         private void CameraDisplayPanel_MouseMove(object sender, MouseEventArgs e)
         {
+            lock (_frameLock)
+            {
             if (_isSelecting)
             {
                 _endPoint = e.Location;
                 this.Invalidate();
+                }
             }
         }
 

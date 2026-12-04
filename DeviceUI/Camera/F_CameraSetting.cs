@@ -1,41 +1,47 @@
-﻿using DeviceCore;
-using DeviceFunction;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Threading;
+
 using ToolFunction;
+using DeviceCore;
+using DeviceFunction;
 
 namespace DeviceUI.Camera
 {
     public partial class F_CameraSetting : Form, IF_CameraSetting
     {
         public F_CameraSetting(IServiceProvider serviceProvider, IF_CameraButton f_CameraButton,
-                                IFunction_Camera function_Camera, F_CameraSettingLogic f_CameraSettingLogic)
+                               IFunction_Camera function_Camera, ICameraDisplayService cameraDisplayService,
+                               F_CameraSettingLogic f_CameraSettingLogic)
         {
             InitializeComponent();
 
             ServiceProvider = serviceProvider;
             CameraButton = f_CameraButton;
             Function_Camera = function_Camera;
-            f_CameraSettingLogic.SetCameraSettingIF(this);
             CameraSettingLogic = f_CameraSettingLogic;
+            CameraDisplayService = cameraDisplayService;
+            f_CameraSettingLogic.SetCameraSettingIF(this);
 
             InitialForm();
         }
 
         #region parameter define
-        CameraDisplayPanel[] DisplayPanels;
         IServiceProvider ServiceProvider;
         IF_CameraButton CameraButton;
-        F_CameraSettingLogic CameraSettingLogic;
         IFunction_Camera Function_Camera;
+        ICameraDisplayService CameraDisplayService;
+        F_CameraSettingLogic CameraSettingLogic;
+        bool isMouseInCameraConfig;
         #endregion
 
         #region private function
@@ -47,10 +53,41 @@ namespace DeviceUI.Camera
             ShowHint();
 
             DockCameraButton(typeof(IF_CameraButton));
-            DockCameraDisplay();
+            CameraDisplayService.DockDisplayToPanel(Pnl_DockCameraDisplay);
+
+            BindCameraConfigMouseEvents(TbCtrl_CCD_Config);
 
             //if (ApplicationSetting.Get_Int_Recipe<eOEMSetting>((int)eOEMSetting.Cmbx_ShowFormName) == 1)
             //    Tool.ShowFormName(this);
+        }
+        private void BindCameraConfigMouseEvents(Control control)
+        {
+            control.MouseEnter += (sender, e) => isMouseInCameraConfig = true;
+            control.MouseLeave += CameraConfig_MouseLeave;
+
+            foreach (Control child in control.Controls)
+                BindCameraConfigMouseEvents(child);
+        }
+        private void CameraConfig_MouseLeave(object sender, EventArgs e)
+        {
+            if (IsDisposed || Disposing || !IsHandleCreated)
+                return;
+
+            // 等內部控制項的滑鼠事件處理完，再確認是否離開整個設定區。
+            BeginInvoke((Action)(() =>
+            {
+                if (IsDisposed || Disposing || !Visible || !TbCtrl_CCD_Config.Visible)
+                    return;
+
+                if (isMouseInCameraConfig &&
+                    !TbCtrl_CCD_Config.RectangleToScreen(TbCtrl_CCD_Config.ClientRectangle).Contains(Control.MousePosition))
+                {
+                    isMouseInCameraConfig = false;
+                    CameraSettingLogic.SaveCamera();
+                    CameraSettingLogic.UpdateCameraInfo2Form(CameraButton.GetCurrentBtnNum());
+                    Function_Camera.ApplySettings(CameraButton.GetCurrentBtnNum());
+                }
+            }));
         }
         void ShowHint()
         {
@@ -79,15 +116,23 @@ namespace DeviceUI.Camera
         private void UpdatePage()
         {
             CameraSettingLogic.UpdateCameraInfo2Form(CameraSettingLogic.GetCurrentBtnNum());
+            CameraButton.UpdateButtonNameInvoke();
 
-            DockDisplayToPanel(Pnl_DockCameraDisplay);
-            SwitchToCameraDisplay(CameraButton.GetCurrentBtnNum());
-
+            CameraDisplayService.DockDisplayToPanel(Pnl_DockCameraDisplay);
+            //CameraDisplayService.DockDisplayToLyPnl(LyPnl_DockCameraDisplay);
+            CameraDisplayService.SwitchToCameraDisplay(CameraButton.GetCurrentBtnNum());
+            CameraDisplayService.FitWindow(CameraButton.GetCurrentBtnNum());
             //ReadAllEnumSetting();
             //UpdateEnumSettingToForm();
         }
         private void LeavePage()
         {
+            int length = CCD_NAME.GetNames(typeof(CCD_NAME)).Length;
+
+            for(int i=0; i<length; i++)
+            {
+                Function_Camera.StopLive(i);
+            }
         }
         private void DockCameraButton(Type child_form)
         {
@@ -99,54 +144,12 @@ namespace DeviceUI.Camera
                 childForm.Show();
             }
         }
-        private void DockCameraDisplay()
-        {
-            //此Function程式執行後只能呼叫一次
-            int length = CCD_NAME.GetNames(typeof(CCD_NAME)).Length;
-            DisplayPanels = new CameraDisplayPanel[length];
-            for (int i = 0; i < DisplayPanels.Length; i++)
-            {
-                DisplayPanels[i] = new CameraDisplayPanel(i);
-            }
-
-            DockDisplayToPanel(Pnl_DockCameraDisplay);
-        }
         #endregion
 
         #region public function
         public void ShowFormName(bool show)
         {
 
-        }
-        public void BindingDisplayEvent()
-        {
-            //此Fcuntion程式執行後只能呼叫一次
-            int i = 0;
-
-            foreach (CameraDisplayPanel panel in DisplayPanels)
-            {
-                Function_Camera.OnImageUpdates[i] += (s, fe) =>
-                {
-                    int realID = fe.CCD_Index;
-
-                    Bitmap bmp = DisplayPanels[realID].CreateUniversalBitmap(
-                        fe.Width, fe.Height, fe.ImageData, fe.Format);
-
-                    if (this.InvokeRequired)
-                    {
-                        int index = i;
-                        this.BeginInvoke(new Action(() =>
-                        {
-                            DisplayPanels[realID].CurrentImage = bmp;
-                        }));
-                    }
-                    else
-                    {
-                        DisplayPanels[realID].CurrentImage = bmp;
-                    }
-                };
-                i++;
-            }
         }
         public void UpdateParmeter()
         {
@@ -157,24 +160,6 @@ namespace DeviceUI.Camera
         {
             ApplicationSetting.SaveRecipeFromForm<eF_CameraSetting>(this);
             ApplicationSetting.ReadAllRecipe<eF_CameraSetting>();
-        }
-        public void SwitchToCameraDisplay(int ccd)
-        {
-            if (DisplayPanels[ccd].InvokeRequired)
-                DisplayPanels[ccd].Invoke(new Action(() => SwitchToCameraDisplay(ccd)));
-            else
-                DisplayPanels[ccd].BringToFront();
-        }
-        public void DockDisplayToPanel(object container)
-        {
-            if (container is Control parent)
-            {
-                foreach (CameraDisplayPanel panel in DisplayPanels)
-                {
-                    parent.Controls.Add(panel);
-                    panel.Dock = DockStyle.Fill;
-                }
-            }
         }
         #endregion
 
@@ -201,10 +186,19 @@ namespace DeviceUI.Camera
         {
             int index = CameraButton.GetCurrentBtnNum();
 
-            SwitchToCameraDisplay(index);
-            Function_Camera.StartGrab(index);
-            Function_Camera.SoftTrigger(index);
-            Function_Camera.GetImageDisplay(index, @"C:\Users\lankon\Desktop\tmep\picture.png");
+            //CameraDisplayService.SwitchToCameraDisplay(index);
+            Function_Camera.StartLive(index);
+            //Function_Camera.StartGrab(index);
+            //Function_Camera.SoftTrigger(index);
+            //Function_Camera.GetImageDisplay(index, $@"C:\Users\lankon\Desktop\tmep\picture{index}.png");
+
+            CameraDisplayService.FitWindow(index);
+        }
+
+        private void Btn_FunctionTest1_Click(object sender, EventArgs e)
+        {
+            int index = CameraButton.GetCurrentBtnNum();
+            Function_Camera.StopLive(index);
         }
     }
 }

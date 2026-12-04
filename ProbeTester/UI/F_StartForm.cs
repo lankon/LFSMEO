@@ -80,11 +80,14 @@ namespace ProbeTester.UI
         }
         private void UpdatePage()
         {
-            IF_CameraSetting setting = ServiceProvider.GetRequiredService<IF_CameraSetting>();
+            ICameraDisplayService cameraDisplayService = ServiceProvider.GetRequiredService<ICameraDisplayService>();
             IF_CameraButton btn = ServiceProvider.GetRequiredService<IF_CameraButton>();
+            IFunction_Camera function_Camera = ServiceProvider.GetRequiredService<IFunction_Camera>();
 
-            setting.SwitchToCameraDisplay(btn.GetCurrentBtnNum());
-            setting.DockDisplayToPanel(Pnl_CCD);
+            cameraDisplayService.SwitchToCameraDisplay(btn.GetCurrentBtnNum());
+            cameraDisplayService.DockDisplayToPanel(Pnl_CCD);
+            cameraDisplayService.FitWindow(btn.GetCurrentBtnNum());
+            function_Camera.StartLive(btn.GetCurrentBtnNum());
         }
         private void LeavePage()
         {
@@ -118,7 +121,9 @@ namespace ProbeTester.UI
             //    }
             //}
             var MainTask = ServiceProvider.GetRequiredService<IBaseMainTask>();
-            MainTask.SetTask<TaskInitial>();
+            
+            //MainTask.SetTask<TaskInitial>();
+            MainTask.SetTask<TaskInitial_XYZA>();
             MainTask.Run();
         }
 
