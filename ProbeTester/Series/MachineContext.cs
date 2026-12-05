@@ -11,22 +11,16 @@ using ToolFunction;
 
 namespace ProbeTester.Series
 {
-    public partial class MachineContext
+    public partial class MachineContext:IMachineContext
     {
         public MachineContext() 
         {
-            InitialObjects();
         }
 
         #region parameter define
-        public AxisDefine Axis { get; private set; } = new AxisDefine();
         #endregion
 
         #region private function
-        private void InitialObjects()
-        {
-            Axis.Initialize(this);
-        }
         #endregion
 
         #region public function

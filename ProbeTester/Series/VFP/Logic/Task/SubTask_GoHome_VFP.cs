@@ -32,7 +32,7 @@ namespace ProbeTester.Series.VFP.Logic
         }
 
         #region parameter
-        private MachineContext Context;
+        private IMachineContext Context;
         private IF_BaseTask SubTask;                  //子流程
         private IF_StateControl F_StateControl;
         //private F_StateControl TaskForm;
@@ -137,7 +137,7 @@ namespace ProbeTester.Series.VFP.Logic
         }
         private void Preset()
         {
-            Context = Deps.ServiceProvider.GetRequiredService<MachineContext>();
+            Context = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
         }
         #endregion
 
@@ -189,22 +189,22 @@ namespace ProbeTester.Series.VFP.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
-                        Transition(WORK.GO_HOME_Z);
+                        Transition(WORK.GO_HOME_XYA);
                     }
                     break;
 
                 #region GO_HOME_Z
                 case WORK.GO_HOME_Z:
                     {
-                        Deps.DML.GoHome(Context.Axis.Axis_Z1);
-                        Deps.DML.GoHome(Context.Axis.Axis_Z2);
+                        Deps.DML.GoHome(Context.Axis_Z1);
+                        Deps.DML.GoHome(Context.Axis_Z2);
                         Transition(WORK.WAIT_GO_HOME_Z);
                     }
                     break;
                 case WORK.WAIT_GO_HOME_Z:
                     {
-                        if(Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z1) &&
-                           Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z2))
+                        if(Deps.DML.Get_Home_Complete(Context.Axis_Z1) &&
+                           Deps.DML.Get_Home_Complete(Context.Axis_Z2))
                         {
                             Transition(WORK.GO_HOME_XYA);
                         }
@@ -215,16 +215,16 @@ namespace ProbeTester.Series.VFP.Logic
                 #region GO_HOME_XYA
                 case WORK.GO_HOME_XYA:
                     {
-                        Deps.DML.GoHome(Context.Axis.Axis_X);
-                        Deps.DML.GoHome(Context.Axis.Axis_Y);
-                        Deps.DML.GoHome(Context.Axis.Axis_A);
+                        Deps.DML.GoHome(Context.Axis_X);
+                        Deps.DML.GoHome(Context.Axis_Y);
+                        Deps.DML.GoHome(Context.Axis_A);
                         Transition(WORK.WAIT_GO_HOME_XYA);
                     }
                     break;
                 case WORK.WAIT_GO_HOME_XYA:
                     {
-                        if (Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z1) &&
-                           Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z2))
+                        if (Deps.DML.Get_Home_Complete(Context.Axis_X) && Deps.DML.Get_Home_Complete(Context.Axis_Y) &&
+                            Deps.DML.Get_Home_Complete(Context.Axis_A))
                         {
                             Transition(WORK.SUCCESS);
                         }

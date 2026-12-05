@@ -1,28 +1,32 @@
-﻿using DeviceCore;
-using Microsoft.Extensions.DependencyInjection;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
+using DeviceCore;
+using ProbeTester.Base;
+using ProbeTester.Series;
 
 namespace ProbeTester.Logic
 {
     public class F_MainFormLogic
     {
-        public F_MainFormLogic(IProbeTesterMachine probeTesterMachine , IServiceProvider serviceProvider)
+        public F_MainFormLogic(IProbeTesterMachine probeTesterMachine , IMachineContext machineContext, IServiceProvider serviceProvider)
         {
             ProbeTesterMachine = probeTesterMachine;
             ServiceProvider = serviceProvider;
+            MachineContext = machineContext;
         }
 
         #region parameter define
         IProbeTesterMachine ProbeTesterMachine;
         IServiceProvider ServiceProvider;
+        IMachineContext MachineContext;
         #endregion
 
         #region private function
@@ -39,6 +43,7 @@ namespace ProbeTester.Logic
             Tool.SaveLogToFile("Load Motion Config");
             ProbeTesterMachine.DML.LoadAxisConfig();
             ProbeTesterMachine.DML.BindingAxis();
+            MachineContext.SetAxisDefine();
         }
         private void Initial_Light_Function()
         {
@@ -68,7 +73,7 @@ namespace ProbeTester.Logic
 
         public void ReadAllSetting()
         {
-            //ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
+            ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
             //ApplicationSetting.ReadAllRecipe<eF_Recipe>();
             //ApplicationSetting.ReadAllRecipe<eF_ParameterSetting>();
 

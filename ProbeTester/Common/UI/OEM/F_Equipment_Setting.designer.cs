@@ -135,7 +135,7 @@ namespace ProbeTester.UI
             this.Cmbx_Series.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Cmbx_Series.FormattingEnabled = true;
             this.Cmbx_Series.Items.AddRange(new object[] {
-            "MirrorAA"});
+            "VFP"});
             this.Cmbx_Series.Location = new System.Drawing.Point(305, 32);
             this.Cmbx_Series.Name = "Cmbx_Series";
             this.Cmbx_Series.Size = new System.Drawing.Size(129, 28);

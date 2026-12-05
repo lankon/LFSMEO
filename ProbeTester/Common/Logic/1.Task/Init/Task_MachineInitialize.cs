@@ -11,9 +11,9 @@ using ProbeTester.Series.VFP.Logic;
 namespace ProbeTester.Logic
 {
     #region Task
-    public class Task_MotionInitialize : IBaseTask<Task_MotionInitialize.WORK>
+    public class Task_MachineInitialize : IBaseTask<Task_MachineInitialize.WORK>
     {
-        public Task_MotionInitialize(IBaseTaskDependence dependencies, IF_StateControl f_StateControl,
+        public Task_MachineInitialize(IBaseTaskDependence dependencies, IF_StateControl f_StateControl,
                                      string set_state = "Default")
                                      : base(dependencies)
         {
@@ -32,7 +32,7 @@ namespace ProbeTester.Logic
         }
 
         #region parameter
-        private MachineContext Context;
+        private IMachineContext Context;
         private IF_BaseTask SubTask_Home;                  //子流程
         private IF_StateControl F_StateControl;
 
@@ -65,8 +65,7 @@ namespace ProbeTester.Logic
         #region private function
         private void Preset()
         {
-            Context = Deps.ServiceProvider.GetRequiredService<MachineContext>();
-
+            Context = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
         }
 
         private void MultiAxisGoHome(int[] axisArray, WORK next_state)
@@ -226,7 +225,7 @@ namespace ProbeTester.Logic
                     break;
                 #endregion
 
-                #region 
+                #region AXIS_GO_HOME
                 case WORK.AXIS_GO_HOME:
                     {
                         eSeries series = Context.GetMachineSeriesType();

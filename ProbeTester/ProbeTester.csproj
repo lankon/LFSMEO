@@ -132,7 +132,7 @@
     <Compile Include="Dirty\Task_MotionInitialize_DETester.cs" />
     <Compile Include="IProbeTesterMachine.cs" />
     <Compile Include="Common\Logic\0.Thread\MainTask.cs" />
-    <Compile Include="Common\Logic\1.Task\Init\Task_MotionInitialize.cs" />
+    <Compile Include="Common\Logic\1.Task\Init\Task_MachineInitialize.cs" />
     <Compile Include="Dirty\1.LoadNest\SubTask\SubTask_LoadNest_DETester.cs" />
     <Compile Include="Dirty\1.LoadNest\Task_LoadNest.cs" />
     <Compile Include="Dirty\DEFindCenter\SubTask\SubTask_DEFindFeature.cs" />
@@ -200,6 +200,7 @@
     <Compile Include="Common\UI\F_StateControl.designer.cs">
       <DependentUpon>F_StateControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Series\IMachineContext.cs" />
     <Compile Include="Series\MachineContext.cs" />
     <Compile Include="Series\MachineContext_AxisDefine.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoSafePos_VFP.cs" />

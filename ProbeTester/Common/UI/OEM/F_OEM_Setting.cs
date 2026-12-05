@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-
 using ToolFunction;
 using DeviceCore;
 using ProbeTester.Base;
@@ -142,6 +141,18 @@ namespace ProbeTester.UI
             var io = ServiceProvider.GetRequiredService<IF_IO_Card>();
 
             if (io is Form form)
+            {
+                Tool.HideElementOnPanel(Scope.MainPanel);
+                Tool.SetForm(Scope.MainPanel, form);
+                form.Show();
+            }
+        }
+
+        private void Btn_EquipmentSetting_Click(object sender, EventArgs e)
+        {
+            var setting = ServiceProvider.GetRequiredService<F_Equipment_Setting>();
+
+            if (setting is Form form)
             {
                 Tool.HideElementOnPanel(Scope.MainPanel);
                 Tool.SetForm(Scope.MainPanel, form);
