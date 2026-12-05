@@ -32,12 +32,12 @@ namespace AAMachine.UI
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.Cmbx_MachineType = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.Cmbx_ShowFormName = new System.Windows.Forms.ComboBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.Cmbx_ModuleType = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.Cmbx_ShowFormName = new System.Windows.Forms.ComboBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.SuspendLayout();
@@ -89,6 +89,29 @@ namespace AAMachine.UI
             this.label3.Text = "Machine";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // label5
+            // 
+            this.label5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label5.Location = new System.Drawing.Point(6, 41);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(289, 35);
+            this.label5.TabIndex = 7;
+            this.label5.Text = "Debug Show Form Name";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Cmbx_ShowFormName
+            // 
+            this.Cmbx_ShowFormName.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Cmbx_ShowFormName.FormattingEnabled = true;
+            this.Cmbx_ShowFormName.Items.AddRange(new object[] {
+            "NoUse",
+            "Use"});
+            this.Cmbx_ShowFormName.Location = new System.Drawing.Point(304, 44);
+            this.Cmbx_ShowFormName.Name = "Cmbx_ShowFormName";
+            this.Cmbx_ShowFormName.Size = new System.Drawing.Size(129, 28);
+            this.Cmbx_ShowFormName.TabIndex = 8;
+            this.Cmbx_ShowFormName.Tag = "0";
+            // 
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.OutsetDouble;
@@ -112,7 +135,8 @@ namespace AAMachine.UI
             this.Cmbx_ModuleType.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Cmbx_ModuleType.FormattingEnabled = true;
             this.Cmbx_ModuleType.Items.AddRange(new object[] {
-            "MirrorAA"});
+            "MirrorAA",
+            "DETester"});
             this.Cmbx_ModuleType.Location = new System.Drawing.Point(305, 32);
             this.Cmbx_ModuleType.Name = "Cmbx_ModuleType";
             this.Cmbx_ModuleType.Size = new System.Drawing.Size(129, 28);
@@ -140,29 +164,6 @@ namespace AAMachine.UI
             this.label2.TabIndex = 9;
             this.label2.Text = "Equipment Module";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label5
-            // 
-            this.label5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label5.Location = new System.Drawing.Point(6, 41);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(289, 35);
-            this.label5.TabIndex = 7;
-            this.label5.Text = "Debug Show Form Name";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Cmbx_ShowFormName
-            // 
-            this.Cmbx_ShowFormName.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.Cmbx_ShowFormName.FormattingEnabled = true;
-            this.Cmbx_ShowFormName.Items.AddRange(new object[] {
-            "NoUse",
-            "Use"});
-            this.Cmbx_ShowFormName.Location = new System.Drawing.Point(304, 44);
-            this.Cmbx_ShowFormName.Name = "Cmbx_ShowFormName";
-            this.Cmbx_ShowFormName.Size = new System.Drawing.Size(129, 28);
-            this.Cmbx_ShowFormName.TabIndex = 8;
-            this.Cmbx_ShowFormName.Tag = "0";
             // 
             // F_Equipment_Setting
             // 

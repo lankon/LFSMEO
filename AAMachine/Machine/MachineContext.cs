@@ -32,6 +32,7 @@ namespace AAMachine.Machine
         #region public function
         public eModuleType GetModuleType()
         {
+            int type = ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ModuleType);
             eModuleType moduleType = (eModuleType)ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ModuleType);
         
             return moduleType;

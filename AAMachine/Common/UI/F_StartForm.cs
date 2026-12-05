@@ -15,10 +15,12 @@ using ToolFunction;
 using MILX_ImageFunction;
 
 using AAMachine.Base;
-using AAMachine.Logic;
 using AAMachine.Device.QuantaMeasureAPI.Z23A;
 using AAMachine.Device.QuantaMeasureAPI.Base;
+using AAMachine.Logic;
 using AAMachine.Logic.ImageMethod;
+
+using AAMachine.Machine.DETester.Task;
 
 namespace AAMachine.UI
 {
@@ -94,7 +96,8 @@ namespace AAMachine.UI
             try
             {
                 var MainTask = ServiceProvider.GetRequiredService<IBaseMainTask>();
-                MainTask.SetTask<Task_MotionInitialize_MirrorAA>();
+                //MainTask.SetTask<Task_MotionInitialize_MirrorAA>();
+                MainTask.SetTask<Task_MotionInitialize_DETester>();
                 MainTask.Run();
             }
             catch (Exception ex)

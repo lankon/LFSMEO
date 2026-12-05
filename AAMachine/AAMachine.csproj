@@ -144,6 +144,8 @@
     <Compile Include="Machine\BDSA\UI\F_BackSetting1.designer.cs">
       <DependentUpon>F_BackSetting1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Machine\DETester\Logic\Task\Task_Exhibition_DETester.cs" />
+    <Compile Include="Machine\DETester\Logic\Task\Task_MotionInitialize_DETester.cs" />
     <Compile Include="Machine\MachineContext.cs" />
     <Compile Include="Machine\MachineContext_AxisDefine.cs" />
     <Compile Include="Machine\BDSA\Logic\1.Task\0.Init\Task_MotionInitialize_BDSA.cs" />

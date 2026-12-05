@@ -6,12 +6,13 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 
 using AAMachine.Base;
-using AAMachine.UI;
 using AAMachine.Logic;
+using AAMachine.UI;
 using AAMachine.Machine;
 
 using AAMachine.Machine.BDSA.Task;
 using AAMachine.Machine.BDSA.UI;
+using AAMachine.Machine.DETester.Task;
 
 namespace AAMachine
 {
@@ -31,7 +32,9 @@ namespace AAMachine
             services.AddSingleton<IBaseMainTask, MainTask>();
             //services.AddSingleton<IBaseMainTaskMulti, MainTaskMulti>();
             services.AddSingleton<IBaseTaskDependence, BaseTaskDependence>();
+            // 要再想一下,不應該所有機型的Thread都要在這邊定義
             services.AddTransient<Task_MotionInitialize_MirrorAA>();
+            services.AddTransient<Task_MotionInitialize_DETester>();
             services.AddSingleton<MachineContext>();
             services.AddTransient<Task_MotionInitialize_BDSA>();
 

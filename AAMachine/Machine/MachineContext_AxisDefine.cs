@@ -41,10 +41,8 @@ namespace AAMachine.Machine
 
                 if (type == eModuleType.MIRROR_AA)
                     SetAxisDefine_MirrorAA();
-
-
-
-
+                else if (type == eModuleType.DETESTER)
+                    SetAxisDefine_DETESTER();
             }
 
             #region private function
@@ -61,6 +59,15 @@ namespace AAMachine.Machine
                 Axis_A = (int)AXIS_NAME.AXIS_A;
                 Axis_TX = (int)AXIS_NAME.AXIS_AX;
                 Axis_TY = (int)AXIS_NAME.AXIS_AY;
+            }
+            private void SetAxisDefine_DETESTER()
+            {
+                Axis_X = (int)AXIS_NAME.AXIS_X;
+                Axis_Y = (int)AXIS_NAME.AXIS_Y;
+                Axis_Z = (int)AXIS_NAME.AXIS_Z;
+                Axis_A = (int)AXIS_NAME.AXIS_A;
+                Axis_TX = (int)AXIS_NAME.AXIS_P;
+                Axis_TY = (int)AXIS_NAME.AXIS_Q;
             }
             #endregion
         }

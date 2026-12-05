@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
 using DeviceCore;
+using AAMachine.Base;
 using AAMachine.Machine;
 
 namespace AAMachine.Logic
@@ -72,7 +73,7 @@ namespace AAMachine.Logic
 
         public void ReadAllSetting()
         {
-            //ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
+            ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
             //ApplicationSetting.ReadAllRecipe<eF_Recipe>();
             //ApplicationSetting.ReadAllRecipe<eF_ParameterSetting>();
 
