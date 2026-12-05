@@ -7,14 +7,15 @@ using System.Threading;
 
 using ToolFunction;
 using ProbeTester.Base;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ProbeTester.Series.VFP.Logic
 {
     public class SubTask_GoHome_VFP : IBaseTask<SubTask_GoHome_VFP.WORK>
     {
         public SubTask_GoHome_VFP(IBaseTaskDependence dependencies, 
-                          IF_StateControl f_StateControl,  
-                          string set_state = "Default") : base(dependencies)
+                                  IF_StateControl f_StateControl,  
+                                  string set_state = "Default") : base(dependencies)
         {
             TaskName = this.GetType().Name;
             State = WORK.INITIAL;
@@ -31,6 +32,7 @@ namespace ProbeTester.Series.VFP.Logic
         }
 
         #region parameter
+        private MachineContext Context;
         private IF_BaseTask SubTask;                  //子流程
         private IF_StateControl F_StateControl;
         //private F_StateControl TaskForm;
@@ -40,9 +42,11 @@ namespace ProbeTester.Series.VFP.Logic
             INITIAL,
             IDLE,
 
-            RUNNING,
-            RUNNING_1,
-            RUNNING_2,
+            GO_HOME_Z,
+            WAIT_GO_HOME_Z,
+
+            GO_HOME_XYA,
+            WAIT_GO_HOME_XYA,
 
             END,
 
@@ -131,6 +135,10 @@ namespace ProbeTester.Series.VFP.Logic
 
             return res;
         }
+        private void Preset()
+        {
+            Context = Deps.ServiceProvider.GetRequiredService<MachineContext>();
+        }
         #endregion
 
         #region public function
@@ -180,19 +188,50 @@ namespace ProbeTester.Series.VFP.Logic
             {
                 case WORK.INITIAL:
                     {
-                        Transition(WORK.RUNNING);
+                        Preset();
+                        Transition(WORK.GO_HOME_Z);
                     }
                     break;
-                case WORK.RUNNING:
+
+                #region GO_HOME_Z
+                case WORK.GO_HOME_Z:
                     {
-                        Transition(WORK.RUNNING_1);
+                        Deps.DML.GoHome(Context.Axis.Axis_Z1);
+                        Deps.DML.GoHome(Context.Axis.Axis_Z2);
+                        Transition(WORK.WAIT_GO_HOME_Z);
                     }
                     break;
-                case WORK.RUNNING_1:
+                case WORK.WAIT_GO_HOME_Z:
                     {
-                        Transition(WORK.SUCCESS);
+                        if(Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z1) &&
+                           Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z2))
+                        {
+                            Transition(WORK.GO_HOME_XYA);
+                        }
                     }
                     break;
+                #endregion
+
+                #region GO_HOME_XYA
+                case WORK.GO_HOME_XYA:
+                    {
+                        Deps.DML.GoHome(Context.Axis.Axis_X);
+                        Deps.DML.GoHome(Context.Axis.Axis_Y);
+                        Deps.DML.GoHome(Context.Axis.Axis_A);
+                        Transition(WORK.WAIT_GO_HOME_XYA);
+                    }
+                    break;
+                case WORK.WAIT_GO_HOME_XYA:
+                    {
+                        if (Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z1) &&
+                           Deps.DML.Get_Home_Complete(Context.Axis.Axis_Z2))
+                        {
+                            Transition(WORK.SUCCESS);
+                        }
+                    }
+                    break;
+                #endregion
+
                 case WORK.SUCCESS:
                     {
                         SetStatus(TASK_STATUS.SUCCESS);
