@@ -233,6 +233,11 @@ namespace Device_Virtual
         {
             throw new NotImplementedException();
         }
+
+        public int SetAOutput(byte cardNo = 0, byte lineNo = 0, byte devNo = 0, byte port = 0, double voltage = 0, string range = "")
+        {
+            return 0;
+        }
         #endregion
     }
 }

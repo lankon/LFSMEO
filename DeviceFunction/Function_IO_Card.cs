@@ -65,6 +65,7 @@ namespace DeviceFunction
         {
             F_IO = f_io;
         }
+
         public bool Initial_All_IO()
         {
             bool UseMN200 = false, UseP32C32 = false, UsePcisDask = false, UseAPS = false, Virtual = false ;
@@ -111,6 +112,40 @@ namespace DeviceFunction
                         .GroupBy(x => x.Title_Name)
                         .ToDictionary(g => g.Key, g => g.First());
         }
+
+        public bool SetAOutputValue(EIOName name, double value)
+        {
+            ioListDict.TryGetValue(name.ToString(), out IOData iOData);
+
+            if (iOData == null)
+                return false;
+
+            byte card = (byte)iOData.Title_CardNum;
+            byte lineNo = (byte)iOData.Title_LineNum;
+            byte devNo = (byte)iOData.Title_DevNum;
+            byte port = (byte)iOData.Title_IO_Num;
+            string range = iOData.Title_Range;
+
+            for (int j = 0; j < IO.Count; j++)
+            {
+                if (IO[j].GetName() != iOData.Title_CardType)
+                    continue;
+
+                int res = IO[j].SetAOutput(card, lineNo, devNo, port, value, range);
+
+                if (res != 0)
+                {
+                    Tool.SaveLogToFile($"SetAOutputValue失敗, Name:{name}, Value:{value}, CardType:{iOData.Title_CardType}, CardNum:{card}, LineNum:{lineNo}, DevNum:{devNo}, Port:{port}, Range:{range}", level: "ERR");
+                    return false;
+                }
+
+                return true;
+            }
+
+            Tool.SaveLogToFile($"SetAOutputValue失敗, No Device", level: "ERR");
+            return false;
+        }
+
         public double GetAInputStatus(EIOCardType CardType, byte card, byte lineNo, byte devNo, byte port,string range, int iList)
         {
             for (int i = 0; i < IO.Count; i++)
@@ -146,6 +181,7 @@ namespace DeviceFunction
 
             return -1;
         }
+        
         public bool GetInputStatus(EIOCardType CardType, byte card, byte lineNo, byte devNo, byte port, int iList)
         {
             for (int i = 0; i < IO.Count; i++)
@@ -189,6 +225,7 @@ namespace DeviceFunction
             
             return false;
         }
+        
         public bool GetOutputStatus(EIOCardType CardType,byte cardNo, byte lineNo, byte devNo, byte port, int iList)
         {
             for (int i = 0; i < IO.Count; i++)
@@ -278,7 +315,6 @@ namespace DeviceFunction
 
             return 0;
         }
-
         public int Clear_AI_VirtualData()
         {
             for (int j = 0; j < IO.Count; j++)
@@ -292,7 +328,6 @@ namespace DeviceFunction
 
             return 0;
         }
-
         public void AddIORule(int outputCardNo, int outputLineNo, int outputDevNo, int outputPort, bool outputValue,
                               params (int inputCardNo, int inputLineNo, int inputDevNo, int inputPort, bool inputValue)[] effects)
         {
@@ -305,7 +340,6 @@ namespace DeviceFunction
                     card_virtual.AddIORule(outputCardNo, outputLineNo, outputDevNo, outputPort, outputValue, effects);
             }
         }
-
         public int AddIORule(EIOName out_name, bool out_value, params(EIOName in_name, bool int_value)[] effects)
         {
             ioListDict.TryGetValue(out_name.ToString(), out IOData iOData);
