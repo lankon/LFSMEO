@@ -164,10 +164,10 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Common\UI\F_MainForm.cs">
+    <Compile Include="Common\UI\Standard\F_MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Common\UI\F_MainForm.designer.cs">
+    <Compile Include="Common\UI\Standard\F_MainForm.designer.cs">
       <DependentUpon>F_MainForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\UI\OEM\F_OEM_Setting.cs">
@@ -194,10 +194,10 @@
     <Compile Include="Common\UI\F_StartForm_ButtonGroup.designer.cs">
       <DependentUpon>F_StartForm_ButtonGroup.cs</DependentUpon>
     </Compile>
-    <Compile Include="Common\UI\F_StateControl.cs">
+    <Compile Include="Common\UI\Standard\F_StateControl.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Common\UI\F_StateControl.designer.cs">
+    <Compile Include="Common\UI\Standard\F_StateControl.designer.cs">
       <DependentUpon>F_StateControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Series\IMachineContext.cs" />
@@ -214,7 +214,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Common\UI\F_MainForm.resx">
+    <EmbeddedResource Include="Common\UI\Standard\F_MainForm.resx">
       <DependentUpon>F_MainForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\OEM\F_OEM_Setting.resx">
@@ -229,7 +229,7 @@
     <EmbeddedResource Include="Common\UI\F_StartForm_ButtonGroup.resx">
       <DependentUpon>F_StartForm_ButtonGroup.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Common\UI\F_StateControl.resx">
+    <EmbeddedResource Include="Common\UI\Standard\F_StateControl.resx">
       <DependentUpon>F_StateControl.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
