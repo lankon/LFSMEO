@@ -118,6 +118,7 @@
   <ItemGroup>
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
+    <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />
     <Compile Include="Dirty\eF_DataCalculate.cs" />
     <Compile Include="Common\Base\eElement_Form\eF_Equipment_Setting.cs" />
     <Compile Include="Common\Base\IBaseMainTask.cs" />
@@ -152,11 +153,11 @@
     <Compile Include="Common\Logic\2.FormLogic\F_DataCalculateLogic.cs" />
     <Compile Include="Common\Logic\2.FormLogic\F_MainFormLogic.cs" />
     <Compile Include="Common\Logic\2.FormLogic\F_StartFormLogic.cs" />
-    <Compile Include="Common\Logic\Function\DataFilter.cs" />
-    <Compile Include="Common\Logic\Function\HousingFindConer.cs" />
-    <Compile Include="Common\Logic\Function\MirrorFindCenter.cs" />
-    <Compile Include="Common\Logic\Function\ProbeTesterFunction.cs" />
-    <Compile Include="Common\Logic\Function\RTCP_Ctrl.cs" />
+    <Compile Include="Dirty\Function\DataFilter.cs" />
+    <Compile Include="Dirty\Function\HousingFindConer.cs" />
+    <Compile Include="Dirty\Function\MirrorFindCenter.cs" />
+    <Compile Include="Dirty\Function\ProbeTesterFunction.cs" />
+    <Compile Include="Dirty\Function\RTCP_Ctrl.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ProbeTesterAssemble.cs" />
     <Compile Include="ProbeTesterMachine.cs" />
@@ -262,7 +263,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Common\Logic\Function\Matrox.MatroxImagingLibrary.dll" />
+    <Content Include="Dirty\Function\Matrox.MatroxImagingLibrary.dll" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

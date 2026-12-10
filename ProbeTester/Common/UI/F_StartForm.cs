@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -478,6 +478,177 @@ namespace ProbeTester.UI
         private void Btn_MoveX_P_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private async void Btn_MILServerTest_Click(object sender, EventArgs e)
+        {
+            string templateFile;
+            string sourceFile;
+
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Filter = "圖片檔案|*.bmp;*.png;*.jpg;*.jpeg;*.tif;*.tiff|所有檔案|*.*";
+                dialog.Multiselect = false;
+                dialog.Title = "選擇樣板圖";
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;
+                templateFile = dialog.FileName;
+
+                dialog.FileName = string.Empty;
+                dialog.Title = "選擇待搜尋圖";
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;
+                sourceFile = dialog.FileName;
+            }
+
+            Btn_MILServerTest.Enabled = false;
+            try
+            {
+                //比對放到背景執行，避免影像處理期間凍結表單。
+                MILServerTestResult testResult = await Task.Run(
+                    () => RunMILServerTest(templateFile, sourceFile));
+
+                List<MILServer.PatternMatchResult> results = testResult.Matches;
+                StringBuilder message = new StringBuilder();
+                message.AppendLine("樣板圖：" + Path.GetFileName(templateFile));
+                message.AppendLine("待搜尋圖：" + Path.GetFileName(sourceFile));
+                message.AppendLine("找到數量：" + results.Count);
+
+                if (results.Count == 0)
+                    message.AppendLine("沒有找到符合條件的樣板。");
+
+                for (int i = 0; i < results.Count; i++)
+                {
+                    MILServer.PatternMatchResult result = results[i];
+                    message.AppendLine(string.Format(
+                        "{0}. CenterX={1:F2}, CenterY={2:F2}, Angle={3:F2}, Score={4:F2} (RawX={5:F2}, RawY={6:F2})",
+                        i + 1, result.CenterX, result.CenterY,
+                        result.Angle, result.Score, result.X, result.Y));
+                }
+
+                message.AppendLine("結果圖片：" + testResult.ImageFile);
+
+                MessageBox.Show(this, message.ToString(), "PatternMatch測試",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "PatternMatch測試失敗：" + ex.Message,
+                    "PatternMatch測試", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Btn_MILServerTest.Enabled = true;
+            }
+        }
+
+        //[讀取測試圖片，影像鎖定期間直接傳入DLL，不轉換像素格式]
+        private static MILServerTestResult RunMILServerTest(string templateFile, string sourceFile)
+        {
+            using (Bitmap template = new Bitmap(templateFile))
+            using (Bitmap source = new Bitmap(sourceFile))
+            {
+                long record_time;
+                List<MILServer.PatternMatchResult> results;
+                int templateBytePerPixel = GetMILTestBytePerPixel(template);
+                int sourceBytePerPixel = GetMILTestBytePerPixel(source);
+
+                BitmapData templateData = template.LockBits(
+                    new Rectangle(0, 0, template.Width, template.Height),
+                    ImageLockMode.ReadOnly, template.PixelFormat);
+                try
+                {
+                    MILServer matcher = new MILServer(new MILServer.ImageData()
+                    {
+                        Buffer = templateData.Scan0,
+                        Width = template.Width,
+                        Height = template.Height,
+                        Stride = templateData.Stride,
+                        BytePerPixel = templateBytePerPixel,
+                    })
+                    {
+                        ScoreMin = 40,
+                        MaxSearch = 100,
+                        StartAngle = 0,
+                        AngleRange = 5,
+                    };
+
+                    BitmapData sourceData = source.LockBits(
+                        new Rectangle(0, 0, source.Width, source.Height),
+                        ImageLockMode.ReadOnly, source.PixelFormat);
+
+                    Tool.ResetTimeCount(out record_time);
+
+                    try
+                    {
+                        results = matcher.PatternMatch(new MILServer.ImageData()
+                        {
+                            Buffer = sourceData.Scan0,
+                            Width = source.Width,
+                            Height = source.Height,
+                            Stride = sourceData.Stride,
+                            BytePerPixel = sourceBytePerPixel,
+                        });
+                    }
+                    finally
+                    {
+                        source.UnlockBits(sourceData);
+                    }
+                }
+                finally
+                {
+                    template.UnlockBits(templateData);
+                }
+
+                Tool.GetTime(record_time, "us");
+                return SaveMILServerTestResult(source, results);
+            }
+        }
+
+        private class MILServerTestResult
+        {
+            public List<MILServer.PatternMatchResult> Matches { get; set; }
+            public string ImageFile { get; set; }
+        }
+
+        //[在顯示用副本標記中心，不修改原始比對影像]
+        private static MILServerTestResult SaveMILServerTestResult(
+            Bitmap source, List<MILServer.PatternMatchResult> matches)
+        {
+            string directory = @"C:\Users\leo_li\Desktop\WaferMonitorApp";
+            Directory.CreateDirectory(directory);
+            string imageFile = Path.Combine(directory, "wafer_match_result_" +
+                DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "_" +
+                Guid.NewGuid().ToString("N").Substring(0, 8) + ".bmp");
+
+            MILServer.SavePatternMatchResultImage(source, matches, imageFile);
+
+            return new MILServerTestResult()
+            {
+                Matches = matches,
+                ImageFile = imageFile,
+            };
+        }
+
+        //[只接受DLL支援的原始像素格式，8位元索引圖須為標準灰階色盤]
+        private static int GetMILTestBytePerPixel(Bitmap image)
+        {
+            if (image.PixelFormat == PixelFormat.Format24bppRgb)
+                return 3;
+
+            if (image.PixelFormat == PixelFormat.Format8bppIndexed)
+            {
+                Color[] palette = image.Palette.Entries;
+                for (int i = 0; i < palette.Length; i++)
+                {
+                    if (palette[i].R != i || palette[i].G != i || palette[i].B != i)
+                        throw new ArgumentException("8位元圖片須使用標準灰階色盤，不能直接傳入彩色索引圖。");
+                }
+                return 1;
+            }
+
+            throw new ArgumentException("圖片格式為" + image.PixelFormat +
+                "，請選擇8位元灰階或24位元彩色圖片。此測試不自動轉換像素格式。");
         }
 
         //private void ShowFinderResult(string imageFile, HousingFindConer.FindCenterResult result)
