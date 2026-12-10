@@ -7,8 +7,17 @@ using System.Runtime.InteropServices;
 
 namespace ProbeTester.Logic
 {
-    public class MILServer
+    public class MILServer : IDisposable
     {
+        public MILServer()
+        {
+        }
+
+        public MILServer(string templateFile)
+        {
+            SetTemplate(templateFile);
+        }
+
         public MILServer(ImageData template)
         {
             SetTemplate(template);
@@ -17,6 +26,8 @@ namespace ProbeTester.Logic
         #region parameter define
         private static readonly object MatchLock = new object();    // 所有實例共用的比對鎖，避免同時呼叫原生DLL
         private ImageData Template;     // 目前樣板的指標與影像資訊
+        private OwnedImage TemplateImage; // 從檔案載入的樣板由本類別持有；外部指標不在此釋放。
+        private bool IsDisposed;
 
         public double ScoreMin { get; set; } = 80;  // 最低比對分數，直接傳入DLL的tolerance。
         public int MaxSearch { get; set; } = 1;     // 最多搜尋的比對結果數量。
@@ -55,6 +66,114 @@ namespace ProbeTester.Logic
         #endregion
 
         #region private function
+        // 持有影像與LockBits鎖定，確保ImageData.Buffer在使用期間保持有效。
+        private sealed class OwnedImage : IDisposable
+        {
+            public Bitmap Bitmap { get; private set; }
+            public ImageData Data { get; private set; }
+            private BitmapData LockedData;
+
+            public OwnedImage(string imageFile)
+            {
+                if (string.IsNullOrWhiteSpace(imageFile))
+                    throw new ArgumentException("圖片路徑不可為空。", nameof(imageFile));
+
+                try
+                {
+                    using (Bitmap decoded = new Bitmap(imageFile))
+                    {
+                        int bytesPerPixel = GetBytePerPixel(decoded);
+                        // 建立獨立像素緩衝區；Bitmap.Clone仍可能保留解碼器對原檔案的鎖定。
+                        Bitmap = new Bitmap(decoded.Width, decoded.Height, decoded.PixelFormat);
+                        if (bytesPerPixel == 1)
+                            Bitmap.Palette = decoded.Palette;
+                        LockedData = Bitmap.LockBits(new Rectangle(0, 0, Bitmap.Width, Bitmap.Height),
+                            ImageLockMode.ReadWrite, Bitmap.PixelFormat);
+                        Data = new ImageData
+                        {
+                            Buffer = LockedData.Scan0,
+                            Width = Bitmap.Width,
+                            Height = Bitmap.Height,
+                            Stride = LockedData.Stride,
+                            BytePerPixel = bytesPerPixel,
+                        };
+                        if (Data.Stride <= 0 || Data.Stride < (long)Data.Width * bytesPerPixel)
+                            throw new ArgumentException("圖片Stride須為正值，且不得小於Width × BytePerPixel。", nameof(imageFile));
+
+                        BitmapData decodedData = decoded.LockBits(new Rectangle(0, 0, decoded.Width, decoded.Height),
+                            ImageLockMode.ReadOnly, decoded.PixelFormat);
+                        try
+                        {
+                            int rowBytes = checked(decoded.Width * bytesPerPixel);
+                            byte[] row = new byte[rowBytes];
+                            for (int y = 0; y < decoded.Height; y++)
+                            {
+                                Marshal.Copy(IntPtr.Add(decodedData.Scan0, checked(y * decodedData.Stride)), row, 0, rowBytes);
+                                Marshal.Copy(row, 0, IntPtr.Add(Data.Buffer, checked(y * Data.Stride)), rowBytes);
+                            }
+                        }
+                        finally
+                        {
+                            decoded.UnlockBits(decodedData);
+                        }
+                    }
+                }
+                catch
+                {
+                    Dispose();
+                    throw;
+                }
+            }
+
+            private static int GetBytePerPixel(Bitmap image)
+            {
+                if (image.PixelFormat == PixelFormat.Format24bppRgb)
+                    return 3;
+                if (image.PixelFormat == PixelFormat.Format8bppIndexed)
+                {
+                    Color[] palette = image.Palette.Entries;
+                    for (int i = 0; i < palette.Length; i++)
+                    {
+                        if (palette[i].R != i || palette[i].G != i || palette[i].B != i)
+                            throw new ArgumentException("8位元圖片須使用標準灰階色盤，不能直接傳入彩色索引圖。");
+                    }
+                    return 1;
+                }
+                throw new ArgumentException("圖片格式為" + image.PixelFormat +
+                    "，請選擇8位元灰階或24位元彩色圖片。不自動轉換像素格式。");
+            }
+
+            public void Unlock()
+            {
+                if (LockedData != null)
+                {
+                    Bitmap.UnlockBits(LockedData);
+                    LockedData = null;
+                    if (Data != null)
+                        Data.Buffer = IntPtr.Zero;
+                }
+            }
+
+            public void Dispose()
+            {
+                try
+                {
+                    Unlock();
+                }
+                finally
+                {
+                    Bitmap?.Dispose();
+                    Bitmap = null;
+                }
+            }
+        }
+
+        private void ThrowIfDisposed()
+        {
+            if (IsDisposed)
+                throw new ObjectDisposedException(nameof(MILServer));
+        }
+
         private ImageData CopyImageData(ImageData image, string name)
         {
             ImageData nullData = new ImageData() { Buffer = IntPtr.Zero, Width = 0, Height = 0, Stride = 0, BytePerPixel = 0 };
@@ -87,7 +206,30 @@ namespace ProbeTester.Logic
 
         #region public function
         /// <summary>
-        /// 設定比對樣板，只保存影像指標與資訊，不複製像素。
+        /// 讀取並保留樣板，直到更換樣板或Dispose；讀取失敗時保留原樣板。
+        /// </summary>
+        public void SetTemplate(string templateFile)
+        {
+            lock (MatchLock)
+            {
+                ThrowIfDisposed();
+                OwnedImage next = new OwnedImage(templateFile);
+                try
+                {
+                    TemplateImage?.Dispose();
+                    TemplateImage = next;
+                    Template = next.Data;
+                }
+                catch
+                {
+                    next.Dispose();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 設定比對樣板
         /// </summary>
         /// <remarks>
         /// 樣板記憶體須保持有效且內容不變，直到不再使用或更換樣板，並完成使用舊樣板的比對。
@@ -96,20 +238,60 @@ namespace ProbeTester.Logic
         /// </remarks>
         public void SetTemplate(ImageData template)
         {
-            ImageData data = CopyImageData(template, nameof(template));
             lock (MatchLock)
             {
+                ThrowIfDisposed();
+                ImageData data = CopyImageData(template, nameof(template));
+                TemplateImage?.Dispose();
+                TemplateImage = null;
                 Template = data;
             }
         }
 
         /// <summary>
-        /// 使用目前樣板比對來源影像，回傳位置、中心、角度與分數；未找到時回傳空集合。
+        /// 每次讀取不同的搜尋影像；比對及選擇性的結果存圖完成後立即釋放搜尋影像。
+        /// 樣板仍保留，可繼續呼叫。resultImageFile省略時不存圖。
+        /// </summary>
+        public List<PatternMatchResult> PatternMatch(string sourceFile, string resultImageFile = null)
+        {
+            lock (MatchLock)
+            {
+                ThrowIfDisposed();
+                using (OwnedImage source = new OwnedImage(sourceFile))
+                {
+                    List<PatternMatchResult> results = PatternMatch(source.Data);
+                    if (resultImageFile != null)
+                    {
+                        source.Unlock();
+                        SavePatternMatchResultImage(source.Bitmap, results, resultImageFile);
+                    }
+                    return results;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 釋放內部持有的樣板；外部傳入的ImageData.Buffer仍由呼叫端管理。
+        /// 可重複呼叫，釋放後不可再使用本實例。
+        /// </summary>
+        public void Dispose()
+        {
+            lock (MatchLock)
+            {
+                if (IsDisposed)
+                    return;
+                TemplateImage?.Dispose();
+                TemplateImage = null;
+                Template = null;
+                IsDisposed = true;
+            }
+        }
+
+        /// <summary>
+        /// 使用目前樣板比對來源影像，回傳位置、中心、角度與分數；未找到時回傳空集合
         /// </summary>
         /// <remarks>
-        /// 比對期間不可修改或釋放來源與樣板記憶體；本方法不釋放傳入的Buffer。
-        /// 呼叫端須以try/finally確保來源影像UnlockBits或釋放原生記憶體；樣板仍須保留至不再使用。
-        /// 回傳集合由GC回收，不需Dispose；原始Bitmap由呼叫端Dispose。
+        /// 呼叫端須以try/finally確保來源影像UnlockBits或釋放原生記憶體
         /// </remarks>
         public List<PatternMatchResult> PatternMatch(ImageData source)
         {
@@ -117,9 +299,13 @@ namespace ProbeTester.Logic
             if (!Environment.Is64BitProcess)
                 throw new PlatformNotSupportedException("PatternMatch須使用x64程序及x64版本的FT_NewImageLibrary.dll。");
 
-            //原生演算法可能使用共用狀態，本類別的比對統一循序執行。
             lock (MatchLock)
             {
+                ThrowIfDisposed();
+                if (Template == null || Template.Buffer == IntPtr.Zero)
+                    throw new InvalidOperationException("請先設定有效的樣板影像。");
+                if (image.Buffer == IntPtr.Zero)
+                    throw new ArgumentException("搜尋影像不可為空。", nameof(source));
                 int maxSearch = MaxSearch;
                 double scoreMin = ScoreMin;
                 double startAngle = StartAngle;
@@ -127,12 +313,6 @@ namespace ProbeTester.Logic
 
                 if (Template.Width > image.Width || Template.Height > image.Height)
                     throw new ArgumentException("搜尋影像尺寸不可小於樣板。", nameof(source));
-                if (maxSearch <= 0)
-                    throw new ArgumentOutOfRangeException(nameof(MaxSearch), "搜尋數量必須大於零。");
-                if (double.IsNaN(scoreMin) || double.IsInfinity(scoreMin))
-                    throw new ArgumentOutOfRangeException(nameof(ScoreMin));
-                if (double.IsNaN(startAngle) || double.IsInfinity(startAngle))
-                    throw new ArgumentOutOfRangeException(nameof(StartAngle));
                 if (double.IsNaN(angleRange) || double.IsInfinity(angleRange) || (angleRange < 0 && angleRange != -1))
                     throw new ArgumentOutOfRangeException(nameof(AngleRange), "角度範圍須為非負值，或使用-1關閉角度搜尋。");
 
@@ -151,8 +331,6 @@ namespace ProbeTester.Logic
 
                 if (error != 0)
                     throw new InvalidOperationException("PatternMatch執行失敗，錯誤碼：" + error);
-                if (total < 0 || total > maxSearch)
-                    throw new InvalidOperationException("PatternMatch回傳數量超出配置範圍，請確認DLL版本。");
 
                 List<PatternMatchResult> result = new List<PatternMatchResult>(total);
                 for (int i = 0; i < total; i++)
@@ -161,7 +339,6 @@ namespace ProbeTester.Logic
                     {
                         X = resultX[i],
                         Y = resultY[i],
-                        //DLL已補償旋轉，以樣板半寬、半高取得中心，不重複套用旋轉。
                         CenterX = resultX[i] + Template.Width / 2.0,
                         CenterY = resultY[i] + Template.Height / 2.0,
                         Angle = resultAngle[i],
