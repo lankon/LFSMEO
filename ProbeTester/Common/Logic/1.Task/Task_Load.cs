@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ToolFunction;
 
-namespace SampleCode.Logic
+namespace ProbeTester.Logic
 {
     #region Task
     public class Task_Load : IBaseTask<Task_Load.WORK>

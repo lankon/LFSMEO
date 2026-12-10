@@ -116,7 +116,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Common\Logic\1.Task\LoadUnLoad\Task_Load.cs" />
+    <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
+    <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Dirty\eF_DataCalculate.cs" />
     <Compile Include="Common\Base\eElement_Form\eF_Equipment_Setting.cs" />
     <Compile Include="Common\Base\IBaseMainTask.cs" />
@@ -132,7 +133,7 @@
     <Compile Include="Dirty\Task_MotionInitialize_DETester.cs" />
     <Compile Include="IProbeTesterMachine.cs" />
     <Compile Include="Common\Logic\0.Thread\MainTask.cs" />
-    <Compile Include="Common\Logic\1.Task\Init\Task_MachineInitialize.cs" />
+    <Compile Include="Common\Logic\1.Task\Task_MachineInitialize.cs" />
     <Compile Include="Dirty\1.LoadNest\SubTask\SubTask_LoadNest_DETester.cs" />
     <Compile Include="Dirty\1.LoadNest\Task_LoadNest.cs" />
     <Compile Include="Dirty\DEFindCenter\SubTask\SubTask_DEFindFeature.cs" />
@@ -203,6 +204,7 @@
     <Compile Include="Series\IMachineContext.cs" />
     <Compile Include="Series\MachineContext.cs" />
     <Compile Include="Series\MachineContext_AxisDefine.cs" />
+    <Compile Include="Series\VFP\Logic\Task\SubTask_GotoFirstPos_VFP.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoSafePos_VFP.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoHome_VFP.cs" />
   </ItemGroup>

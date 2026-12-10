@@ -22,7 +22,5 @@ namespace ProbeTester.Series
 
         int Axis_Z1 { get; set; }
         int Axis_Z2 { get; set; }
-
-
     }
 }
