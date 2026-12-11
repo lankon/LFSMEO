@@ -60,6 +60,7 @@ namespace ProbeTester.Logic
             ProbeTesterMachine.CCD.BindingCamera();
             ICameraDisplayService cameraDisplayService = ServiceProvider.GetRequiredService<ICameraDisplayService>();
             cameraDisplayService.BindingDisplayEvent();
+            MachineContext.SetCCDDefine();
         }
         #endregion
 

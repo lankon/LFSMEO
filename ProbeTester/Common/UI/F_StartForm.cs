@@ -22,13 +22,17 @@ using ProbeTester.Logic;
 using Device_MicroEpsilon;
 using System.Threading;  // 違規用法_測試用
 using MILX_ImageFunction;  // 違規用法_測試用
-using Matrox.MatroxImagingLibrary;  // 違規用法_測試用
+using Matrox.MatroxImagingLibrary;
+using ProbeTester.Series;  // 違規用法_測試用
 
 namespace ProbeTester.UI
 {
     public partial class F_StartForm : Form
     {
-        public F_StartForm(IServiceProvider serviceProvider, IProbeTesterMachine machine, F_StartFormLogic startFormLogic)
+        public F_StartForm(IServiceProvider serviceProvider, IProbeTesterMachine machine,
+                           ICameraDisplayService cameraDisplayService, IF_CameraButton cameraButton,
+                           IFunction_Camera function_Camera, IMachineContext machineContext,
+                           F_StartFormLogic startFormLogic)
         {
             InitializeComponent();
             Disposed += (sender, args) => MILServerMatcher.Dispose();
@@ -36,15 +40,22 @@ namespace ProbeTester.UI
             ServiceProvider = serviceProvider;
             Machine = machine;
             StartFormLogic = startFormLogic;
+            CameraDisplayService = cameraDisplayService;
+            CameraButton = cameraButton;
+            FuncCamera = function_Camera;
+            MachineContext = machineContext;
 
             InitialForm();
         }
 
         #region parameter define
-        private CameraDisplayPanel CameraDisplay;
-        F_StartFormLogic StartFormLogic;
-        IServiceProvider ServiceProvider;
-        IProbeTesterMachine Machine;
+        private F_StartFormLogic StartFormLogic;
+        private IMachineContext MachineContext;
+        private ICameraDisplayService CameraDisplayService;
+        private IF_CameraButton CameraButton;
+        private IFunction_Camera FuncCamera;
+        private IServiceProvider ServiceProvider;
+        private IProbeTesterMachine Machine;
         private readonly MILServer MILServerMatcher = new MILServer();
         private string MILServerTemplateFile;
         #endregion
@@ -83,14 +94,11 @@ namespace ProbeTester.UI
         }
         private void UpdatePage()
         {
-            ICameraDisplayService cameraDisplayService = ServiceProvider.GetRequiredService<ICameraDisplayService>();
-            IF_CameraButton btn = ServiceProvider.GetRequiredService<IF_CameraButton>();
-            IFunction_Camera function_Camera = ServiceProvider.GetRequiredService<IFunction_Camera>();
-
-            cameraDisplayService.SwitchToCameraDisplay(btn.GetCurrentBtnNum());
-            cameraDisplayService.DockDisplayToPanel(Pnl_CCD);
-            cameraDisplayService.FitWindow(btn.GetCurrentBtnNum());
-            function_Camera.StartLive(btn.GetCurrentBtnNum());
+            // 更新CCD顯示
+            CameraDisplayService.SwitchToCameraDisplay(CameraButton.GetCurrentBtnNum());
+            CameraDisplayService.DockDisplayToPanel(Pnl_CCD);
+            CameraDisplayService.FitWindow(CameraButton.GetCurrentBtnNum());
+            FuncCamera.StartLive(CameraButton.GetCurrentBtnNum());
         }
         private void LeavePage()
         {
@@ -485,6 +493,12 @@ namespace ProbeTester.UI
 
         private async void Btn_MILServerTest_Click(object sender, EventArgs e)
         {
+            //string save_path = AppDomain.CurrentDomain.BaseDirectory + "\\Setting\\Teach.bmp";
+            //CameraDisplayService.SaveSelectedROI(MachineContext.ScanCCD, save_path);
+
+
+            //return;
+            
             string templateFile;
             string sourceFile;
 

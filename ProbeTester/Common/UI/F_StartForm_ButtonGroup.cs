@@ -9,7 +9,10 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
+
 using ToolFunction;
+using RecipeManage.Base;
+
 using ProbeTester.Base;
 
 namespace ProbeTester.UI
@@ -162,11 +165,27 @@ namespace ProbeTester.UI
 
         private void Btn_Recipe_Click(object sender, EventArgs e)
         {
-            //var recipe = ServiceProvider.GetRequiredService<F_Recipe>();
+            try
+            {
+                var recipe = ServiceProvider.GetRequiredService<IF_Recipe>();
 
-            //Tool.HideElementOnPanel(Scope.MainPanel);
-            //Tool.SetForm(Scope.MainPanel, recipe);
-            //recipe.Show();
+                if (recipe is Form form)
+                {
+                    Tool.HideElementOnPanel(Scope.MainPanel);
+                    Tool.HideElementOnPanel(Scope.UpButtonPanel);
+                    Tool.SetForm(Scope.MainPanel, form);
+                    form.Show();
+
+                    if (ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ShowFormName) == 1)
+                        recipe.ShowFormName(true);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+
         }
 
         private void Btn_DAQ_Chart_Click(object sender, EventArgs e)

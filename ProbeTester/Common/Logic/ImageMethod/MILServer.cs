@@ -32,7 +32,7 @@ namespace ProbeTester.Logic
         public double ScoreMin { get; set; } = 80;  // 最低比對分數，直接傳入DLL的tolerance。
         public int MaxSearch { get; set; } = 1;     // 最多搜尋的比對結果數量。
         public double StartAngle { get; set; } = 0; // 搜尋起始角度，單位為度。
-        public double AngleRange { get; set; } = 10;// 搜尋角度範圍，單位為度；-1表示不搜尋角度。
+        public double AngleRange { get; set; } = 5;// 搜尋角度範圍，單位為度；-1表示不搜尋角度。
 
         public class ImageData
         {

@@ -116,6 +116,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\Logic\1.Task\Task_Scan.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />
@@ -204,7 +205,9 @@
     </Compile>
     <Compile Include="Series\IMachineContext.cs" />
     <Compile Include="Series\MachineContext.cs" />
+    <Compile Include="Series\MachineContext_CCDDefine.cs" />
     <Compile Include="Series\MachineContext_AxisDefine.cs" />
+    <Compile Include="Series\VFP\Logic\Task\SubTask_GotoFirstScanPos_VFP.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GotoFirstPos_VFP.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoSafePos_VFP.cs" />
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoHome_VFP.cs" />
@@ -252,6 +255,10 @@
     <ProjectReference Include="..\MILX_ImageFunction\MILX_ImageFunction.csproj">
       <Project>{1045f6af-bd00-4c1a-a6ac-a667b7670fa1}</Project>
       <Name>MILX_ImageFunction</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RecipeManage\RecipeManage.csproj">
+      <Project>{e3a7e02c-c7a0-4e2a-8cc4-8822cfb8ac9d}</Project>
+      <Name>RecipeManage</Name>
     </ProjectReference>
     <ProjectReference Include="..\ToolFunction\ToolFunction.csproj">
       <Project>{5924ae58-934e-461b-9b7e-f7bf796aecd6}</Project>

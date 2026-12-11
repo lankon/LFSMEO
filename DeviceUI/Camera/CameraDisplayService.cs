@@ -109,6 +109,14 @@ namespace DeviceUI.Camera
         {
             DisplayPanels[ccd].FitWindow();
         }
+        public void SaveFullImage(int ccd, string filePath)
+        {
+            DisplayPanels[ccd].SaveFullImage(filePath);
+        }
+        public void SaveSelectedROI(int ccd, string filePath)
+        {
+            DisplayPanels[ccd].SaveSelectedROI(filePath);
+        }
         #endregion
     }
 }

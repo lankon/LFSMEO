@@ -5,6 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 
+using RecipeManage.Base;
+using RecipeManage.Logic;
+using RecipeManage.UI;
+
 using ProbeTester.Base;
 using ProbeTester.Logic;
 using ProbeTester.UI;
@@ -34,7 +38,6 @@ namespace ProbeTester
             services.AddSingleton<F_StartForm>();
             services.AddSingleton<F_StartForm_ButtonGroup>();
             services.AddSingleton<F_DataCalculate>();
-            //services.AddSingleton<F_Recipe>();
             //services.AddSingleton<F_DAQ_SamplingTest>();
             //services.AddSingleton<IF_StatusBox, F_StatusBox>();
             //services.AddSingleton<IF_ProgressBar, F_ProgressBar>();
@@ -44,6 +47,7 @@ namespace ProbeTester
             //退出Form後即close掉,要用再new
             services.AddTransient<F_OEM_Setting>();
             services.AddTransient<F_Equipment_Setting>();
+            services.AddTransient<IF_Recipe, F_Recipe>();
             //services.AddSingleton<IF_ParameterSetting, F_ParameterSetting>();
             services.AddTransient<IF_StateControl, F_StateControl>();   //一個Thread會有獨立的一個StateControl
 
@@ -57,6 +61,7 @@ namespace ProbeTester
             //services.AddSingleton<IWriteFile, RGBTesterDataFile>();
             services.AddSingleton<ProbeTesterFunction>();
             services.AddSingleton<IMachineContext, MachineContext>();
+            services.AddSingleton<IF_RecipeLogic, F_RecipeLogic>();
             //services.AddSingleton<TestResultDataBase>();
 
             return services;
