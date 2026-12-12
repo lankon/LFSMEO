@@ -204,6 +204,30 @@ namespace ProbeTester.Logic
             return data;
         }
 
+        // 灰階影像逐列移除補齊資料，固定陣列供DLL使用；呼叫端須在finally釋放handle。
+        private static ImageData PackGrayscaleImage(ImageData image, ref GCHandle handle)
+        {
+            if (image.BytePerPixel != 1)
+                return image;
+
+            byte[] pixels = new byte[checked(image.Width * image.Height)];
+            for (int y = 0; y < image.Height; y++)
+            {
+                Marshal.Copy(IntPtr.Add(image.Buffer, checked(y * image.Stride)),
+                    pixels, checked(y * image.Width), image.Width);
+            }
+
+            handle = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            return new ImageData
+            {
+                Buffer = handle.AddrOfPinnedObject(),
+                Width = image.Width,
+                Height = image.Height,
+                Stride = image.Width,
+                BytePerPixel = 1,
+            };
+        }
+
         private static void SaveFramePatternMatchResultImage(ImageData source, IList<PatternMatchResult> matches, string imageFile)
         {
             PixelFormat format = source.BytePerPixel == 1
@@ -327,7 +351,7 @@ namespace ProbeTester.Logic
         /// 直接使用相機影像比對；支援8位元灰階與24位元彩色。resultImageFile省略時不存圖。
         /// </summary>
         /// <remarks>
-        /// 比對不複製像素資料；指定結果路徑時才建立副本標記並儲存BMP，零筆結果也存圖。
+        /// 灰階影像比對前會複製為緊密排列的暫存資料；指定結果路徑時另建立副本標記並儲存BMP。
         /// 輸出目錄須由呼叫端建立。比對及存圖期間暫時增加影像引用，完成或發生例外時釋放該引用。
         /// 原始影像仍由呼叫端持有，使用完畢後須自行Dispose；8位元影像須為灰階資料。
         /// </remarks>
@@ -376,7 +400,8 @@ namespace ProbeTester.Logic
         /// 使用目前樣板比對來源影像，回傳位置、中心、角度與分數；未找到時回傳空集合
         /// </summary>
         /// <remarks>
-        /// 呼叫端須以try/finally確保來源影像UnlockBits或釋放原生記憶體
+        /// 8位元來源與樣板會複製為Stride等於Width的固定陣列，DLL呼叫完成或發生例外時解除固定。
+        /// 原始Buffer不會被釋放；呼叫端仍須以try/finally確保來源影像UnlockBits或釋放原生記憶體。
         /// </remarks>
         public List<PatternMatchResult> PatternMatch(ImageData source)
         {
@@ -407,12 +432,29 @@ namespace ProbeTester.Logic
                 double[] resultAngle = new double[maxSearch];
                 double[] resultScore = new double[maxSearch];
 
-                int error = dll_PatternMatch_x64(
-                    image.Buffer, Template.Buffer, IntPtr.Zero,
-                    image.Width, image.Height, image.Stride, image.BytePerPixel,
-                    Template.Width, Template.Height, Template.Stride, Template.BytePerPixel,
-                    scoreMin, startAngle, angleRange, maxSearch,
-                    ref total, resultX, resultY, resultAngle, resultScore);
+                int error;
+                GCHandle sourceHandle = default(GCHandle);
+                GCHandle templateHandle = default(GCHandle);
+                try
+                {
+                    // 與原專案FTImage一致：灰階每列緊密排列，並固定陣列直到DLL回傳。
+                    ImageData dllSource = PackGrayscaleImage(image, ref sourceHandle);
+                    ImageData dllTemplate = PackGrayscaleImage(Template, ref templateHandle);
+                    error = dll_PatternMatch_x64(
+                        dllSource.Buffer, dllTemplate.Buffer, IntPtr.Zero,
+                        dllSource.Width, dllSource.Height, dllSource.Stride, dllSource.BytePerPixel,
+                        dllTemplate.Width, dllTemplate.Height, dllTemplate.Stride, dllTemplate.BytePerPixel,
+                        scoreMin, startAngle, angleRange, maxSearch,
+                        ref total, resultX, resultY, resultAngle, resultScore);
+                }
+                finally
+                {
+                    // 第二張圖準備失敗或DLL拋出例外時，也解除已配置的固定陣列。
+                    if (templateHandle.IsAllocated)
+                        templateHandle.Free();
+                    if (sourceHandle.IsAllocated)
+                        sourceHandle.Free();
+                }
 
                 if (error != 0)
                     throw new InvalidOperationException("PatternMatch執行失敗，錯誤碼：" + error);
