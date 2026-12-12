@@ -8,12 +8,12 @@ using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
+using RecipeManage.Base;
 using DeviceCore;
 using ProbeTester.Base;
 using ProbeTester.Base.Equipment_Setting;
 using ProbeTester.Series;
 using ProbeTester.Series.VFP.Logic;
-using RecipeManage.Base;
 
 namespace ProbeTester.Logic
 {
@@ -230,7 +230,7 @@ namespace ProbeTester.Logic
 
                         // 設定基準圖形
                         string recipe_name = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
-                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\{recipe_name}\\TeachTemplate.bmp";
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{recipe_name}\\TeachTemplate.bmp";
                         Matcher.SetTemplate(path);
                         Matcher.ScoreMin = 40;      // 設定比對分數下限
                         Matcher.MaxSearch = 100;    // 設定最大搜尋範圍
@@ -249,7 +249,7 @@ namespace ProbeTester.Logic
                 case WORK.WAIT_GOTO_FIRST_SCAN_POSITION:
                     {
                         TASK_STATUS check = SubTask_GotoFirstPos.Run(GetStatusCommand());
-                        CheckResult(check, SUCCESS: WORK.SCAN);
+                        CheckResult(check, SUCCESS: WORK.CAPTURE_IMAGE);
                     }
                     break;
                 #endregion
@@ -257,14 +257,18 @@ namespace ProbeTester.Logic
                 case WORK.CAPTURE_IMAGE:
                     {
                         Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
-                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, "");
+                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, "C:\\Users\\User\\Desktop\\GitHub\\LFSMEO\\LFSMEO\\bin\\Debug\\Setting\\Virtual\\CCD_LIVE\\CCD0_picture0.png");
+                        Transition(WORK.SCAN);
                     }
                     break;
                 #endregion
                 #region SCAN
                 case WORK.SCAN:
                     {
-
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\PatternMatchResult.bmp";
+                        Matcher.PatternMatch(Image, path);
+                        Image.Dispose();
+                        Transition(WORK.SUCCESS);
                     }
                     break;
                 #endregion

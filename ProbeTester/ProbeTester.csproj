@@ -252,6 +252,10 @@
       <Project>{c916026e-9781-4772-84e6-c8bcc6af7dcc}</Project>
       <Name>Device_MicroEpsilon</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HistoryReader\HistoryReader.csproj">
+      <Project>{b0b1d5ee-94af-4608-b571-e3dc7ab68bb7}</Project>
+      <Name>HistoryReader</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MILX_ImageFunction\MILX_ImageFunction.csproj">
       <Project>{1045f6af-bd00-4c1a-a6ac-a667b7670fa1}</Project>
       <Name>MILX_ImageFunction</Name>

@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
 using RecipeManage.Base;
+using HistoryReader.Base;
 
 using ProbeTester.Base;
 
@@ -184,8 +185,6 @@ namespace ProbeTester.UI
             {
                 MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-
         }
 
         private void Btn_DAQ_Chart_Click(object sender, EventArgs e)
@@ -195,6 +194,11 @@ namespace ProbeTester.UI
             //Tool.HideElementOnPanel(Scope.MainPanel);
             //Tool.SetForm(Scope.MainPanel, chart);
             //chart.Show();
+        }
+
+        private void Btn_HistoryReader_Click(object sender, EventArgs e)
+        {
+            ServiceProvider.GetRequiredService<IF_HistoryReader>().ShowOrActivate();
         }
     }
 }

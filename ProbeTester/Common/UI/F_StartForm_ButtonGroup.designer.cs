@@ -43,12 +43,14 @@ namespace ProbeTester.UI
             this.Btn_PreviousPnlPart2 = new System.Windows.Forms.Button();
             this.Btn_NextPnlPart2 = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.Btn_HistoryReader = new System.Windows.Forms.Button();
             this.Pnl_Part1.SuspendLayout();
             this.Pnl_Part2.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_Part1
             // 
+            this.Pnl_Part1.Controls.Add(this.Btn_HistoryReader);
             this.Pnl_Part1.Controls.Add(this.Btn_DAQ_Chart);
             this.Pnl_Part1.Controls.Add(this.Btn_Recipe);
             this.Pnl_Part1.Controls.Add(this.Btn_LogIn);
@@ -170,6 +172,16 @@ namespace ProbeTester.UI
             this.Btn_NextPnlPart2.UseVisualStyleBackColor = true;
             this.Btn_NextPnlPart2.Click += new System.EventHandler(this.Btn_NextPnlPart_Click);
             // 
+            // Btn_HistoryReader
+            // 
+            this.Btn_HistoryReader.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Btn_HistoryReader.Location = new System.Drawing.Point(174, 3);
+            this.Btn_HistoryReader.Name = "Btn_HistoryReader";
+            this.Btn_HistoryReader.Size = new System.Drawing.Size(70, 70);
+            this.Btn_HistoryReader.TabIndex = 42;
+            this.Btn_HistoryReader.UseVisualStyleBackColor = true;
+            this.Btn_HistoryReader.Click += new System.EventHandler(this.Btn_HistoryReader_Click);
+            // 
             // F_StartForm_ButtonGroup
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -200,5 +212,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Button Btn_LogIn;
         private System.Windows.Forms.Button Btn_Recipe;
         private System.Windows.Forms.Button Btn_DAQ_Chart;
+        private System.Windows.Forms.Button Btn_HistoryReader;
     }
 }

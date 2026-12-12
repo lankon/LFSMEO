@@ -189,7 +189,7 @@ namespace ProbeTester.Series.VFP.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
-                        Transition(WORK.GO_HOME_Z);
+                        Transition(WORK.SUCCESS);
                     }
                     break;
 

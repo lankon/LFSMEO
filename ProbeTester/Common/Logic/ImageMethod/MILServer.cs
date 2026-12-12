@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using DeviceCore;
 
 namespace ProbeTester.Logic
 {
@@ -202,6 +203,41 @@ namespace ProbeTester.Logic
 
             return data;
         }
+
+        private static void SaveFramePatternMatchResultImage(ImageData source, IList<PatternMatchResult> matches, string imageFile)
+        {
+            PixelFormat format = source.BytePerPixel == 1
+                ? PixelFormat.Format8bppIndexed : PixelFormat.Format24bppRgb;
+            using (Bitmap bitmap = new Bitmap(source.Width, source.Height, format))
+            {
+                if (source.BytePerPixel == 1)
+                {
+                    ColorPalette palette = bitmap.Palette;
+                    for (int i = 0; i < palette.Entries.Length; i++)
+                        palette.Entries[i] = Color.FromArgb(i, i, i);
+                    bitmap.Palette = palette;
+                }
+
+                BitmapData locked = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height),
+                    ImageLockMode.WriteOnly, format);
+                try
+                {
+                    int rowBytes = checked(source.Width * source.BytePerPixel);
+                    byte[] row = new byte[rowBytes];
+                    for (int y = 0; y < source.Height; y++)
+                    {
+                        Marshal.Copy(IntPtr.Add(source.Buffer, checked(y * source.Stride)), row, 0, rowBytes);
+                        Marshal.Copy(row, 0, IntPtr.Add(locked.Scan0, checked(y * locked.Stride)), rowBytes);
+                    }
+                }
+                finally
+                {
+                    bitmap.UnlockBits(locked);
+                }
+
+                SavePatternMatchResultImage(bitmap, matches, imageFile);
+            }
+        }
         #endregion
 
         #region public function
@@ -284,6 +320,55 @@ namespace ProbeTester.Logic
                 TemplateImage = null;
                 Template = null;
                 IsDisposed = true;
+            }
+        }
+
+        /// <summary>
+        /// 直接使用相機影像比對；支援8位元灰階與24位元彩色。resultImageFile省略時不存圖。
+        /// </summary>
+        /// <remarks>
+        /// 比對不複製像素資料；指定結果路徑時才建立副本標記並儲存BMP，零筆結果也存圖。
+        /// 輸出目錄須由呼叫端建立。比對及存圖期間暫時增加影像引用，完成或發生例外時釋放該引用。
+        /// 原始影像仍由呼叫端持有，使用完畢後須自行Dispose；8位元影像須為灰階資料。
+        /// </remarks>
+        public List<PatternMatchResult> PatternMatch(IImageFrame source, string resultSavePath = "")
+        {
+            if (source == null)
+                throw new ArgumentNullException(nameof(source));
+            if (!source.TryAddRef())
+                throw new ObjectDisposedException(nameof(source));
+
+            try
+            {
+                int bytesPerPixel;
+                switch (source.Format)
+                {
+                    case PixelFormat.Format8bppIndexed:
+                        bytesPerPixel = 1;
+                        break;
+                    case PixelFormat.Format24bppRgb:
+                        bytesPerPixel = 3;
+                        break;
+                    default:
+                        throw new ArgumentException("相機影像須為8位元灰階或24位元彩色，不自動轉換像素格式。", nameof(source));
+                }
+
+                ImageData image = new ImageData
+                {
+                    Buffer = source.ImageData,
+                    Width = source.Width,
+                    Height = source.Height,
+                    Stride = source.Stride,
+                    BytePerPixel = bytesPerPixel,
+                };
+                List<PatternMatchResult> results = PatternMatch(image);
+                if (resultSavePath != "")
+                    SaveFramePatternMatchResultImage(image, results, resultSavePath);
+                return results;
+            }
+            finally
+            {
+                source.Dispose();
             }
         }
 

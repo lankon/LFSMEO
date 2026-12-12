@@ -602,6 +602,13 @@ namespace ProbeTester.UI
                 Guid.NewGuid().ToString("N").Substring(0, 8) + ".bmp");
         }
 
+        private void Btn_Scan_Click(object sender, EventArgs e)
+        {
+            var MainTask = ServiceProvider.GetRequiredService<IBaseMainTask>();
+            MainTask.SetTask<Task_Scan>();
+            MainTask.Run();
+        }
+
         //private void ShowFinderResult(string imageFile, HousingFindConer.FindCenterResult result)
         //{
         //    Bitmap resultImage;

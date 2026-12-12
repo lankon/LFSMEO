@@ -1,10 +1,14 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using HistoryReader.Logic;
+using Microsoft.Extensions.DependencyInjection;
+using ProbeTester.Base;
+using ProbeTester.Logic;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -12,9 +16,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ToolFunction;
-
-using ProbeTester.Base;
-using ProbeTester.Logic;
 
 
 namespace ProbeTester.UI
@@ -100,7 +101,9 @@ namespace ProbeTester.UI
             Tool.CreateFolder(Application.StartupPath + @"\Backup");
             Tool.CreateFolder(Application.StartupPath + @"\Setting\Package");
 
-            Tool.CreateLog();
+            HistoryLogHub historyLogHub = ServiceProvider.GetRequiredService<HistoryLogHub>();
+            Directory.CreateDirectory(historyLogHub.HistoryFolder);
+            Tool.CreateLog("History\\Log_", ".log", historyLogHub);
         }
         private void SetHint()
         {
