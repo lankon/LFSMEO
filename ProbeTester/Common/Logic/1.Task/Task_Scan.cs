@@ -6,6 +6,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
 
 using ToolFunction;
 using RecipeManage.Base;
@@ -40,6 +43,7 @@ namespace ProbeTester.Logic
         }
 
         #region parameter
+        private string RecipeName = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
         private MILServer Matcher = new MILServer();
         private IF_BaseTask SubTask;                    
         private IF_BaseTask SubTask_GotoFirstPos;       
@@ -199,8 +203,8 @@ namespace ProbeTester.Logic
                     break;
             }
 
-            if (GetSubTaskProcessing()) //判斷是否有SubTask執行
-                SubTask.GoToPause();
+            //if (GetSubTaskProcessing()) //判斷是否有SubTask執行
+            //    SubTask.GoToPause();
 
         }
         #endregion
@@ -229,8 +233,8 @@ namespace ProbeTester.Logic
                         Deps.CCD.StartGrab(MachineContext.ScanCCD);
 
                         // 設定基準圖形
-                        string recipe_name = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
-                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{recipe_name}\\TeachTemplate.bmp";
+                        
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\TeachTemplate.bmp";
                         Matcher.SetTemplate(path);
                         Matcher.ScoreMin = 40;      // 設定比對分數下限
                         Matcher.MaxSearch = 100;    // 設定最大搜尋範圍
@@ -256,8 +260,37 @@ namespace ProbeTester.Logic
                 #region CAPTURE_IMAGE
                 case WORK.CAPTURE_IMAGE:
                     {
+                        SetSubTaskProcessing(false);
                         Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
-                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, "C:\\Users\\User\\Desktop\\GitHub\\LFSMEO\\LFSMEO\\bin\\Debug\\Setting\\Virtual\\CCD_LIVE\\CCD0_picture0.png");
+
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
+                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, path);
+
+                        if (Image != null)
+                        {
+                            string savePath = Path.Combine(
+                                AppDomain.CurrentDomain.BaseDirectory, "Setting\\ScanImage.bmp");
+
+                            using (Bitmap bitmap = new Bitmap(
+                                Image.Width, Image.Height, Image.Stride,
+                                Image.Format, Image.ImageData))
+                            {
+                                // 8位元灰階影像需要設定灰階色盤。
+                                if (Image.Format == PixelFormat.Format8bppIndexed)
+                                {
+                                    ColorPalette palette = bitmap.Palette;
+                                    for (int i = 0; i < palette.Entries.Length; i++)
+                                        palette.Entries[i] = Color.FromArgb(i, i, i);
+
+                                    bitmap.Palette = palette;
+                                }
+
+                                bitmap.Save(savePath, ImageFormat.Bmp);
+                            }
+                        }
+
+
+
                         Transition(WORK.SCAN);
                     }
                     break;
@@ -266,9 +299,22 @@ namespace ProbeTester.Logic
                 case WORK.SCAN:
                     {
                         string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\PatternMatchResult.bmp";
-                        Matcher.PatternMatch(Image, path);
+                        
+                        try
+                        {
+                            Tool.ResetTimeCount(out long record);
+                            List<MILServer.PatternMatchResult> res = Matcher.PatternMatch(Image, path);
+                            Tool.SaveLogToFile($"Scan Time:{Tool.GetTime(record, "ms")}ms");
+                        }
+                        catch(Exception ex)
+                        {
+                            Tool.SaveLogToFile($"{ex}");
+                            Transition(WORK.ABORT);
+                        }
+                        
                         Image.Dispose();
-                        Transition(WORK.SUCCESS);
+                        Transition(WORK.CAPTURE_IMAGE);
+                        Thread.Sleep(100);
                     }
                     break;
                 #endregion

@@ -493,12 +493,17 @@ namespace ProbeTester.UI
 
         private async void Btn_MILServerTest_Click(object sender, EventArgs e)
         {
-            //string save_path = AppDomain.CurrentDomain.BaseDirectory + "\\Setting\\Teach.bmp";
-            //CameraDisplayService.SaveSelectedROI(MachineContext.ScanCCD, save_path);
+            Tool.F_Monitor f_Monitor = new Tool.F_Monitor();
+            f_Monitor.Show();
+            return;
 
 
-            //return;
-            
+            string save_path = AppDomain.CurrentDomain.BaseDirectory + "\\Setting\\Teach.bmp";
+            CameraDisplayService.SaveFullImage(MachineContext.ScanCCD, save_path);
+
+
+            return;
+
             string templateFile;
             string sourceFile;
 
