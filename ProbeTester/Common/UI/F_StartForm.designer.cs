@@ -35,6 +35,8 @@ namespace ProbeTester.UI
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.Btn_Start = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
+            this.Btn_Scan = new System.Windows.Forms.Button();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.textBox4 = new System.Windows.Forms.TextBox();
@@ -45,27 +47,15 @@ namespace ProbeTester.UI
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
-            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button9 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.Btn_Home = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.Btn_MILServerTest = new System.Windows.Forms.Button();
-            this.Btn_Scan = new System.Windows.Forms.Button();
-            this.label5 = new System.Windows.Forms.Label();
+            this.Pnl_DockAxisMove = new System.Windows.Forms.Panel();
             this.Pnl_MainButton.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
-            this.tableLayoutPanel2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -139,6 +129,31 @@ namespace ProbeTester.UI
             this.label6.TabIndex = 48;
             this.label6.Text = "Initial";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // Btn_Scan
+            // 
+            this.Btn_Scan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Btn_Scan.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Btn_Scan.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.Btn_Scan.Location = new System.Drawing.Point(393, 3);
+            this.Btn_Scan.Name = "Btn_Scan";
+            this.Btn_Scan.Size = new System.Drawing.Size(124, 124);
+            this.Btn_Scan.TabIndex = 49;
+            this.Btn_Scan.UseVisualStyleBackColor = true;
+            this.Btn_Scan.Click += new System.EventHandler(this.Btn_Scan_Click);
+            // 
+            // label5
+            // 
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label5.Location = new System.Drawing.Point(393, 130);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(124, 40);
+            this.label5.TabIndex = 50;
+            this.label5.Text = "Scan";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel3
             // 
@@ -265,123 +280,6 @@ namespace ProbeTester.UI
             this.textBox2.TabIndex = 3;
             this.textBox2.Text = "999.999";
             // 
-            // tableLayoutPanel2
-            // 
-            this.tableLayoutPanel2.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.Single;
-            this.tableLayoutPanel2.ColumnCount = 4;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.Controls.Add(this.button3, 3, 1);
-            this.tableLayoutPanel2.Controls.Add(this.button7, 3, 2);
-            this.tableLayoutPanel2.Controls.Add(this.button6, 1, 2);
-            this.tableLayoutPanel2.Controls.Add(this.button2, 2, 2);
-            this.tableLayoutPanel2.Controls.Add(this.button9, 0, 0);
-            this.tableLayoutPanel2.Controls.Add(this.button1, 1, 1);
-            this.tableLayoutPanel2.Controls.Add(this.Btn_Home, 2, 0);
-            this.tableLayoutPanel2.Controls.Add(this.button5, 3, 0);
-            this.tableLayoutPanel2.Controls.Add(this.button4, 1, 0);
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(933, 737);
-            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
-            this.tableLayoutPanel2.RowCount = 3;
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(306, 227);
-            this.tableLayoutPanel2.TabIndex = 0;
-            // 
-            // button3
-            // 
-            this.button3.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button3.BackgroundImage")));
-            this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button3.Location = new System.Drawing.Point(232, 80);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(70, 69);
-            this.button3.TabIndex = 33;
-            this.button3.UseVisualStyleBackColor = true;
-            // 
-            // button7
-            // 
-            this.button7.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button7.BackgroundImage")));
-            this.button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button7.Location = new System.Drawing.Point(232, 156);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(70, 69);
-            this.button7.TabIndex = 37;
-            this.button7.UseVisualStyleBackColor = true;
-            // 
-            // button6
-            // 
-            this.button6.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button6.BackgroundImage")));
-            this.button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button6.Location = new System.Drawing.Point(80, 156);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(69, 69);
-            this.button6.TabIndex = 36;
-            this.button6.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button2.BackgroundImage")));
-            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button2.Location = new System.Drawing.Point(156, 156);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(69, 69);
-            this.button2.TabIndex = 32;
-            this.button2.UseVisualStyleBackColor = true;
-            // 
-            // button9
-            // 
-            this.button9.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button9.BackgroundImage")));
-            this.button9.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button9.Location = new System.Drawing.Point(4, 4);
-            this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(69, 69);
-            this.button9.TabIndex = 36;
-            this.button9.UseVisualStyleBackColor = true;
-            this.button9.Click += new System.EventHandler(this.button9_Click);
-            // 
-            // button1
-            // 
-            this.button1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button1.BackgroundImage")));
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button1.Location = new System.Drawing.Point(80, 80);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(69, 69);
-            this.button1.TabIndex = 31;
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // Btn_Home
-            // 
-            this.Btn_Home.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_Home.BackgroundImage")));
-            this.Btn_Home.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_Home.Location = new System.Drawing.Point(156, 4);
-            this.Btn_Home.Name = "Btn_Home";
-            this.Btn_Home.Size = new System.Drawing.Size(69, 69);
-            this.Btn_Home.TabIndex = 30;
-            this.Btn_Home.UseVisualStyleBackColor = true;
-            // 
-            // button5
-            // 
-            this.button5.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button5.BackgroundImage")));
-            this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button5.Location = new System.Drawing.Point(232, 4);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(70, 69);
-            this.button5.TabIndex = 35;
-            this.button5.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button4.BackgroundImage")));
-            this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button4.Location = new System.Drawing.Point(80, 4);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(69, 69);
-            this.button4.TabIndex = 34;
-            this.button4.UseVisualStyleBackColor = true;
-            // 
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -417,40 +315,23 @@ namespace ProbeTester.UI
             this.Btn_MILServerTest.UseVisualStyleBackColor = true;
             this.Btn_MILServerTest.Click += new System.EventHandler(this.Btn_MILServerTest_Click);
             // 
-            // Btn_Scan
+            // Pnl_DockAxisMove
             // 
-            this.Btn_Scan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_Scan.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.Btn_Scan.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.Btn_Scan.Location = new System.Drawing.Point(393, 3);
-            this.Btn_Scan.Name = "Btn_Scan";
-            this.Btn_Scan.Size = new System.Drawing.Size(124, 124);
-            this.Btn_Scan.TabIndex = 49;
-            this.Btn_Scan.UseVisualStyleBackColor = true;
-            this.Btn_Scan.Click += new System.EventHandler(this.Btn_Scan_Click);
-            // 
-            // label5
-            // 
-            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label5.Location = new System.Drawing.Point(393, 130);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(124, 40);
-            this.label5.TabIndex = 50;
-            this.label5.Text = "Scan";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.Pnl_DockAxisMove.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Pnl_DockAxisMove.Location = new System.Drawing.Point(931, 737);
+            this.Pnl_DockAxisMove.Name = "Pnl_DockAxisMove";
+            this.Pnl_DockAxisMove.Size = new System.Drawing.Size(306, 227);
+            this.Pnl_DockAxisMove.TabIndex = 7;
             // 
             // F_StartForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(217)))), ((int)(((byte)(217)))));
             this.ClientSize = new System.Drawing.Size(1896, 967);
+            this.Controls.Add(this.Pnl_DockAxisMove);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.tableLayoutPanel2);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.Pnl_MainButton);
             this.Controls.Add(this.Pnl_CCD);
@@ -463,7 +344,6 @@ namespace ProbeTester.UI
             this.panel3.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
-            this.tableLayoutPanel2.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -475,14 +355,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Panel Pnl_MainButton;
         private System.Windows.Forms.Button Btn_Start;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button Btn_Home;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox textBox4;
@@ -492,8 +364,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private System.Windows.Forms.Button button9;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel panel1;
@@ -502,5 +372,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Button Btn_MILServerTest;
         private System.Windows.Forms.Button Btn_Scan;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Panel Pnl_DockAxisMove;
     }
 }

@@ -120,6 +120,12 @@
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />
+    <Compile Include="Common\UI\F_AxisMoveTable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\F_AxisMoveTable.designer.cs">
+      <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dirty\eF_DataCalculate.cs" />
     <Compile Include="Common\Base\eElement_Form\eF_Equipment_Setting.cs" />
     <Compile Include="Common\Base\IBaseMainTask.cs" />
@@ -213,6 +219,9 @@
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoHome_VFP.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Common\UI\F_AxisMoveTable.resx">
+      <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\OEM\F_Equipment_Setting.resx">
       <DependentUpon>F_Equipment_Setting.cs</DependentUpon>
     </EmbeddedResource>

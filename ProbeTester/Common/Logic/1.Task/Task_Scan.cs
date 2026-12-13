@@ -266,6 +266,7 @@ namespace ProbeTester.Logic
                         string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
                         Image = Deps.CCD.GetImage(MachineContext.ScanCCD, path);
 
+                        // 
                         if (Image != null)
                         {
                             string savePath = Path.Combine(
@@ -288,9 +289,7 @@ namespace ProbeTester.Logic
                                 bitmap.Save(savePath, ImageFormat.Bmp);
                             }
                         }
-
-
-
+                        
                         Transition(WORK.SCAN);
                     }
                     break;
