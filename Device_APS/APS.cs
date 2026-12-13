@@ -19,7 +19,8 @@ namespace Device_APS
         }
 
         #region parameter define 
-        APS_Parameter APS_Param = new APS_Parameter();
+        private int DeviceTotalAxisNum = 0;
+        private APS_Parameter APS_Param = new APS_Parameter();
         private bool Initial_Success = false;
         private Dictionary<int, AXIS_INFO> AxisInfoMap = new Dictionary<int, AXIS_INFO>();
 
@@ -81,6 +82,7 @@ namespace Device_APS
             Int32 ret = 0;
             Int32 StartAxisID = 0;
             Int32 TotalAxisNum = 0;
+            
 
             try
             {
@@ -109,20 +111,20 @@ namespace Device_APS
                     APS_Param.CardType == (Int32)APS_Define.DEVICE_NAME_PCIE_8332)
                 {
                     ret = APS168.APS_get_first_axisId(i, ref StartAxisID, ref TotalAxisNum);
+                    DeviceTotalAxisNum = DeviceTotalAxisNum + TotalAxisNum;
 
-                    
                     APS_Param.MAX_DI_NUM = 24;
                     APS_Param.MAX_DO_NUM = 24;
-                    APS_Param.MAX_MOTION_DEV_NUM = TotalAxisNum;
+                    APS_Param.MAX_MOTION_DEV_NUM = DeviceTotalAxisNum;
                     APS_Param.Input_Status = new bool[5, 5, APS_Param.MAX_DI_NUM];
-                    APS_Param.Motion_Status = new bool[5, TotalAxisNum, Enum.GetValues(typeof(APS_Motion_IO)).Length];
+                    APS_Param.Motion_Status = new bool[5, DeviceTotalAxisNum, Enum.GetValues(typeof(APS_Motion_IO)).Length];
 
                     Initial_Success = true;
-                    break;
+                    //break;
                 }
             }
 
-            for (int i = 0; i < GetDeviceNo(); i++)
+            for (int i = 0; i < DeviceTotalAxisNum; i++)
             {
                 AxisInfoMap[i] = new AXIS_INFO()
                 {
@@ -151,7 +153,7 @@ namespace Device_APS
 
         public int GetDeviceNo()
         {
-            return APS_Param.MAX_MOTION_DEV_NUM;
+            return DeviceTotalAxisNum;
         }
 
         #region IO Function
