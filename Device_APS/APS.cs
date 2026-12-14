@@ -116,7 +116,7 @@ namespace Device_APS
                     APS_Param.MAX_DI_NUM = 24;
                     APS_Param.MAX_DO_NUM = 24;
                     APS_Param.MAX_MOTION_DEV_NUM = DeviceTotalAxisNum;
-                    APS_Param.Input_Status = new bool[5, 5, APS_Param.MAX_DI_NUM];
+                    APS_Param.Input_Status = new bool[5, DeviceTotalAxisNum, APS_Param.MAX_DI_NUM];
                     APS_Param.Motion_Status = new bool[5, DeviceTotalAxisNum, Enum.GetValues(typeof(APS_Motion_IO)).Length];
 
                     Initial_Success = true;
