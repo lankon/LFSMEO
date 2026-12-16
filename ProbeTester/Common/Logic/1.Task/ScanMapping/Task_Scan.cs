@@ -45,8 +45,13 @@ namespace ProbeTester.Logic
         #region parameter
         private string RecipeName = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
         private MILServer Matcher = new MILServer();
+        private MappingCalculator Calculator = new MappingCalculator();  // 晶粒座標換算及補正
+        private ScanMappingParameter MappingParameter;                   // 外部設定的掃描參數
+        private double CaptureX;                                         // 拍攝當下機械 X 座標，單位 mm
+        private double CaptureY;                                         // 拍攝當下機械 Y 座標，單位 mm
         private IF_BaseTask SubTask;                    
-        private IF_BaseTask SubTask_GotoFirstPos;       
+        private IF_BaseTask SubTask_GotoFirstPos;
+        private IF_BaseTask SubTask_GotoScanPos;
         private IF_BaseTask SubTask_TouchProbePos;      
         private IF_BaseTask SubTask_CheckContact;
         private IImageFrame Image;
@@ -61,14 +66,15 @@ namespace ProbeTester.Logic
 
             PREPARE_CAMERA,
 
-            GOTO_FIRST_SCAN_POSITION,
-            WAIT_GOTO_FIRST_SCAN_POSITION,
+            GOTO_SAFE_POSITION,
+            WAIT_GOTO_SAFE_POSITION,
 
             CAPTURE_IMAGE,
             SCAN,
 
-            GOTO_NEXT_SCAN_POSITION,
-            WAIT_GOTO_NEXT_SCAN_POSITION,
+            GOTO_SCAN_POSITION,
+            WAIT_GOTO_SCAN_POSITION,
+            RESET_MAPPING_ORIGIN,
 
             END,
 
@@ -161,6 +167,7 @@ namespace ProbeTester.Logic
         {
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
             CameraDisplayService = Deps.ServiceProvider.GetRequiredService<ICameraDisplayService>();
+            MappingParameter = Deps.ServiceProvider.GetRequiredService<ScanMappingParameter>();
         }
         private void SetSubTask()
         {
@@ -168,6 +175,9 @@ namespace ProbeTester.Logic
             {
                 SubTask_GotoFirstPos = new SubTask_GotoFirstScanPos_VFP(Deps, F_StateControl);
             }
+
+            // 依據方法分類
+            SubTask_GotoScanPos = new SubTask_GotoScanPos_FixCircle(Deps, F_StateControl);
 
 
         }
@@ -221,6 +231,7 @@ namespace ProbeTester.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
+                        Calculator.Initialize(Deps.ServiceProvider.GetRequiredService<WaferMapData>(), MappingParameter);
                         SetSubTask();
                         Transition(WORK.PREPARE_CAMERA);
                     }
@@ -239,28 +250,53 @@ namespace ProbeTester.Logic
                         Matcher.ScoreMin = 40;      // 設定比對分數下限
                         Matcher.MaxSearch = 100;    // 設定最大搜尋範圍
 
-                        Transition(WORK.GOTO_FIRST_SCAN_POSITION);
+                        Transition(WORK.GOTO_SAFE_POSITION);
                     }
                     break;
                 #endregion
-                #region GOTO_FIRST_SCAN_POSITION
-                case WORK.GOTO_FIRST_SCAN_POSITION:
+
+                #region GOTO_SAFE_POSITION
+                case WORK.GOTO_SAFE_POSITION:
                     {
                         SetSubTaskProcessing(true);
-                        Transition(WORK.WAIT_GOTO_FIRST_SCAN_POSITION);
+                        Transition(WORK.WAIT_GOTO_SAFE_POSITION);
                     }
                     break;
-                case WORK.WAIT_GOTO_FIRST_SCAN_POSITION:
+                case WORK.WAIT_GOTO_SAFE_POSITION:
                     {
                         TASK_STATUS check = SubTask_GotoFirstPos.Run(GetStatusCommand());
-                        CheckResult(check, SUCCESS: WORK.CAPTURE_IMAGE);
+                        CheckResult(check, SUCCESS: WORK.GOTO_SCAN_POSITION);
                     }
                     break;
                 #endregion
+
+                #region GOTO_SCAN_POSITION
+                case WORK.GOTO_SCAN_POSITION:
+                    {
+                        if(SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task)
+                        {
+                            task.GoToNextPosition();
+                        }
+                            
+                        SetSubTaskProcessing(true);
+                        Transition(WORK.WAIT_GOTO_SCAN_POSITION);
+                    }
+                    break;
+                case WORK.WAIT_GOTO_SCAN_POSITION:
+                    {
+                        TASK_STATUS check = SubTask_GotoScanPos.Run(GetStatusCommand());
+                        bool scan_complete = SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task && task.IsScanComplete;  // 已走完所有拍攝位置
+                        CheckResult(check, SUCCESS: scan_complete ? WORK.RESET_MAPPING_ORIGIN : WORK.CAPTURE_IMAGE);
+                    }
+                    break;
+                #endregion
+
                 #region CAPTURE_IMAGE
                 case WORK.CAPTURE_IMAGE:
                     {
                         SetSubTaskProcessing(false);
+                        CaptureX = Deps.DML.GetPosition(MachineContext.Axis_X);
+                        CaptureY = Deps.DML.GetPosition(MachineContext.Axis_Y);
                         Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
 
                         string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
@@ -294,6 +330,7 @@ namespace ProbeTester.Logic
                     }
                     break;
                 #endregion
+
                 #region SCAN
                 case WORK.SCAN:
                     {
@@ -304,20 +341,29 @@ namespace ProbeTester.Logic
                             Tool.ResetTimeCount(out long record);
                             List<MILServer.PatternMatchResult> res = Matcher.PatternMatch(Image, path);
                             Tool.SaveLogToFile($"Scan Time:{Tool.GetTime(record, "ms")}ms");
+                            Calculator.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);
+                            Transition(WORK.GOTO_SCAN_POSITION);
                         }
                         catch(Exception ex)
                         {
                             Tool.SaveLogToFile($"{ex}");
                             Transition(WORK.ABORT);
                         }
-                        
-                        Image.Dispose();
-                        Transition(WORK.CAPTURE_IMAGE);
-                        Thread.Sleep(100);
+                        finally
+                        {
+                            Image?.Dispose();
+                        }
                     }
                     break;
                 #endregion
 
+                case WORK.RESET_MAPPING_ORIGIN:
+                    {
+                        SetSubTaskProcessing(false);
+                        Calculator.ResetOrigin();
+                        Transition(WORK.END);
+                    }
+                    break;
 
                 case WORK.SUCCESS:
                     {
