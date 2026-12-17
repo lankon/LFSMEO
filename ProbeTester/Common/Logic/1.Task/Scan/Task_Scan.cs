@@ -43,16 +43,13 @@ namespace ProbeTester.Logic
         #region parameter
         private string RecipeName = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
         private MILServer Matcher = new MILServer();
-        private MappingCalculator Calculator = new MappingCalculator();  // 晶粒座標換算及補正
-        private ScanMappingParameter MappingParameter;                   // 外部設定的掃描參數
+        private ScanCalculator Calculator = new ScanCalculator();       // 晶粒座標換算及補正
+        private ScanParameter ScanParam;                                // 外部設定的掃描參數
         private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
-        private double CaptureX;                                         // 拍攝當下機械 X 座標，單位 mm
-        private double CaptureY;                                         // 拍攝當下機械 Y 座標，單位 mm
-        private IF_BaseTask SubTask;                    
+        private double CaptureX;                                        // 拍攝當下機械 X 座標，單位 mm
+        private double CaptureY;                                        // 拍攝當下機械 Y 座標，單位 mm
         private IF_BaseTask SubTask_GotoFirstPos;
         private IF_BaseTask SubTask_GotoScanPos;
-        private IF_BaseTask SubTask_TouchProbePos;      
-        private IF_BaseTask SubTask_CheckContact;
         private IImageFrame Image;
         private ICameraDisplayService CameraDisplayService;
         private IMachineContext MachineContext;
@@ -166,8 +163,12 @@ namespace ProbeTester.Logic
         {
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
             CameraDisplayService = Deps.ServiceProvider.GetRequiredService<ICameraDisplayService>();
-            MappingParameter = Deps.ServiceProvider.GetRequiredService<ScanMappingParameter>();
             MappingDisplayService = Deps.ServiceProvider.GetRequiredService<IMappingDisplayService>();
+
+            SetScanParam();
+
+
+
         }
         private void SetSubTask()
         {
@@ -176,8 +177,21 @@ namespace ProbeTester.Logic
 
             // 依據方法分類
             SubTask_GotoScanPos = new SubTask_GotoScanPos_FixCircle(Deps, F_StateControl);
-
-
+        }
+        private void SetScanParam()
+        {
+            ScanParam.CenterX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_CenterX);
+            ScanParam.CenterY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_CenterY);
+            double diameter = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_SampleDiameter);
+            ScanParam.ScanRadius = diameter / 2;
+            ScanParam.OriginX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_OriginMatch_X);
+            ScanParam.OriginY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_OriginMatch_Y);
+            ScanParam.PitchX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_X);
+            ScanParam.PitchY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_Y);
+            ScanParam.PixelSizeX = 0.0345;
+            ScanParam.PixelSizeY = 0.0345;
+            ScanParam.DirectionX = -1;
+            ScanParam.PixelSizeY = 1;
         }
         #endregion
 
@@ -229,7 +243,7 @@ namespace ProbeTester.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
-                        Calculator.Initialize(Deps.ServiceProvider.GetRequiredService<WaferMapData>(), MappingParameter);
+                        Calculator.Initialize(Deps.ServiceProvider.GetRequiredService<WaferMapData>(), ScanParam);
                         MappingDisplayService.Clear();
                         SetSubTask();
                         Transition(WORK.PREPARE_CAMERA);

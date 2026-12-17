@@ -34,7 +34,7 @@ private void InitialMapping()
 
 ## ProbeTester 掃描顯示
 
-掃描前由外部填入共用的 `ScanMappingParameter`。晶圓中心、半徑、拍攝步距、晶粒間距及指定原點以 mm 為單位，像素尺寸以 mm/pixel 為單位。晶圓中心決定掃描路徑及固定顯示範圍，指定原點只用於掃描完成後重新編號。
+掃描前由外部填入共用的 `ScanParameter`。晶圓中心、半徑、拍攝步距、晶粒間距及指定原點以 mm 為單位，像素尺寸以 mm/pixel 為單位。晶圓中心決定掃描路徑及固定顯示範圍，指定原點只用於掃描完成後重新編號。
 
 `F_StartForm` 將 `IMappingDisplayService` 綁定至 `Pnl_MappingDock`。`Task_Scan` 在第一張找到晶粒的影像建立固定範圍，之後逐張傳入新增索引。掃描完成時 `ResetOrigin` 同步平移晶粒和視窗索引，保留縮放與選取位置。
 

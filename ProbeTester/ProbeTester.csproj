@@ -116,14 +116,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\Base\eElement_Form\eF_ScanParam.cs" />
     <Compile Include="Common\Base\MappingModule\IMappingDisplayService.cs" />
     <Compile Include="Common\Base\MappingModule\MappingData.cs" />
     <Compile Include="Common\Base\MappingModule\MappingParameter.cs" />
-    <Compile Include="Common\Logic\1.Task\ScanMapping\SubTask_GotoScanPos_FixCircle.cs" />
-    <Compile Include="Common\Logic\1.Task\ScanMapping\SubTask_ScanGotoNextPos.cs" />
-    <Compile Include="Common\Logic\1.Task\ScanMapping\Task_Scan.cs" />
-    <Compile Include="Common\Logic\1.Task\ScanMapping\Helper\MappingCalculator.cs" />
-    <Compile Include="Common\Logic\1.Task\ScanMapping\Helper\WaferMapData.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\SubTask_GotoScanPos_FixCircle.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\SubTask_ScanGotoNextPos.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Task_Scan.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanCalculator.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Helper\WaferMapData.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />

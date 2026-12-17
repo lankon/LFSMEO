@@ -100,7 +100,7 @@ namespace ProbeTester.Logic
             ScanIndex = 0;
             IsScanComplete = false;
 
-            var parameter = Deps.ServiceProvider.GetRequiredService<ScanMappingParameter>();  // 與晶粒換算共用的掃描參數
+            var parameter = Deps.ServiceProvider.GetRequiredService<ScanParameter>();  // 與晶粒換算共用的掃描參數
             double radius = parameter.ScanRadius;  // 掃描半徑
             double step_x = parameter.ScanStepX;   // 拍攝間距
             double step_y = parameter.ScanStepY;   // 換行間距

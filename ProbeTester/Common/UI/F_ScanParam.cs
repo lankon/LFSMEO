@@ -42,7 +42,7 @@ namespace ProbeTester.UI
         }
         private void ReadAllEnumSetting()
         {
-            //ApplicationSetting.ReadAllRecipe<eOEMSetting>();
+            ApplicationSetting.ReadAllRecipe<eF_ScanParam>();
             //ApplicationSetting.ReadAllRecipe<eF_StartForm>();
 
             //string recipe_name = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_CurRecipeName);
@@ -50,12 +50,12 @@ namespace ProbeTester.UI
         }
         private void UpdateEnumSettingToForm()
         {
-            //ApplicationSetting.UpdataRecipeToForm<eF_StartForm>(this);
+            ApplicationSetting.UpdataRecipeToForm<eF_ScanParam>(this);
             //ApplicationSetting.UpdataRecipeToForm<eF_StartFormRecipe>(this);
         }
         private void SaveAllEnumSetting()
         {
-            //ApplicationSetting.SaveRecipeFromForm<eF_StartForm>(this);
+            ApplicationSetting.SaveRecipeFromForm<eF_ScanParam>(this);
 
             //string recipe_name = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_CurRecipeName);
             //ApplicationSetting.SaveRecipeFromForm<eF_StartFormRecipe>(this, recipe_name);

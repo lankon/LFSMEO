@@ -8,15 +8,45 @@ using ProbeTester.Base.MappingModule;
 namespace ProbeTester.Logic
 {
     /// <summary>
-    /// 掃描前由外部設定的 Mapping 參數。
+    /// 由外部在掃描前設定的掃描參數。
     /// </summary>
-    public class ScanMappingParameter
+    public class ScanParameter
     {
         public double CenterX { get; set; }       // 晶圓中心機械 X 座標，單位 mm
         public double CenterY { get; set; }       // 晶圓中心機械 Y 座標，單位 mm
         public double ScanRadius { get; set; }    // 掃描半徑，單位 mm
-        public double ScanStepX { get; set; } = 1.0;  // X 拍攝間距，單位 mm
-        public double ScanStepY { get; set; } = 1.0;  // Y 換行間距，單位 mm
+        public int ImageWidth { get; set; }      // 原始影像寬度，單位 Pixel
+        public int ImageHeight { get; set; }     // 原始影像高度，單位 Pixel
+        public double ScanStepX                  // X 拍攝間距，單位 mm
+        {
+            get
+            {
+                if (ImageWidth <= 0 || !(PixelSizeX > 0) || !(PitchX > 0))
+                    throw new InvalidOperationException("ImageWidth、PixelSizeX 及 PitchX 必須為正數。");
+
+                // 消除整除時的浮點誤差，再保留一個完整 Pitch 作為重疊範圍。
+                double count = Math.Floor(Math.Round(ImageWidth * PixelSizeX / PitchX, 12));
+                if (count < 2 || double.IsInfinity(count) || double.IsNaN(count))
+                    throw new InvalidOperationException("X 軸視野至少需要容納 2 個 Pitch。");
+
+                return (count - 1) * PitchX;
+            }
+        }
+        public double ScanStepY                  // Y 換行間距，單位 mm
+        {
+            get
+            {
+                if (ImageHeight <= 0 || !(PixelSizeY > 0) || !(PitchY > 0))
+                    throw new InvalidOperationException("ImageHeight、PixelSizeY 及 PitchY 必須為正數。");
+
+                // 消除整除時的浮點誤差，再保留一個完整 Pitch 作為重疊範圍。
+                double count = Math.Floor(Math.Round(ImageHeight * PixelSizeY / PitchY, 12));
+                if (count < 2 || double.IsInfinity(count) || double.IsNaN(count))
+                    throw new InvalidOperationException("Y 軸視野至少需要容納 2 個 Pitch。");
+
+                return (count - 1) * PitchY;
+            }
+        }
         public double OriginX { get; set; }       // 手動指定原點機械 X 座標，單位 mm
         public double OriginY { get; set; }       // 手動指定原點機械 Y 座標，單位 mm
         public double PitchX { get; set; }        // 晶粒 X 中心間距，單位 mm
@@ -30,11 +60,11 @@ namespace ProbeTester.Logic
     /// <summary>
     /// 逐張換算晶粒機械座標，依固定間距及影像偏差建立 Mapping。
     /// </summary>
-    public class MappingCalculator
+    public class ScanCalculator
     {
         #region parameter
         private WaferMapData WaferMap;           // 整片晶圓的晶粒資料
-        private ScanMappingParameter Parameter;  // 本次掃描參數
+        private ScanParameter Parameter;         // 本次掃描參數
         private bool IsReferenceSet;             // 是否已建立暫時原點
         private double ReferenceX;               // 暫時原點機械 X 座標，單位 mm
         private double ReferenceY;               // 暫時原點機械 Y 座標，單位 mm
@@ -110,7 +140,7 @@ namespace ProbeTester.Logic
         #endregion
 
         #region public function
-        public void Initialize(WaferMapData wafer_map, ScanMappingParameter parameter)
+        public void Initialize(WaferMapData wafer_map, ScanParameter parameter)
         {
             WaferMap = wafer_map;
             Parameter = parameter;
