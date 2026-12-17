@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
+
+using ProbeTester.Base.MappingModule;
 
 namespace ProbeTester.Logic
 {
@@ -9,6 +12,11 @@ namespace ProbeTester.Logic
     /// </summary>
     public class ScanMappingParameter
     {
+        public double CenterX { get; set; }       // 晶圓中心機械 X 座標，單位 mm
+        public double CenterY { get; set; }       // 晶圓中心機械 Y 座標，單位 mm
+        public double ScanRadius { get; set; }    // 掃描半徑，單位 mm
+        public double ScanStepX { get; set; } = 1.0;  // X 拍攝間距，單位 mm
+        public double ScanStepY { get; set; } = 1.0;  // Y 換行間距，單位 mm
         public double OriginX { get; set; }       // 手動指定原點機械 X 座標，單位 mm
         public double OriginY { get; set; }       // 手動指定原點機械 Y 座標，單位 mm
         public double PitchX { get; set; }        // 晶粒 X 中心間距，單位 mm
@@ -66,7 +74,21 @@ namespace ProbeTester.Logic
             OffsetX += GetMedian(error_x);
             OffsetY += GetMedian(error_y);
         }
-        private void AddDie(double machine_x, double machine_y, double distance)
+        private MappingViewParameter GetFixedView()
+        {
+            double center_x = Parameter.CenterX - ReferenceX;  // 晶圓中心相對暫時原點的 X 距離
+            double center_y = Parameter.CenterY - ReferenceY;  // 晶圓中心相對暫時原點的 Y 距離
+            double radius = Parameter.ScanRadius;              // 掃描半徑
+            return new MappingViewParameter
+            {
+                Mode = MappingViewMode.Fixed,
+                MinX = (int)Math.Floor((center_x - radius) / Parameter.PitchX),
+                MaxX = (int)Math.Ceiling((center_x + radius) / Parameter.PitchX),
+                MinY = (int)Math.Floor((center_y - radius) / Parameter.PitchY),
+                MaxY = (int)Math.Ceiling((center_y + radius) / Parameter.PitchY)
+            };
+        }
+        private void AddDie(double machine_x, double machine_y, double distance, List<Point> new_dies)
         {
             var map = CalculateMapPosition(machine_x, machine_y);  // 補正後的索引
             if (WaferMap.IsExist(map.X, map.Y))
@@ -82,6 +104,7 @@ namespace ProbeTester.Logic
             else
             {
                 WaferMap.Add(new DieData(map.X, map.Y, machine_x, machine_y, distance));
+                new_dies.Add(new Point(map.X, map.Y));
             }
         }
         #endregion
@@ -96,11 +119,13 @@ namespace ProbeTester.Logic
             OffsetX = 0;
             OffsetY = 0;
         }
-        public void CreateMapping(List<MILServer.PatternMatchResult> results, double capture_x, double capture_y,
-                                  int image_width, int image_height)
+        public (List<Point> NewDies, MappingViewParameter InitialView) CreateMapping(
+            List<MILServer.PatternMatchResult> results, double capture_x, double capture_y, int image_width, int image_height)
         {
+            MappingViewParameter initial_view = null;  // 僅第一張有效影像建立顯示範圍
+            var new_dies = new List<Point>();          // 當張新增的晶粒索引
             if (results.Count == 0)
-                return;
+                return (new_dies, initial_view);
 
             var positions = new List<(double X, double Y, double Distance)>(results.Count);  // 當張晶粒位置及距離
             foreach (var result in results)
@@ -119,15 +144,17 @@ namespace ProbeTester.Logic
                 ReferenceX = reference.X;
                 ReferenceY = reference.Y;
                 IsReferenceSet = true;
+                initial_view = GetFixedView();
             }
 
             CalculateOffset(positions);
             foreach (var position in positions)
             {
-                AddDie(position.X, position.Y, position.Distance);
+                AddDie(position.X, position.Y, position.Distance, new_dies);
             }
+            return (new_dies, initial_view);
         }
-        public void ResetOrigin()
+        public Point ResetOrigin()
         {
             DieData origin = null;                 // 最靠近手動指定位置的晶粒
             double min_distance = double.MaxValue; // 最短距離平方
@@ -143,8 +170,11 @@ namespace ProbeTester.Logic
                 }
             }
 
-            if (origin != null)
-                WaferMap.ResetUV(origin.MapX, origin.MapY);
+            if (origin == null)
+                return Point.Empty;
+
+            WaferMap.ResetUV(origin.MapX, origin.MapY);
+            return new Point(origin.MapX, origin.MapY);
         }
         #endregion
     }

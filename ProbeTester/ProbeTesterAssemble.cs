@@ -10,8 +10,10 @@ using RecipeManage.Logic;
 using RecipeManage.UI;
 
 using ProbeTester.Base;
+using ProbeTester.Base.MappingModule;
 using ProbeTester.Logic;
 using ProbeTester.UI;
+using ProbeTester.UI.MappingModule;
 using ProbeTester.Series;
 using ProbeTester.Series.VFP;
 using ProbeTester.Base.Equipment_Setting;
@@ -65,6 +67,7 @@ namespace ProbeTester
             services.AddSingleton<ProbeTesterFunction>();
             services.AddSingleton<WaferMapData>();
             services.AddSingleton<ScanMappingParameter>();
+            services.AddSingleton<IMappingDisplayService, MappingDisplayService>();
             services.AddSingleton<IMachineContext, MachineContext>();
             services.AddSingleton<IF_RecipeLogic, F_RecipeLogic>();
             //services.AddSingleton<TestResultDataBase>();

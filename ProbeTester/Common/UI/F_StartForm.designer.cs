@@ -38,14 +38,12 @@ namespace ProbeTester.UI
             this.Btn_Scan = new System.Windows.Forms.Button();
             this.label5 = new System.Windows.Forms.Label();
             this.Pnl_CurAxisPosDock = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.Pnl_MappingDock = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.Btn_MILServerTest = new System.Windows.Forms.Button();
             this.Pnl_DockAxisMove = new System.Windows.Forms.Panel();
             this.Pnl_MainButton.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
-            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_CCD
@@ -152,13 +150,13 @@ namespace ProbeTester.UI
             this.Pnl_CurAxisPosDock.Size = new System.Drawing.Size(920, 49);
             this.Pnl_CurAxisPosDock.TabIndex = 3;
             // 
-            // panel1
+            // Pnl_MappingDock
             // 
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Location = new System.Drawing.Point(1243, 3);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(650, 650);
-            this.panel1.TabIndex = 4;
+            this.Pnl_MappingDock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Pnl_MappingDock.Location = new System.Drawing.Point(1243, 3);
+            this.Pnl_MappingDock.Name = "Pnl_MappingDock";
+            this.Pnl_MappingDock.Size = new System.Drawing.Size(650, 650);
+            this.Pnl_MappingDock.TabIndex = 4;
             // 
             // panel2
             // 
@@ -171,21 +169,10 @@ namespace ProbeTester.UI
             // panel4
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.Btn_MILServerTest);
             this.panel4.Location = new System.Drawing.Point(1245, 659);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(648, 303);
             this.panel4.TabIndex = 6;
-            // 
-            // Btn_MILServerTest
-            // 
-            this.Btn_MILServerTest.Location = new System.Drawing.Point(113, 67);
-            this.Btn_MILServerTest.Name = "Btn_MILServerTest";
-            this.Btn_MILServerTest.Size = new System.Drawing.Size(144, 83);
-            this.Btn_MILServerTest.TabIndex = 0;
-            this.Btn_MILServerTest.Text = "MILServer";
-            this.Btn_MILServerTest.UseVisualStyleBackColor = true;
-            this.Btn_MILServerTest.Click += new System.EventHandler(this.Btn_MILServerTest_Click);
             // 
             // Pnl_DockAxisMove
             // 
@@ -203,7 +190,7 @@ namespace ProbeTester.UI
             this.Controls.Add(this.Pnl_DockAxisMove);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.Pnl_MappingDock);
             this.Controls.Add(this.Pnl_CurAxisPosDock);
             this.Controls.Add(this.Pnl_MainButton);
             this.Controls.Add(this.Pnl_CCD);
@@ -213,7 +200,6 @@ namespace ProbeTester.UI
             this.VisibleChanged += new System.EventHandler(this.F_StartForm_VisibleChanged);
             this.Pnl_MainButton.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
-            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -226,10 +212,9 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Panel Pnl_CurAxisPosDock;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel Pnl_MappingDock;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Button Btn_MILServerTest;
         private System.Windows.Forms.Button Btn_Scan;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Panel Pnl_DockAxisMove;

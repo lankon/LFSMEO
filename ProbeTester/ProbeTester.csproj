@@ -116,6 +116,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\Base\MappingModule\IMappingDisplayService.cs" />
+    <Compile Include="Common\Base\MappingModule\MappingData.cs" />
+    <Compile Include="Common\Base\MappingModule\MappingParameter.cs" />
     <Compile Include="Common\Logic\1.Task\ScanMapping\SubTask_GotoScanPos_FixCircle.cs" />
     <Compile Include="Common\Logic\1.Task\ScanMapping\SubTask_ScanGotoNextPos.cs" />
     <Compile Include="Common\Logic\1.Task\ScanMapping\Task_Scan.cs" />
@@ -124,6 +127,10 @@
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />
+    <Compile Include="Common\Logic\MappingModule\MappingCalculator.cs" />
+    <Compile Include="Common\Logic\MappingModule\MappingColor.cs" />
+    <Compile Include="Common\Logic\MappingModule\MappingExport.cs" />
+    <Compile Include="Common\Logic\MappingModule\MappingFile.cs" />
     <Compile Include="Common\UI\F_AxisMoveTable.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -131,6 +138,13 @@
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\Base\IF_Form\IF_AxisPosTable.cs" />
+    <Compile Include="Common\UI\MappingModule\MappingColorBar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Common\UI\MappingModule\MappingDisplayPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Common\UI\MappingModule\MappingDisplayService.cs" />
     <Compile Include="Series\VFP\VFPAssemble.cs" />
     <Compile Include="Series\VFP\UI\F_AxisPosTable_VFP.cs">
       <SubType>Form</SubType>

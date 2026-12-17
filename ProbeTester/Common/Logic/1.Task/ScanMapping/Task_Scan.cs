@@ -14,6 +14,7 @@ using ToolFunction;
 using RecipeManage.Base;
 using DeviceCore;
 using ProbeTester.Base;
+using ProbeTester.Base.MappingModule;
 
 namespace ProbeTester.Logic
 {
@@ -44,6 +45,7 @@ namespace ProbeTester.Logic
         private MILServer Matcher = new MILServer();
         private MappingCalculator Calculator = new MappingCalculator();  // 晶粒座標換算及補正
         private ScanMappingParameter MappingParameter;                   // 外部設定的掃描參數
+        private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
         private double CaptureX;                                         // 拍攝當下機械 X 座標，單位 mm
         private double CaptureY;                                         // 拍攝當下機械 Y 座標，單位 mm
         private IF_BaseTask SubTask;                    
@@ -165,6 +167,7 @@ namespace ProbeTester.Logic
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
             CameraDisplayService = Deps.ServiceProvider.GetRequiredService<ICameraDisplayService>();
             MappingParameter = Deps.ServiceProvider.GetRequiredService<ScanMappingParameter>();
+            MappingDisplayService = Deps.ServiceProvider.GetRequiredService<IMappingDisplayService>();
         }
         private void SetSubTask()
         {
@@ -227,6 +230,7 @@ namespace ProbeTester.Logic
                     {
                         Preset();
                         Calculator.Initialize(Deps.ServiceProvider.GetRequiredService<WaferMapData>(), MappingParameter);
+                        MappingDisplayService.Clear();
                         SetSubTask();
                         Transition(WORK.PREPARE_CAMERA);
                     }
@@ -336,7 +340,10 @@ namespace ProbeTester.Logic
                             Tool.ResetTimeCount(out long record);
                             List<MILServer.PatternMatchResult> res = Matcher.PatternMatch(Image, path);
                             Tool.SaveLogToFile($"Scan Time:{Tool.GetTime(record, "ms")}ms");
-                            Calculator.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);
+                            var mapping = Calculator.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);  // 當張建圖結果
+                            if (mapping.InitialView != null)
+                                MappingDisplayService.Initialize(mapping.InitialView);
+                            MappingDisplayService.AddDies(mapping.NewDies);
                             Transition(WORK.GOTO_SCAN_POSITION);
                         }
                         catch(Exception ex)
@@ -355,7 +362,8 @@ namespace ProbeTester.Logic
                 case WORK.RESET_MAPPING_ORIGIN:
                     {
                         SetSubTaskProcessing(false);
-                        Calculator.ResetOrigin();
+                        Point origin = Calculator.ResetOrigin();  // 新原點在平移前的晶粒索引
+                        MappingDisplayService.ResetOrigin(origin);
                         Transition(WORK.END);
                     }
                     break;

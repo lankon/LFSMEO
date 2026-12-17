@@ -37,12 +37,6 @@ namespace ProbeTester.Logic
         private IMachineContext MachineContext;
         private IF_StateControl F_StateControl;
 
-        // 中心、半徑及步距單位皆為 mm，步距需小於或等於相機有效視野。
-        private double CenterX { get; set; }                        // 掃描中心 X 座標
-        private double CenterY { get; set; }                        // 掃描中心 Y 座標
-        private double ScanRadius { get; set; }                     // 掃描半徑
-        private double ScanStepX { get; set; } = 1.0;               // X 方向拍攝間距
-        private double ScanStepY { get; set; } = 1.0;               // Y 方向換行間距
         private int StableTimeMs { get; set; } = 100;               // 到位後等待穩定時間，單位 ms
         public bool IsScanComplete { get; private set; }            // 是否已走完整個掃描路徑
 
@@ -106,26 +100,30 @@ namespace ProbeTester.Logic
             ScanIndex = 0;
             IsScanComplete = false;
 
-            int column_count = (int)Math.Ceiling(ScanRadius * 2 / ScanStepX);
-            int row_count = (int)Math.Ceiling(ScanRadius * 2 / ScanStepY);
+            var parameter = Deps.ServiceProvider.GetRequiredService<ScanMappingParameter>();  // 與晶粒換算共用的掃描參數
+            double radius = parameter.ScanRadius;  // 掃描半徑
+            double step_x = parameter.ScanStepX;   // 拍攝間距
+            double step_y = parameter.ScanStepY;   // 換行間距
+            int column_count = (int)Math.Ceiling(radius * 2 / step_x);  // 拍攝欄數
+            int row_count = (int)Math.Ceiling(radius * 2 / step_y);     // 拍攝列數
             double center_column = (column_count - 1) / 2.0;
             double center_row = (row_count - 1) / 2.0;
 
             for (int row = 0; row < row_count; row++)
             {
-                double step_x = row % 2 == 0 ? ScanStepX : -ScanStepX;  // x由右到左或左到右
-                double offset_y = (row - center_row) * ScanStepY;
-                double nearest_y = Math.Max(0, Math.Abs(offset_y) - ScanStepY / 2);
+                double row_step = row % 2 == 0 ? step_x : -step_x;  // 每列反向掃描
+                double offset_y = (row - center_row) * step_y;      // 相對圓心的 Y 距離
+                double nearest_y = Math.Max(0, Math.Abs(offset_y) - step_y / 2);  // 格子到圓心的 Y 最短距離
 
                 for (int column = 0; column < column_count; column++)
                 {
-                    double offset_x = (column - center_column) * step_x;
-                    double nearest_x = Math.Max(0, Math.Abs(offset_x) - ScanStepX / 2);
+                    double offset_x = (column - center_column) * row_step;  // 相對圓心的 X 距離
+                    double nearest_x = Math.Max(0, Math.Abs(offset_x) - step_x / 2);  // 格子到圓心的 X 最短距離
 
                     // 格子內距離圓心最近的點落在圓內或圓周上就保留。
-                    if (nearest_x * nearest_x + nearest_y * nearest_y <= ScanRadius * ScanRadius)
+                    if (nearest_x * nearest_x + nearest_y * nearest_y <= radius * radius)
                     {
-                        ScanPositions.Add(new double[] { CenterX + offset_x, CenterY + offset_y });
+                        ScanPositions.Add(new double[] { parameter.CenterX + offset_x, parameter.CenterY + offset_y });
                     }
                 }
             }
