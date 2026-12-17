@@ -138,6 +138,12 @@
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\Base\IF_Form\IF_AxisPosTable.cs" />
+    <Compile Include="Common\UI\F_ScanParam.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\F_ScanParam.designer.cs">
+      <DependentUpon>F_ScanParam.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\UI\MappingModule\MappingColorBar.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -249,6 +255,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Common\UI\F_AxisMoveTable.resx">
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UI\F_ScanParam.resx">
+      <DependentUpon>F_ScanParam.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Series\VFP\UI\F_AxisPosTable_VFP.resx">
       <DependentUpon>F_AxisPosTable_VFP.cs</DependentUpon>

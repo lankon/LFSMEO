@@ -32,7 +32,7 @@ namespace ProbeTester.UI
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(F_StartForm_ButtonGroup));
             this.Pnl_Part1 = new System.Windows.Forms.Panel();
-            this.Btn_DAQ_Chart = new System.Windows.Forms.Button();
+            this.Btn_HistoryReader = new System.Windows.Forms.Button();
             this.Btn_Recipe = new System.Windows.Forms.Button();
             this.Btn_LogIn = new System.Windows.Forms.Button();
             this.Btn_OEM_Setting = new System.Windows.Forms.Button();
@@ -43,7 +43,6 @@ namespace ProbeTester.UI
             this.Btn_PreviousPnlPart2 = new System.Windows.Forms.Button();
             this.Btn_NextPnlPart2 = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.Btn_HistoryReader = new System.Windows.Forms.Button();
             this.Pnl_Part1.SuspendLayout();
             this.Pnl_Part2.SuspendLayout();
             this.SuspendLayout();
@@ -51,7 +50,6 @@ namespace ProbeTester.UI
             // Pnl_Part1
             // 
             this.Pnl_Part1.Controls.Add(this.Btn_HistoryReader);
-            this.Pnl_Part1.Controls.Add(this.Btn_DAQ_Chart);
             this.Pnl_Part1.Controls.Add(this.Btn_Recipe);
             this.Pnl_Part1.Controls.Add(this.Btn_LogIn);
             this.Pnl_Part1.Controls.Add(this.Btn_OEM_Setting);
@@ -63,16 +61,15 @@ namespace ProbeTester.UI
             this.Pnl_Part1.Size = new System.Drawing.Size(1738, 72);
             this.Pnl_Part1.TabIndex = 32;
             // 
-            // Btn_DAQ_Chart
+            // Btn_HistoryReader
             // 
-            this.Btn_DAQ_Chart.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_DAQ_Chart.BackgroundImage")));
-            this.Btn_DAQ_Chart.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_DAQ_Chart.Location = new System.Drawing.Point(963, 5);
-            this.Btn_DAQ_Chart.Name = "Btn_DAQ_Chart";
-            this.Btn_DAQ_Chart.Size = new System.Drawing.Size(60, 60);
-            this.Btn_DAQ_Chart.TabIndex = 41;
-            this.Btn_DAQ_Chart.UseVisualStyleBackColor = true;
-            this.Btn_DAQ_Chart.Click += new System.EventHandler(this.Btn_DAQ_Chart_Click);
+            this.Btn_HistoryReader.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Btn_HistoryReader.Location = new System.Drawing.Point(174, 3);
+            this.Btn_HistoryReader.Name = "Btn_HistoryReader";
+            this.Btn_HistoryReader.Size = new System.Drawing.Size(70, 70);
+            this.Btn_HistoryReader.TabIndex = 42;
+            this.Btn_HistoryReader.UseVisualStyleBackColor = true;
+            this.Btn_HistoryReader.Click += new System.EventHandler(this.Btn_HistoryReader_Click);
             // 
             // Btn_Recipe
             // 
@@ -133,12 +130,11 @@ namespace ProbeTester.UI
             // 
             this.Btn_ParameterSetting.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_ParameterSetting.BackgroundImage")));
             this.Btn_ParameterSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_ParameterSetting.Location = new System.Drawing.Point(1512, 3);
+            this.Btn_ParameterSetting.Location = new System.Drawing.Point(1568, 3);
             this.Btn_ParameterSetting.Name = "Btn_ParameterSetting";
             this.Btn_ParameterSetting.Size = new System.Drawing.Size(70, 70);
             this.Btn_ParameterSetting.TabIndex = 31;
             this.Btn_ParameterSetting.UseVisualStyleBackColor = true;
-            this.Btn_ParameterSetting.Visible = false;
             this.Btn_ParameterSetting.Click += new System.EventHandler(this.Btn_ParameterSetting_Click);
             // 
             // Pnl_Part2
@@ -172,16 +168,6 @@ namespace ProbeTester.UI
             this.Btn_NextPnlPart2.UseVisualStyleBackColor = true;
             this.Btn_NextPnlPart2.Click += new System.EventHandler(this.Btn_NextPnlPart_Click);
             // 
-            // Btn_HistoryReader
-            // 
-            this.Btn_HistoryReader.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Btn_HistoryReader.Location = new System.Drawing.Point(174, 3);
-            this.Btn_HistoryReader.Name = "Btn_HistoryReader";
-            this.Btn_HistoryReader.Size = new System.Drawing.Size(70, 70);
-            this.Btn_HistoryReader.TabIndex = 42;
-            this.Btn_HistoryReader.UseVisualStyleBackColor = true;
-            this.Btn_HistoryReader.Click += new System.EventHandler(this.Btn_HistoryReader_Click);
-            // 
             // F_StartForm_ButtonGroup
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -211,7 +197,6 @@ namespace ProbeTester.UI
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button Btn_LogIn;
         private System.Windows.Forms.Button Btn_Recipe;
-        private System.Windows.Forms.Button Btn_DAQ_Chart;
         private System.Windows.Forms.Button Btn_HistoryReader;
     }
 }

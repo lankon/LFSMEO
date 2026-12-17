@@ -187,15 +187,6 @@ namespace ProbeTester.UI
             }
         }
 
-        private void Btn_DAQ_Chart_Click(object sender, EventArgs e)
-        {
-            //var chart = ServiceProvider.GetRequiredService<F_DAQ_Chart>();
-
-            //Tool.HideElementOnPanel(Scope.MainPanel);
-            //Tool.SetForm(Scope.MainPanel, chart);
-            //chart.Show();
-        }
-
         private void Btn_HistoryReader_Click(object sender, EventArgs e)
         {
             ServiceProvider.GetRequiredService<IF_HistoryReader>().ShowOrActivate();
