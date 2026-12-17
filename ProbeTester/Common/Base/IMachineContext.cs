@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 using ProbeTester.Base.Equipment_Setting;
 
-namespace ProbeTester.Series
+namespace ProbeTester.Base
 {
     public interface IMachineContext
     {

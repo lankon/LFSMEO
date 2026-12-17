@@ -1,5 +1,5 @@
 ﻿using ProbeTester.Base;
-using ProbeTester.Series.VFP.Logic;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -198,7 +198,7 @@ namespace ProbeTester.Logic
                 #region GOTO_SAFE_POSITION
                 case WORK.GOTO_SAFE_POSITION:
                     {
-                        SubTask_GoSafePos = new SubTask_GoSafePos_VFP(Deps, F_StateControl);
+                        SubTask_GoSafePos = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>().CreateGoSafePos(Deps, F_StateControl);
                         SetSubTaskProcessing(true);
                         Transition(WORK.WAIT_GOTO_SAFE_POSITION);
                     }

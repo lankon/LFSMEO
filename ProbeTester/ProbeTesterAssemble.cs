@@ -13,6 +13,9 @@ using ProbeTester.Base;
 using ProbeTester.Logic;
 using ProbeTester.UI;
 using ProbeTester.Series;
+using ProbeTester.Series.VFP;
+using ProbeTester.Base.Equipment_Setting;
+using ToolFunction;
 
 namespace ProbeTester
 {
@@ -66,7 +69,29 @@ namespace ProbeTester
             services.AddSingleton<IF_RecipeLogic, F_RecipeLogic>();
             //services.AddSingleton<TestResultDataBase>();
 
+            AddSeriesServices(services);
+
+
             return services;
+        }
+
+        private static void AddSeriesServices(IServiceCollection services)
+        {
+            ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
+
+            IMachineContext context = new MachineContext();
+            services.AddSingleton<IMachineContext>(context);
+
+            eSeries series = context.GetMachineSeriesType();
+
+            switch (series)
+            {
+                case eSeries.VFP:
+                    services.AddVFPServices();
+                    break;
+                default:
+                    throw new NotSupportedException($"Unsupported ProbeTester series: {series}");
+            }
         }
     }
 }

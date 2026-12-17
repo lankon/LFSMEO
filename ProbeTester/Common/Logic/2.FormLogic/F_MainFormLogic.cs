@@ -13,7 +13,6 @@ using RecipeManage.Base;
 using DeviceCore;
 
 using ProbeTester.Base;
-using ProbeTester.Series;
 
 namespace ProbeTester.Logic
 {

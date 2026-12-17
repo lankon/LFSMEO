@@ -14,9 +14,6 @@ using ToolFunction;
 using RecipeManage.Base;
 using DeviceCore;
 using ProbeTester.Base;
-using ProbeTester.Base.Equipment_Setting;
-using ProbeTester.Series;
-using ProbeTester.Series.VFP.Logic;
 
 namespace ProbeTester.Logic
 {
@@ -171,10 +168,8 @@ namespace ProbeTester.Logic
         }
         private void SetSubTask()
         {
-            if (MachineContext.GetMachineSeriesType() == eSeries.VFP)
-            {
-                SubTask_GotoFirstPos = new SubTask_GotoFirstScanPos_VFP(Deps, F_StateControl);
-            }
+            SubTask_GotoFirstPos = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>()
+                .CreateGotoFirstScanPos(Deps, F_StateControl);
 
             // 依據方法分類
             SubTask_GotoScanPos = new SubTask_GotoScanPos_FixCircle(Deps, F_StateControl);

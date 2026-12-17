@@ -12,7 +12,6 @@ using Microsoft.Extensions.DependencyInjection;
 using ToolFunction;
 using DeviceCore;
 using ProbeTester.Base;
-using ProbeTester.Series;
 
 namespace ProbeTester.UI
 {

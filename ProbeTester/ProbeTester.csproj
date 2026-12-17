@@ -130,6 +130,14 @@
     <Compile Include="Common\UI\F_AxisMoveTable.designer.cs">
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\Base\IF_Form\IF_AxisPosTable.cs" />
+    <Compile Include="Series\VFP\VFPAssemble.cs" />
+    <Compile Include="Series\VFP\UI\F_AxisPosTable_VFP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Series\VFP\UI\F_AxisPosTable_VFP.designer.cs">
+      <DependentUpon>F_AxisPosTable_VFP.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dirty\eF_DataCalculate.cs" />
     <Compile Include="Common\Base\eElement_Form\eF_Equipment_Setting.cs" />
     <Compile Include="Common\Base\IBaseMainTask.cs" />
@@ -213,7 +221,9 @@
     <Compile Include="Common\UI\Standard\F_StateControl.designer.cs">
       <DependentUpon>F_StateControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Series\IMachineContext.cs" />
+    <Compile Include="Common\Base\IMachineContext.cs" />
+    <Compile Include="Common\Base\ISeriesTaskFactory.cs" />
+    <Compile Include="Series\VFP\Logic\Task\VFPTaskFactory.cs" />
     <Compile Include="Series\MachineContext.cs" />
     <Compile Include="Series\MachineContext_CCDDefine.cs" />
     <Compile Include="Series\MachineContext_AxisDefine.cs" />
@@ -225,6 +235,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Common\UI\F_AxisMoveTable.resx">
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Series\VFP\UI\F_AxisPosTable_VFP.resx">
+      <DependentUpon>F_AxisPosTable_VFP.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\OEM\F_Equipment_Setting.resx">
       <DependentUpon>F_Equipment_Setting.cs</DependentUpon>
@@ -295,7 +308,9 @@
     </Content>
     <Content Include="Dirty\Function\Matrox.MatroxImagingLibrary.dll" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Series\VFP\Base\IF_Form\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Serilog.4.3.0\build\Serilog.targets" Condition="Exists('..\packages\Serilog.4.3.0\build\Serilog.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -8,10 +8,7 @@ using System.Windows.Forms;
 using ToolFunction;
 
 using ProbeTester.Base;
-using ProbeTester.Series;
-using ProbeTester.Series.VFP.Logic;
 using Microsoft.Extensions.DependencyInjection;
-using ProbeTester.Base.Equipment_Setting;
 
 namespace ProbeTester.Logic
 {
@@ -43,7 +40,6 @@ namespace ProbeTester.Logic
         private IF_BaseTask SubTask_GotoFirstPos;       
         private IF_BaseTask SubTask_TouchProbePos;      
         private IF_BaseTask SubTask_CheckContact;
-        private IMachineContext MachineContext;
         private IF_StateControl F_StateControl;
         public enum WORK
         {
@@ -157,18 +153,10 @@ namespace ProbeTester.Logic
 
             return res;
         }
-        private void Preset()
-        {
-            MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
-        }
         private void SetSubTask()
         {
-            if(MachineContext.GetMachineSeriesType() == eSeries.VFP)
-            {
-                SubTask_GotoFirstPos = new SubTask_GotoFirstPos_VFP(Deps, F_StateControl);
-            }
-            
-            
+            SubTask_GotoFirstPos = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>()
+                .CreateGotoFirstPos(Deps, F_StateControl);
         }
         #endregion
 
@@ -219,7 +207,6 @@ namespace ProbeTester.Logic
             {
                 case WORK.INITIAL:
                     {
-                        Preset();
                         SetSubTask();
                         Transition(WORK.GOTO_FIRST_PROBE_POSITION);
                     }

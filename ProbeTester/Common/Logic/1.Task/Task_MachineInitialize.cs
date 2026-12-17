@@ -4,9 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
 using ProbeTester.Base;
-using ProbeTester.Base.Equipment_Setting;
-using ProbeTester.Series;
-using ProbeTester.Series.VFP.Logic;
 
 namespace ProbeTester.Logic
 {
@@ -32,7 +29,7 @@ namespace ProbeTester.Logic
         }
 
         #region parameter
-        private IMachineContext Context;
+        private ISeriesTaskFactory TaskFactory;
         private IF_BaseTask SubTask_Home;                  //子流程
         private IF_StateControl F_StateControl;
 
@@ -65,7 +62,7 @@ namespace ProbeTester.Logic
         #region private function
         private void Preset()
         {
-            Context = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
+            TaskFactory = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>();
         }
 
         private void MultiAxisGoHome(int[] axisArray, WORK next_state)
@@ -228,23 +225,8 @@ namespace ProbeTester.Logic
                 #region AXIS_GO_HOME
                 case WORK.AXIS_GO_HOME:
                     {
-                        eSeries series = Context.GetMachineSeriesType();
-
+                        SubTask_Home = TaskFactory.CreateGoHome(Deps, F_StateControl);
                         SetSubTaskProcessing(true);
-                        switch (series)
-                        {
-                            case eSeries.VFP:
-                                {
-                                    SubTask_Home = new SubTask_GoHome_VFP(Deps, F_StateControl);
-                                }
-                                break;
-                            case eSeries.VPT:
-                                {
-
-                                }
-                                break;
-                        }
-
                         Transition(WORK.WAIT_AXIS_GO_HOME);
                     }
                     break;

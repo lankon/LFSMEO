@@ -4,26 +4,16 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using Microsoft.Extensions.DependencyInjection;
-using MathNet.Numerics.LinearAlgebra;
-using MathNet.Numerics.LinearAlgebra.Double;
 
 using ToolFunction;
-using DeviceUI.Camera;
 using DeviceCore;
 using ProbeTester.Base;
 using ProbeTester.Logic;
-
-using Device_MicroEpsilon;
-using System.Threading;  // 違規用法_測試用
-using MILX_ImageFunction;  // 違規用法_測試用
-using Matrox.MatroxImagingLibrary;
-using ProbeTester.Series;  // 違規用法_測試用
 
 namespace ProbeTester.UI
 {
@@ -32,6 +22,7 @@ namespace ProbeTester.UI
         public F_StartForm(IServiceProvider serviceProvider, IProbeTesterMachine machine,
                            ICameraDisplayService cameraDisplayService, IF_CameraButton cameraButton,
                            IFunction_Camera function_Camera, IMachineContext machineContext,
+                           IF_AxisPosTable axisPosTable,
                            F_StartFormLogic startFormLogic)
         {
             InitializeComponent();
@@ -44,6 +35,7 @@ namespace ProbeTester.UI
             CameraButton = cameraButton;
             FuncCamera = function_Camera;
             MachineContext = machineContext;
+            AxisPosTable = axisPosTable;
 
             InitialForm();
         }
@@ -57,6 +49,7 @@ namespace ProbeTester.UI
         private IFunction_Camera FuncCamera;
         private IServiceProvider ServiceProvider;
         private IProbeTesterMachine Machine;
+        private IF_AxisPosTable AxisPosTable;
         private readonly MILServer MILServerMatcher = new MILServer();
         private string MILServerTemplateFile;
         #endregion
@@ -73,6 +66,14 @@ namespace ProbeTester.UI
             AxisTable = new F_AxisMoveTable(ServiceProvider, Machine.DML, MachineContext);
             Tool.SetForm(Pnl_DockAxisMove, AxisTable);
             AxisTable.Show();
+
+            var axis_pos = ServiceProvider.GetRequiredService<IF_AxisPosTable>();
+
+            if (axis_pos is Form form)
+            {
+                Tool.SetForm(Pnl_CurAxisPosDock, form);
+                form.Show();
+            }
 
             ShowHint();
 
@@ -99,6 +100,8 @@ namespace ProbeTester.UI
         }
         private void UpdatePage()
         {
+            AxisPosTable.StartUpdatePositionInvoke(true);   // 軸位置顯示更新
+
             // 更新CCD顯示
             CameraDisplayService.SwitchToCameraDisplay(CameraButton.GetCurrentBtnNum());
             CameraDisplayService.DockDisplayToPanel(Pnl_CCD);
@@ -107,7 +110,7 @@ namespace ProbeTester.UI
         }
         private void LeavePage()
         {
-
+            AxisPosTable.StartUpdatePositionInvoke(false);
         }
         #endregion
 

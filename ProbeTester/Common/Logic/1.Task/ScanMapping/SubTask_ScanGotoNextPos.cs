@@ -6,7 +6,6 @@ using System.Drawing;
 using ToolFunction;
 using DeviceCore;
 using ProbeTester.Base;
-using ProbeTester.Series;
 
 namespace ProbeTester.Logic
 {
