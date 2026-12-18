@@ -34,19 +34,17 @@ namespace ProbeTester.Logic
         }
 
         #region parameter
+        private int StableTimeMs { get; set; } = 100;               // 到位後等待穩定時間，單位 ms
+        private int ScanIndex = 0;                                  // 下一個移動位置的索引
+        private long SettleTick;                                    // 到位後開始等待的時間紀錄
+        private double TargetX;                                     // 本次移動目標 X 座標
+        private double TargetY;                                     // 本次移動目標 Y 座標
+        private List<double[]> ScanPositions = new List<double[]>();// 掃描座標清單 // 每筆座標依序存放 X、Y，初始化後依索引移動。
+        public bool IsScanComplete { get; private set; }            // 是否已走完整個掃描路徑
         private ScanParameter ScanParam;
         private IMachineContext MachineContext;
         private IF_StateControl F_StateControl;
-
-        private int StableTimeMs { get; set; } = 100;               // 到位後等待穩定時間，單位 ms
-        public bool IsScanComplete { get; private set; }            // 是否已走完整個掃描路徑
-
-        private List<double[]> ScanPositions = new List<double[]>();// 掃描座標清單 // 每筆座標依序存放 X、Y，初始化後依索引移動。
-        private int ScanIndex = 0;                                  // 下一個移動位置的索引
-        private double TargetX;                                     // 本次移動目標 X 座標
-        private double TargetY;                                     // 本次移動目標 Y 座標
-        private long SettleTick;                                    // 到位後開始等待的時間紀錄
-
+        
         public enum WORK
         {
             NONE,

@@ -18,6 +18,7 @@ namespace ProbeTester.Base
 
         TxtBx_DiePitch_X,
         TxtBx_DiePitch_Y,
+        TxtBx_DieMatchScore,
     }
 }
 

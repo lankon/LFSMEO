@@ -30,13 +30,17 @@ private void InitialMapping()
 
 `SetMappingData` 會複製晶粒資料。在 UI 執行緒建立畫布、載入資料及操作視圖。測試執行緒可呼叫 `MappingPanel.UpdateCellColor(1, 0, Color.Green)`，更新既有晶粒的顯示顏色。座標不存在時回傳 `false`。量測值及測試歷程由呼叫端保存。
 
-左鍵點選晶粒，拖曳框選放大，右鍵取消選取。`FitWindow()` 回到全圖，`Clear()` 清空畫布。`CreateImage()` 會回傳目前畫面的 Bitmap，使用完請呼叫 `Dispose()`。
+左鍵點選晶粒，拖曳框選放大，右鍵取消選取。按滑鼠中鍵或呼叫 `FitWindow()` 可回到初始全圖，保留選取的晶粒及顏色。`Clear()` 清空畫布。`CreateImage()` 會回傳目前畫面的 Bitmap，使用完請呼叫 `Dispose()`。
+
+每格邊長達 4 像素時，晶粒之間留 1 像素間距，達 20 像素時留 2 像素。小於 4 像素時整格填色。點擊間隙不會選取晶粒，仍可從間隙開始框選。
 
 ## ProbeTester 掃描顯示
 
 掃描前由外部填入共用的 `ScanParameter`。晶圓中心、半徑、拍攝步距、晶粒間距及指定原點以 mm 為單位，像素尺寸以 mm/pixel 為單位。晶圓中心決定掃描路徑及固定顯示範圍，指定原點只用於掃描完成後重新編號。
 
-`F_StartForm` 將 `IMappingDisplayService` 綁定至 `Pnl_MappingDock`。`Task_Scan` 在第一張找到晶粒的影像建立固定範圍，之後逐張傳入新增索引。掃描完成時 `ResetOrigin` 同步平移晶粒和視窗索引，保留縮放與選取位置。
+`F_StartForm` 將 `IMappingDisplayService` 綁定至 `Pnl_MappingDock`。按 Mapping 下方的「Reset Zoom」可回到初始全圖。`Task_Scan` 在第一張找到晶粒的影像建立固定範圍，之後逐張傳入新增索引。
+
+掃描完成時，`TryResetOrigin` 將晶粒與指定原點的 X、Y 距離分別除以 `PitchX`、`PitchY`，只接受合成距離不超過 0.5 Pitch 的晶粒。範圍內以機械距離最近的晶粒為新原點，同步平移晶粒和視窗索引，保留縮放與選取位置。若找不到符合條件的晶粒，則保留原有索引，記錄錯誤並回報掃描失敗。
 
 ## 載入測試檔及顯示色階
 

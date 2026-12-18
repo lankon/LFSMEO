@@ -5,10 +5,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Extensions.DependencyInjection;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
 using RecipeManage.Base;
@@ -46,15 +46,16 @@ namespace ProbeTester.Logic
         private ScanCalculator Calculator = new ScanCalculator();       // 晶粒座標換算及補正
         private ScanParameter ScanParam = new ScanParameter();          // 外部設定的掃描參數
         private WaferMapData WaferMapData;                              // 晶圓資料
-        private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
         private double CaptureX;                                        // 拍攝當下機械 X 座標，單位 mm
         private double CaptureY;                                        // 拍攝當下機械 Y 座標，單位 mm
-        private IF_BaseTask SubTask_GotoFirstPos;
+        private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
+        private IF_BaseTask SubTask_GotoScanIdlePos;
         private IF_BaseTask SubTask_GotoScanPos;
         private IImageFrame Image;
         private ICameraDisplayService CameraDisplayService;
         private IMachineContext MachineContext;
         private IF_StateControl F_StateControl;
+        
         public enum WORK
         {
             NONE,
@@ -64,8 +65,8 @@ namespace ProbeTester.Logic
             PREPARE_CAMERA,
             GET_IMAGE,
 
-            GOTO_SAFE_POSITION,
-            WAIT_GOTO_SAFE_POSITION,
+            GOTO_IDLE_POSITION,
+            WAIT_GOTO_IDLE_POSITION,
 
             CAPTURE_IMAGE,
             SCAN,
@@ -102,7 +103,10 @@ namespace ProbeTester.Logic
 
             switch (target)
             {
-                //case WORK.RUNNING_2: target_work = WORK.RUNNING_ABORT; break;
+                case WORK.SCAN: target_work = WORK.RESET_MAPPING_ORIGIN; break;
+
+
+
                 default: target_work = WORK.ABORT; break;
             }
 
@@ -149,18 +153,6 @@ namespace ProbeTester.Logic
                     break;
             }
         }
-        
-        private void ResetTimeCount(out int tick)
-        {
-            tick = Environment.TickCount;
-        }
-        private bool CheckTimeOverSec(int tick, int time)
-        {
-            var time_count = Environment.TickCount - tick;
-            bool res = time_count > time * 1000;
-
-            return res;
-        }
         private void Preset()
         {
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
@@ -170,8 +162,8 @@ namespace ProbeTester.Logic
         }
         private void SetSubTask()
         {
-            SubTask_GotoFirstPos = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>()
-                .CreateGotoFirstScanPos(Deps, F_StateControl);
+            ISeriesTaskFactory task_factory = Deps.ServiceProvider.GetRequiredService<ISeriesTaskFactory>();
+            SubTask_GotoScanIdlePos = task_factory.CreateGotoScanIdlePos(Deps, F_StateControl);
 
             // 依據方法分類
             SubTask_GotoScanPos = new SubTask_GotoScanPos_FixCircle(Deps, F_StateControl);
@@ -186,16 +178,15 @@ namespace ProbeTester.Logic
             ScanParam.OriginY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_OriginMatch_Y);
             ScanParam.PitchX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_X);
             ScanParam.PitchY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_Y);
-            ScanParam.PixelSizeX = 0.001;
-            ScanParam.PixelSizeY = 0.001;
-            ScanParam.DirectionX = -1;
-            ScanParam.DirectionY = 1;
+            ScanParam.PixelSizeX = 0.001;   // 要修改,從CCD取得PixelSize
+            ScanParam.PixelSizeY = 0.001;   // 要修改,從CCD取得PixelSize
+            ScanParam.DirectionX = -1;      // 晶粒在十字中心右側,X軸往負方向移動
+            ScanParam.DirectionY = 1;       // 晶粒在十字中心下方,Y軸往正方向移動
             ScanParam.ImageWidth = image.Width;
             ScanParam.ImageHeight = image.Height;
 
             if(SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task)
                 task.SetScanParam(ScanParam);
-
         }
         #endregion
 
@@ -250,9 +241,24 @@ namespace ProbeTester.Logic
                         
                         MappingDisplayService.Clear();
                         SetSubTask();
-                        Transition(WORK.PREPARE_CAMERA);
+                        Transition(WORK.GOTO_IDLE_POSITION);
                     }
                     break;
+
+                #region GOTO_IDLE_POSITION
+                case WORK.GOTO_IDLE_POSITION:
+                    {
+                        SetSubTaskProcessing(true);
+                        Transition(WORK.WAIT_GOTO_IDLE_POSITION);
+                    }
+                    break;
+                case WORK.WAIT_GOTO_IDLE_POSITION:
+                    {
+                        TASK_STATUS check = SubTask_GotoScanIdlePos.Run(GetStatusCommand());
+                        CheckResult(check, SUCCESS: WORK.PREPARE_CAMERA);
+                    }
+                    break;
+                #endregion
 
                 #region PREPARE_CAMERA
                 case WORK.PREPARE_CAMERA:
@@ -261,11 +267,10 @@ namespace ProbeTester.Logic
                         Deps.CCD.StartGrab(MachineContext.ScanCCD);
 
                         // 設定基準圖形
-                        
                         string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\TeachTemplate.bmp";
                         Matcher.SetTemplate(path);
-                        Matcher.ScoreMin = 40;      // 設定比對分數下限
-                        Matcher.MaxSearch = 100;    // 設定最大搜尋範圍
+                        Matcher.ScoreMin = ApplicationSetting.Get_Int_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DieMatchScore);      // 設定比對分數下限
+                        Matcher.MaxSearch = 500;    // 設定最大搜尋範圍
 
                         Transition(WORK.GET_IMAGE);
                     }
@@ -280,22 +285,7 @@ namespace ProbeTester.Logic
                         SetScanParam(Image);
                         Calculator.Initialize(WaferMapData, ScanParam);
 
-                        Transition(WORK.GOTO_SAFE_POSITION);
-                    }
-                    break;
-                #endregion
-
-                #region GOTO_SAFE_POSITION
-                case WORK.GOTO_SAFE_POSITION:
-                    {
-                        SetSubTaskProcessing(true);
-                        Transition(WORK.WAIT_GOTO_SAFE_POSITION);
-                    }
-                    break;
-                case WORK.WAIT_GOTO_SAFE_POSITION:
-                    {
-                        TASK_STATUS check = SubTask_GotoFirstPos.Run(GetStatusCommand());
-                        CheckResult(check, SUCCESS: WORK.GOTO_SCAN_POSITION);
+                        Transition(WORK.GOTO_SCAN_POSITION);
                     }
                     break;
                 #endregion
@@ -315,8 +305,15 @@ namespace ProbeTester.Logic
                 case WORK.WAIT_GOTO_SCAN_POSITION:
                     {
                         TASK_STATUS check = SubTask_GotoScanPos.Run(GetStatusCommand());
-                        bool scan_complete = SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task && task.IsScanComplete;  // 已走完所有拍攝位置
-                        CheckResult(check, SUCCESS: scan_complete ? WORK.RESET_MAPPING_ORIGIN : WORK.CAPTURE_IMAGE);
+                        
+                        bool scan_complete = false;
+                        if (SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task)
+                        {
+                            scan_complete = task.IsScanComplete;  // 已走完所有拍攝位置
+                        }
+                        
+                        CheckResult(check, SUCCESS: scan_complete ? WORK.RESET_MAPPING_ORIGIN : WORK.CAPTURE_IMAGE,
+                                           ABORT: WORK.RESET_MAPPING_ORIGIN);
                     }
                     break;
                 #endregion
@@ -329,10 +326,10 @@ namespace ProbeTester.Logic
                         CaptureY = Deps.DML.GetPosition(MachineContext.Axis_Y);
                         Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
 
-                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage1.bmp";
                         Image = Deps.CCD.GetImage(MachineContext.ScanCCD, path);
 
-                        // 
+                        // 儲存影像
                         if (Image != null)
                         {
                             string savePath = Path.Combine(
@@ -376,6 +373,7 @@ namespace ProbeTester.Logic
                             if (mapping.InitialView != null)
                                 MappingDisplayService.Initialize(mapping.InitialView);
                             MappingDisplayService.AddDies(mapping.NewDies);
+                            
                             Transition(WORK.GOTO_SCAN_POSITION);
                         }
                         catch(Exception ex)
@@ -394,7 +392,13 @@ namespace ProbeTester.Logic
                 case WORK.RESET_MAPPING_ORIGIN:
                     {
                         SetSubTaskProcessing(false);
-                        Point origin = Calculator.ResetOrigin();  // 新原點在平移前的晶粒索引
+                        if (!Calculator.TryResetOrigin(out Point origin))
+                        {
+                            Tool.SaveLogToFile($"{TaskName} 指定原點 ({ScanParam.OriginX}, {ScanParam.OriginY}) mm 的 {ScanCalculator.OriginTolerancePitch} Pitch 範圍內未找到晶粒。", level: "ERR");
+                            Transition(WORK.FAIL);
+                            break;
+                        }
+
                         MappingDisplayService.ResetOrigin(origin);
                         Transition(WORK.END);
                     }

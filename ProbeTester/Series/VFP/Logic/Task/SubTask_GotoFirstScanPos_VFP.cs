@@ -11,9 +11,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ProbeTester.Series.VFP.Logic
 {
-    public class SubTask_GotoFirstScanPos_VFP : IBaseTask<SubTask_GotoFirstScanPos_VFP.WORK>
+    public class SubTask_GotoScanIdlePos_VFP : IBaseTask<SubTask_GotoScanIdlePos_VFP.WORK>
     {
-        public SubTask_GotoFirstScanPos_VFP(IBaseTaskDependence dependencies, 
+        public SubTask_GotoScanIdlePos_VFP(IBaseTaskDependence dependencies, 
                                   IF_StateControl f_StateControl,  
                                   string set_state = "Default") : base(dependencies)
         {

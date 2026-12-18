@@ -40,12 +40,12 @@ namespace ProbeTester.UI.MappingModule
         }
         public void Initialize(MappingViewParameter view)
         {
-            Post(() => DisplayPanel.SetMappingData(new MappingData(), view));
+            Post(() => DisplayPanel.SetMappingData(new MappingData(-1,-1), view));
         }
         public void AddDies(IReadOnlyList<Point> dies)
         {
             if (dies.Count > 0)
-                Post(() => DisplayPanel.AddCells(dies, Color.LightGray));
+                Post(() => DisplayPanel.AddCells(dies, Color.White));
         }
         public void ResetOrigin(Point origin)
         {

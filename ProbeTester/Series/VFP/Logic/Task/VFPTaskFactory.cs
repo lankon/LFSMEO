@@ -15,9 +15,9 @@ namespace ProbeTester.Series.VFP
             return new SubTask_GoSafePos_VFP(deps, stateControl);
         }
 
-        public IF_BaseTask CreateGotoFirstScanPos(IBaseTaskDependence deps, IF_StateControl stateControl)
+        public IF_BaseTask CreateGotoScanIdlePos(IBaseTaskDependence deps, IF_StateControl stateControl)
         {
-            return new SubTask_GotoFirstScanPos_VFP(deps, stateControl);
+            return new SubTask_GotoScanIdlePos_VFP(deps, stateControl);
         }
 
         public IF_BaseTask CreateGotoFirstPos(IBaseTaskDependence deps, IF_StateControl stateControl)

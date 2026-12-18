@@ -24,8 +24,8 @@ namespace ProbeTester.UI.MappingModule
         #region parameter
         private readonly int UIThreadId;                    // 建立元件的執行緒
         private readonly object DataLock = new object();    // 保護跨執行緒的顏色資料
-        private Dictionary<Point, Color> CellColors = new Dictionary<Point, Color>();  // 全片晶粒顏色
-        private readonly Dictionary<Point, Color> PendingUpdates = new Dictionary<Point, Color>();  // 等待重繪的晶粒
+        private Dictionary<Point, Color> CellColors = new Dictionary<Point, Color>(MappingPointComparer.Instance);  // 全片晶粒顏色
+        private readonly Dictionary<Point, Color> PendingUpdates = new Dictionary<Point, Color>(MappingPointComparer.Instance);  // 等待重繪的晶粒
         private MappingCalculator Calculator = new MappingCalculator(new MappingData());  // 目前畫面座標
         private Bitmap MappingImage;                   // 畫布快取
         private bool FullRedrawPending;                // 等待整張重繪
@@ -212,6 +212,12 @@ namespace ProbeTester.UI.MappingModule
                 RectangleF bounds = Calculator.GetCellBounds(SelectedCoordinate.Value);  // 選取框位置
                 if (!bounds.IsEmpty)
                 {
+                    // DrawRectangle 會畫到右、下邊界，縮回一個像素以保留間隙。
+                    if (Calculator.DieGap > 0)
+                    {
+                        bounds.Width--;
+                        bounds.Height--;
+                    }
                     using (Pen pen = new Pen(Color.Yellow, 1))
                         graphics.DrawRectangle(pen, bounds.X, bounds.Y, bounds.Width, bounds.Height);
                 }
@@ -271,6 +277,7 @@ namespace ProbeTester.UI.MappingModule
         public void ResetOrigin(Point origin)
         {
             CheckUIThread();
+            
             if (origin.IsEmpty)
                 return;
 
@@ -278,7 +285,7 @@ namespace ProbeTester.UI.MappingModule
             Point Shift(Point point) => new Point(point.X - origin.X, point.Y - origin.Y);
             lock (DataLock)
             {
-                CellColors = CellColors.ToDictionary(cell => Shift(cell.Key), cell => cell.Value);
+                CellColors = CellColors.ToDictionary(cell => Shift(cell.Key), cell => cell.Value, CellColors.Comparer);
                 PendingUpdates.Clear();
             }
             Calculator.ResetOrigin(origin);
@@ -313,7 +320,8 @@ namespace ProbeTester.UI.MappingModule
         public bool TryGetDie(PointF position, out Point coordinate)
         {
             CheckUIThread();
-            if (!TryGetCoordinate(position, out coordinate))
+            if (!TryGetCoordinate(position, out coordinate) ||
+                (Calculator.DieGap > 0 && !Calculator.GetCellBounds(coordinate).Contains(position)))
                 return false;
             lock (DataLock)
                 return CellColors.ContainsKey(coordinate);
@@ -458,6 +466,11 @@ namespace ProbeTester.UI.MappingModule
         protected override void OnMouseClick(MouseEventArgs e)
         {
             base.OnMouseClick(e);
+            if (e.Button == MouseButtons.Middle)
+            {
+                FitWindow();
+                return;
+            }
             if (e.Button == MouseButtons.Right)
             {
                 CancelSelection();

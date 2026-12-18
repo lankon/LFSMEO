@@ -32,8 +32,18 @@ namespace ProbeTester.Logic.MappingModule
         private int ViewMinY, ViewMaxY;               // 畫面 Y 範圍
         private Size CanvasSize;                      // 畫布大小
         private double OffsetX, OffsetY;              // 置中偏移量
-        public double GridSize { get; private set; }  // 單顆晶粒邊長，單位 Pixel
+        public double GridSize { get; private set; }  // 晶粒中心間距，單位 Pixel
+        public int DieGap { get; private set; }       // 相鄰晶粒間的留白，單位 Pixel
         #endregion
+
+        private long GetGridIndex(float position, double offset, long last)
+        {
+            long index = (long)Math.Max(0, Math.Min(last, Math.Floor((position - offset) / GridSize)));
+            // 浮點除法可能把邊界算到前一格，依繪圖使用的同一條邊界校正。
+            if (index < last && position >= offset + (index + 1) * GridSize)
+                index++;
+            return index;
+        }
 
         #region public function
         public void Resize(Size canvas_size)
@@ -44,6 +54,8 @@ namespace ProbeTester.Logic.MappingModule
 
             // 各邊至少保留一顆晶粒的空間。
             GridSize = Math.Min(canvas_size.Width / (columns + 2), canvas_size.Height / (rows + 2));
+            // 全圖密集時保留原本的填色面積，放大後才留出分隔線。
+            DieGap = GridSize < 4 ? 0 : GridSize < 20 ? 1 : 2;
             OffsetX = (canvas_size.Width - columns * GridSize) / 2;
             OffsetY = (canvas_size.Height - rows * GridSize) / 2;
         }
@@ -97,9 +109,19 @@ namespace ProbeTester.Logic.MappingModule
                 coordinate.Y < ViewMinY || coordinate.Y > ViewMaxY)
                 return RectangleF.Empty;
 
-            return new RectangleF((float)(OffsetX + GetColumn(coordinate.X) * GridSize),
-                                  (float)(OffsetY + GetRow(coordinate.Y) * GridSize),
-                                  (float)GridSize, (float)GridSize);
+            long column = GetColumn(coordinate.X);
+            long row = GetRow(coordinate.Y);
+            double left = OffsetX + column * GridSize;
+            double top = OffsetY + row * GridSize;
+            if (DieGap == 0)
+                return new RectangleF((float)left, (float)top, (float)GridSize, (float)GridSize);
+
+            // 相鄰格共用同一個整數像素邊界，避免非整數倍率下間隙忽寬忽窄。
+            int inset = DieGap / 2;
+            return RectangleF.FromLTRB(
+                (float)Math.Ceiling(left) + inset, (float)Math.Ceiling(top) + inset,
+                (float)Math.Ceiling(OffsetX + (column + 1) * GridSize) - (DieGap - inset),
+                (float)Math.Ceiling(OffsetY + (row + 1) * GridSize) - (DieGap - inset));
         }
         public bool TryGetCoordinate(PointF position, out Point coordinate)
         {
@@ -114,10 +136,8 @@ namespace ProbeTester.Logic.MappingModule
         // 拖曳超過畫布時，終點限制在目前顯示範圍。
         public Point GetCoordinate(PointF position)
         {
-            long column = (long)Math.Max(0, Math.Min((long)ViewMaxX - ViewMinX,
-                Math.Floor((position.X - OffsetX) / GridSize)));  // 畫面欄索引
-            long row = (long)Math.Max(0, Math.Min((long)ViewMaxY - ViewMinY,
-                Math.Floor((position.Y - OffsetY) / GridSize)));  // 畫面列索引
+            long column = GetGridIndex(position.X, OffsetX, (long)ViewMaxX - ViewMinX);  // 畫面欄索引
+            long row = GetGridIndex(position.Y, OffsetY, (long)ViewMaxY - ViewMinY);     // 畫面列索引
             return new Point((int)(XDirection == 1 ? ViewMinX + column : ViewMaxX - column),
                              (int)(YDirection == 1 ? ViewMaxY - row : ViewMinY + row));
         }

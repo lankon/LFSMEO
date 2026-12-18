@@ -41,9 +41,11 @@ namespace ProbeTester.UI
             this.Pnl_MappingDock = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.Btn_ResetMappingZoom = new System.Windows.Forms.Button();
             this.Pnl_DockAxisMove = new System.Windows.Forms.Panel();
             this.Pnl_MainButton.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // Pnl_CCD
@@ -169,10 +171,22 @@ namespace ProbeTester.UI
             // panel4
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Controls.Add(this.Btn_ResetMappingZoom);
             this.panel4.Location = new System.Drawing.Point(1245, 659);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(648, 303);
             this.panel4.TabIndex = 6;
+            //
+            // Btn_ResetMappingZoom
+            //
+            this.Btn_ResetMappingZoom.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.Btn_ResetMappingZoom.Location = new System.Drawing.Point(8, 8);
+            this.Btn_ResetMappingZoom.Name = "Btn_ResetMappingZoom";
+            this.Btn_ResetMappingZoom.Size = new System.Drawing.Size(144, 44);
+            this.Btn_ResetMappingZoom.TabIndex = 0;
+            this.Btn_ResetMappingZoom.Text = "Reset Zoom";
+            this.Btn_ResetMappingZoom.UseVisualStyleBackColor = true;
+            this.Btn_ResetMappingZoom.Click += new System.EventHandler(this.Btn_ResetMappingZoom_Click);
             // 
             // Pnl_DockAxisMove
             // 
@@ -200,6 +214,7 @@ namespace ProbeTester.UI
             this.VisibleChanged += new System.EventHandler(this.F_StartForm_VisibleChanged);
             this.Pnl_MainButton.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -215,6 +230,7 @@ namespace ProbeTester.UI
         private System.Windows.Forms.Panel Pnl_MappingDock;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button Btn_ResetMappingZoom;
         private System.Windows.Forms.Button Btn_Scan;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Panel Pnl_DockAxisMove;

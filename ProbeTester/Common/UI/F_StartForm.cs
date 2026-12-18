@@ -149,5 +149,10 @@ namespace ProbeTester.UI
             MainTask.SetTask<Task_Scan>();
             MainTask.Run();
         }
+
+        private void Btn_ResetMappingZoom_Click(object sender, EventArgs e)
+        {
+            MappingDisplayService.FitWindow();
+        }
     }
 }

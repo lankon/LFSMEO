@@ -29,7 +29,7 @@ namespace ProbeTester.Base.MappingModule
         }
 
         #region parameter
-        private readonly Dictionary<Point, Color> Dies = new Dictionary<Point, Color>();  // 晶粒座標及顏色
+        private readonly Dictionary<Point, Color> Dies = new Dictionary<Point, Color>(MappingPointComparer.Instance);  // 晶粒座標及顏色
         public int XDirection { get; }             // X 正向往右為 1，往左為 -1
         public int YDirection { get; }             // Y 正向往上為 1，往下為 -1
         public int MinPosX { get; private set; }   // 最小 X 索引
@@ -55,8 +55,20 @@ namespace ProbeTester.Base.MappingModule
         }
         public Dictionary<Point, Color> CopyDies()
         {
-            return new Dictionary<Point, Color>(Dies);
+            return new Dictionary<Point, Color>(Dies, Dies.Comparer);
         }
         #endregion
+    }
+
+    // .NET Framework 的 Point 使用 X ^ Y，規則排列的晶粒容易產生大量雜湊碰撞。
+    internal sealed class MappingPointComparer : IEqualityComparer<Point>
+    {
+        public static readonly MappingPointComparer Instance = new MappingPointComparer();
+
+        private MappingPointComparer() { }
+
+        public bool Equals(Point a, Point b) => a.X == b.X && a.Y == b.Y;
+
+        public int GetHashCode(Point point) => unchecked(point.X * 1009 + point.Y);
     }
 }

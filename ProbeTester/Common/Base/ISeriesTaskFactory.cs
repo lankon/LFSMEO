@@ -16,7 +16,7 @@
 
         #region Scan
 
-        IF_BaseTask CreateGotoFirstScanPos(IBaseTaskDependence deps, IF_StateControl stateControl);
+        IF_BaseTask CreateGotoScanIdlePos(IBaseTaskDependence deps, IF_StateControl stateControl);
 
         #endregion
 
