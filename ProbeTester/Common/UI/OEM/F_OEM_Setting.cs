@@ -73,6 +73,18 @@ namespace ProbeTester.UI
         private void LeavePage()
         {
         }
+        private T ShowForm<T>() where T : class
+        {
+            var para_set = ServiceProvider.GetRequiredService<T>();
+            if (para_set is Form form)
+            {
+                Tool.HideElementOnPanel(Scope.MainPanel);
+                Tool.SetForm(Scope.MainPanel, form);
+                form.Show();
+            }
+
+            return para_set;
+        }
         #endregion
 
         #region public function
@@ -102,62 +114,33 @@ namespace ProbeTester.UI
 
         private void Btn_CCD_Click(object sender, EventArgs e)
         {
-            var ccd_setting = ServiceProvider.GetRequiredService<IF_CameraSetting>();
-
-            if(ccd_setting is Form form)
-            {
-                Tool.HideElementOnPanel(Scope.MainPanel);
-                Tool.SetForm(Scope.MainPanel, form);
-                form.Show();
-            }
+            IF_CameraSetting light = ShowForm<IF_CameraSetting>();
         }
 
         private void Btn_Light_Click(object sender, EventArgs e)
         {
-            var light = ServiceProvider.GetRequiredService<IF_LightControl>();
+            IF_LightControl light = ShowForm<IF_LightControl>();
 
-            if (light is Form form)
-            {
-                Tool.HideElementOnPanel(Scope.MainPanel);
-                Tool.SetForm(Scope.MainPanel, form);
-                form.Show();
-            }
+            if (ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ShowFormName) == 1)
+                light.ShowFormName(true);
         }
 
         private void Btn_Motion_Click(object sender, EventArgs e)
         {
-            var motion = ServiceProvider.GetRequiredService<IF_MotionSetting>();
+            IF_MotionSetting motion = ShowForm<IF_MotionSetting>();
 
-            if (motion is Form form)
-            {
-                Tool.HideElementOnPanel(Scope.MainPanel);
-                Tool.SetForm(Scope.MainPanel, form);
-                form.Show();
-            }
+            if (ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ShowFormName) == 1)
+                motion.ShowFormName(true);
         }
 
         private void Btn_IO_Setting_Click(object sender, EventArgs e)
         {
-            var io = ServiceProvider.GetRequiredService<IF_IO_Card>();
-
-            if (io is Form form)
-            {
-                Tool.HideElementOnPanel(Scope.MainPanel);
-                Tool.SetForm(Scope.MainPanel, form);
-                form.Show();
-            }
+            IF_IO_Card io = ShowForm<IF_IO_Card>();
         }
 
         private void Btn_EquipmentSetting_Click(object sender, EventArgs e)
         {
-            var setting = ServiceProvider.GetRequiredService<F_Equipment_Setting>();
-
-            if (setting is Form form)
-            {
-                Tool.HideElementOnPanel(Scope.MainPanel);
-                Tool.SetForm(Scope.MainPanel, form);
-                form.Show();
-            }
+            ShowForm<F_Equipment_Setting>();
         }
     }
 }

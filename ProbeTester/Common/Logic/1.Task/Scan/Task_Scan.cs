@@ -44,7 +44,8 @@ namespace ProbeTester.Logic
         private string RecipeName = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
         private MILServer Matcher = new MILServer();
         private ScanCalculator Calculator = new ScanCalculator();       // 晶粒座標換算及補正
-        private ScanParameter ScanParam;                                // 外部設定的掃描參數
+        private ScanParameter ScanParam = new ScanParameter();          // 外部設定的掃描參數
+        private WaferMapData WaferMapData;                              // 晶圓資料
         private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
         private double CaptureX;                                        // 拍攝當下機械 X 座標，單位 mm
         private double CaptureY;                                        // 拍攝當下機械 Y 座標，單位 mm
@@ -61,6 +62,7 @@ namespace ProbeTester.Logic
             IDLE,
 
             PREPARE_CAMERA,
+            GET_IMAGE,
 
             GOTO_SAFE_POSITION,
             WAIT_GOTO_SAFE_POSITION,
@@ -164,11 +166,7 @@ namespace ProbeTester.Logic
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
             CameraDisplayService = Deps.ServiceProvider.GetRequiredService<ICameraDisplayService>();
             MappingDisplayService = Deps.ServiceProvider.GetRequiredService<IMappingDisplayService>();
-
-            SetScanParam();
-
-
-
+            WaferMapData = Deps.ServiceProvider.GetRequiredService<WaferMapData>();
         }
         private void SetSubTask()
         {
@@ -178,7 +176,7 @@ namespace ProbeTester.Logic
             // 依據方法分類
             SubTask_GotoScanPos = new SubTask_GotoScanPos_FixCircle(Deps, F_StateControl);
         }
-        private void SetScanParam()
+        private void SetScanParam(IImageFrame image)
         {
             ScanParam.CenterX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_CenterX);
             ScanParam.CenterY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_CenterY);
@@ -188,10 +186,16 @@ namespace ProbeTester.Logic
             ScanParam.OriginY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_OriginMatch_Y);
             ScanParam.PitchX = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_X);
             ScanParam.PitchY = ApplicationSetting.Get_Double_Recipe<eF_ScanParam>((int)eF_ScanParam.TxtBx_DiePitch_Y);
-            ScanParam.PixelSizeX = 0.0345;
-            ScanParam.PixelSizeY = 0.0345;
+            ScanParam.PixelSizeX = 0.001;
+            ScanParam.PixelSizeY = 0.001;
             ScanParam.DirectionX = -1;
-            ScanParam.PixelSizeY = 1;
+            ScanParam.DirectionY = 1;
+            ScanParam.ImageWidth = image.Width;
+            ScanParam.ImageHeight = image.Height;
+
+            if(SubTask_GotoScanPos is SubTask_GotoScanPos_FixCircle task)
+                task.SetScanParam(ScanParam);
+
         }
         #endregion
 
@@ -243,7 +247,7 @@ namespace ProbeTester.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
-                        Calculator.Initialize(Deps.ServiceProvider.GetRequiredService<WaferMapData>(), ScanParam);
+                        
                         MappingDisplayService.Clear();
                         SetSubTask();
                         Transition(WORK.PREPARE_CAMERA);
@@ -262,6 +266,19 @@ namespace ProbeTester.Logic
                         Matcher.SetTemplate(path);
                         Matcher.ScoreMin = 40;      // 設定比對分數下限
                         Matcher.MaxSearch = 100;    // 設定最大搜尋範圍
+
+                        Transition(WORK.GET_IMAGE);
+                    }
+                    break;
+                case WORK.GET_IMAGE:
+                    {
+                        Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
+
+                        string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
+                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, path);
+
+                        SetScanParam(Image);
+                        Calculator.Initialize(WaferMapData, ScanParam);
 
                         Transition(WORK.GOTO_SAFE_POSITION);
                     }
@@ -354,6 +371,7 @@ namespace ProbeTester.Logic
                             Tool.ResetTimeCount(out long record);
                             List<MILServer.PatternMatchResult> res = Matcher.PatternMatch(Image, path);
                             Tool.SaveLogToFile($"Scan Time:{Tool.GetTime(record, "ms")}ms");
+                            
                             var mapping = Calculator.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);  // 當張建圖結果
                             if (mapping.InitialView != null)
                                 MappingDisplayService.Initialize(mapping.InitialView);

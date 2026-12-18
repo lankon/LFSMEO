@@ -49,8 +49,8 @@ namespace ProbeTester.UI
 
             SetHint();
 
-            //if (ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ShowFormName) == 1)
-            //    Tool.ShowFormName(this);
+            if (ApplicationSetting.Get_Int_Recipe<eF_Equipment_Setting>((int)eF_Equipment_Setting.Cmbx_ShowFormName) == 1)
+                Tool.ShowFormName(this);
 
             PnlPartList.Add(Pnl_Part1);
             PnlPartList.Add(Pnl_Part2);
@@ -93,6 +93,18 @@ namespace ProbeTester.UI
             //Btn_OEM_Setting.Enabled = oem;
             //Btn_ParameterSetting.Enabled = eng;
         }
+        private T ShowForm<T>() where T : class
+        {
+            var para_set = ServiceProvider.GetRequiredService<T>();
+            if (para_set is Form form)
+            {
+                Tool.HideElementOnPanel(Scope.MainPanel);
+                Tool.SetForm(Scope.MainPanel, form);
+                form.Show();
+            }
+
+            return para_set;
+        }
         #endregion
 
         private void Btn_PreviousPnlPart_Click(object sender, EventArgs e)
@@ -107,23 +119,12 @@ namespace ProbeTester.UI
 
         private void Btn_OEM_Setting_Click(object sender, EventArgs e)
         {
-            var oem_set = ServiceProvider.GetRequiredService<F_OEM_Setting>();
-
-            Tool.HideElementOnPanel(Scope.MainPanel);
-            Tool.SetForm(Scope.MainPanel, oem_set);
-            oem_set.Show();
+            ShowForm<F_OEM_Setting>();
         }
 
         private void Btn_ParameterSetting_Click(object sender, EventArgs e)
         {
-            //var para_set = ServiceProvider.GetRequiredService<IF_ParameterSetting>();
-
-            //if(para_set is Form form)
-            //{
-            //    Tool.HideElementOnPanel(Scope.MainPanel);
-            //    Tool.SetForm(Scope.MainPanel, form);
-            //    form.Show();
-            //}
+            ShowForm<F_ParameterSetting>();
         }
 
         private void Btn_LogIn_Click(object sender, EventArgs e)

@@ -34,6 +34,7 @@ namespace ProbeTester.Logic
         }
 
         #region parameter
+        private ScanParameter ScanParam;
         private IMachineContext MachineContext;
         private IF_StateControl F_StateControl;
 
@@ -100,10 +101,9 @@ namespace ProbeTester.Logic
             ScanIndex = 0;
             IsScanComplete = false;
 
-            var parameter = Deps.ServiceProvider.GetRequiredService<ScanParameter>();  // 與晶粒換算共用的掃描參數
-            double radius = parameter.ScanRadius;  // 掃描半徑
-            double step_x = parameter.ScanStepX;   // 拍攝間距
-            double step_y = parameter.ScanStepY;   // 換行間距
+            double radius = ScanParam.ScanRadius;  // 掃描半徑
+            double step_x = ScanParam.ScanStepX;   // 拍攝間距
+            double step_y = ScanParam.ScanStepY;   // 換行間距
             int column_count = (int)Math.Ceiling(radius * 2 / step_x);  // 拍攝欄數
             int row_count = (int)Math.Ceiling(radius * 2 / step_y);     // 拍攝列數
             double center_column = (column_count - 1) / 2.0;
@@ -123,7 +123,7 @@ namespace ProbeTester.Logic
                     // 格子內距離圓心最近的點落在圓內或圓周上就保留。
                     if (nearest_x * nearest_x + nearest_y * nearest_y <= radius * radius)
                     {
-                        ScanPositions.Add(new double[] { parameter.CenterX + offset_x, parameter.CenterY + offset_y });
+                        ScanPositions.Add(new double[] { ScanParam.CenterX + offset_x, ScanParam.CenterY + offset_y });
                     }
                 }
             }
@@ -144,6 +144,10 @@ namespace ProbeTester.Logic
             }
 
             SetStatus(TASK_STATUS.CONTINUE);
+        }
+        public void SetScanParam(ScanParameter scanParameter)
+        {
+            ScanParam = scanParameter;
         }
         public override TASK_STATUS Run(TASK_STATUS command = TASK_STATUS.NONE)
         {

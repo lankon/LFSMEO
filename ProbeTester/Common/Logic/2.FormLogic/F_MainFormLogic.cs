@@ -78,6 +78,7 @@ namespace ProbeTester.Logic
         {
             ApplicationSetting.ReadAllRecipe<eF_Equipment_Setting>();
             ApplicationSetting.ReadAllRecipe<eF_Recipe>();
+            ApplicationSetting.ReadAllRecipe<eF_ScanParam>();
             //ApplicationSetting.ReadAllRecipe<eF_ParameterSetting>();
 
             Tool.SaveLogToFile("Load Recipe File");

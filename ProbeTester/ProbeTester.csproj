@@ -139,6 +139,12 @@
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\Base\IF_Form\IF_AxisPosTable.cs" />
+    <Compile Include="Common\UI\F_ParameterSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\F_ParameterSetting.designer.cs">
+      <DependentUpon>F_ParameterSetting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\UI\F_ScanParam.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -256,6 +262,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Common\UI\F_AxisMoveTable.resx">
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UI\F_ParameterSetting.resx">
+      <DependentUpon>F_ParameterSetting.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\F_ScanParam.resx">
       <DependentUpon>F_ScanParam.cs</DependentUpon>
