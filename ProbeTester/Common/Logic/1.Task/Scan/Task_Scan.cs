@@ -280,9 +280,18 @@ namespace ProbeTester.Logic
                         Deps.CCD.SoftTrigger(MachineContext.ScanCCD);
 
                         string path = AppDomain.CurrentDomain.BaseDirectory + $"Setting\\\\Package\\{RecipeName}\\ScanImage.bmp";
-                        Image = Deps.CCD.GetImage(MachineContext.ScanCCD, path);
+                        using (IImageFrame image = Deps.CCD.GetImage(MachineContext.ScanCCD, path))
+                        {
+                            if (image == null)
+                            {
+                                Tool.SaveLogToFile("Scan 初始化取像失敗", level: "ERR");
+                                Transition(WORK.FAIL);
+                                break;
+                            }
 
-                        SetScanParam(Image);
+                            SetScanParam(image);
+                        }
+
                         Calculator.Initialize(WaferMapData, ScanParam);
 
                         Transition(WORK.GOTO_SCAN_POSITION);
