@@ -20,10 +20,17 @@ namespace DeviceCore
     public enum EIOName
     {
         #region Common Input
-
+        SphereUpSensor,
+        SphereDownSensor,
+        
         #endregion
 
         #region Common Output
+        Sphere,
+        SphereUp,
+        SphereDown,
+        CCD_LightSwitch,
+        TowerYellow,
 
         #endregion
 
@@ -37,6 +44,21 @@ namespace DeviceCore
 
         #endregion
 
+
+        #endregion
+
+        #region VFP
+        // Input
+        DustcoverWorkSensor,
+        DustcoverIdleSensor,
+
+        // Output
+        DustCoverWork,
+        DustCoverIdle,
+        ShowerWork,
+        ChamberLock,
+        CCD_Up,
+        CCD_Down,
 
         #endregion
 
@@ -87,8 +109,6 @@ namespace DeviceCore
         #endregion
 
         #region Input
-        SphereUpSensor,
-        SphereDownSensor,
         SphereLeftSensor,
         SphereRightSensor,
         ChuckUpSensor,
@@ -103,7 +123,7 @@ namespace DeviceCore
         CCD_FiducialMaskIdle_Sensor,
         SafePos_Sensor,
         GoToSafePos,
-        Vacuum,
+        
         NestVacuumValue,
         ILLJigVacuumValue,
 
@@ -121,6 +141,7 @@ namespace DeviceCore
         #endregion
 
         #region Output
+        Vacuum,
         SideCCDLightStretch,
         SideCCDLightReStretch,
         UVLightStretch,
@@ -132,8 +153,7 @@ namespace DeviceCore
         GlueCleanStretch,
         GlueCleanReStretch,
 
-        SphereUp,
-        SphereDown,
+        
         Sphere_LR,
         ChuckUp,
         ChuckDown,
