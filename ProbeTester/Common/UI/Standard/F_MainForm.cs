@@ -68,7 +68,7 @@ namespace ProbeTester.UI
 
             //先觸發執行用
             ServiceProvider.GetRequiredService<IBaseMainTask>();
-            //ServiceProvider.GetRequiredService<IF_StatusBox>();
+            ServiceProvider.GetRequiredService<IF_StatusBox>();
         }
         private void CreateDynamicElement()
         {

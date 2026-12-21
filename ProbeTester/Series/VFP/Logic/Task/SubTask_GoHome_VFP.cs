@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
+using Microsoft.Extensions.DependencyInjection;
 
 using ToolFunction;
+using DeviceCore;
 using ProbeTester.Base;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace ProbeTester.Series.VFP.Logic
 {
@@ -32,15 +33,21 @@ namespace ProbeTester.Series.VFP.Logic
         }
 
         #region parameter
+        private int TimeOut = 0;
         private IMachineContext Context;
         private IF_BaseTask SubTask;                  //子流程
         private IF_StateControl F_StateControl;
-        //private F_StateControl TaskForm;
+        private IF_StatusBox StatusBox;
+
         public enum WORK
         {
             NONE,
             INITIAL,
             IDLE,
+
+            CHECK_SPHERE,
+            DOWN_SPHERE,
+            CHECK_SPHERE_DOWN,
 
             GO_HOME_Z,
             WAIT_GO_HOME_Z,
@@ -137,6 +144,7 @@ namespace ProbeTester.Series.VFP.Logic
         }
         private void Preset()
         {
+            StatusBox = Deps.ServiceProvider.GetRequiredService<IF_StatusBox>();
             Context = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
         }
         #endregion
@@ -189,10 +197,60 @@ namespace ProbeTester.Series.VFP.Logic
                 case WORK.INITIAL:
                     {
                         Preset();
-                        Transition(WORK.GO_HOME_XYA);
+                        Transition(WORK.CHECK_SPHERE);
                     }
                     break;
 
+                #region SPHERE
+                case WORK.CHECK_SPHERE:
+                    {
+                        if (Deps.DIOL.GetInputStatus(EIOName.SphereDownSensor))
+                        {
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverWork, true);
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverIdle, false);
+                            Transition(WORK.GO_HOME_Z);
+                        }
+                        else
+                        {
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverWork, false);
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverIdle, true);
+                            Transition(WORK.DOWN_SPHERE);
+                        }
+
+                        TimeOut = Tool.GetCurrentTickCount();
+                    }
+                    break;
+                case WORK.DOWN_SPHERE:
+                    {
+                        if(Deps.DIOL.GetInputStatus(EIOName.DustcoverIdleSensor) == true)
+                        {
+                            Deps.DIOL.SetOutputStatus(EIOName.Sphere, false);
+                            TimeOut = Tool.GetCurrentTickCount();
+                            Transition(WORK.CHECK_SPHERE_DOWN);
+                        }
+                        else if(Tool.CheckTimeOverSec(TimeOut, 3))
+                        {
+                            StatusBox.ShowMessage("Dust Cover Action Fail");
+                            Transition(WORK.ABORT);
+                        }
+                    }
+                    break;
+                case WORK.CHECK_SPHERE_DOWN:
+                    {
+                        if(Deps.DIOL.GetInputStatus(EIOName.SphereDownSensor))
+                        {
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverWork, true);
+                            Deps.DIOL.SetOutputStatus(EIOName.DustCoverIdle, false);
+                            Transition(WORK.GO_HOME_Z);
+                        }
+                        else if (Tool.CheckTimeOverSec(TimeOut, 3))
+                        {
+                            StatusBox.ShowMessage("Sphere Down Action Fail");
+                            Transition(WORK.ABORT);
+                        }
+                    }
+                    break;
+                #endregion
                 #region GO_HOME_Z
                 case WORK.GO_HOME_Z:
                     {
@@ -211,7 +269,6 @@ namespace ProbeTester.Series.VFP.Logic
                     }
                     break;
                 #endregion
-
                 #region GO_HOME_XYA
                 case WORK.GO_HOME_XYA:
                     {

@@ -117,6 +117,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\Base\eElement_Form\eF_ScanParam.cs" />
+    <Compile Include="Common\Base\IF_Form\IF_StatusBox.cs" />
     <Compile Include="Common\Base\MappingModule\IMappingDisplayService.cs" />
     <Compile Include="Common\Base\MappingModule\MappingData.cs" />
     <Compile Include="Common\Base\MappingModule\MappingParameter.cs" />
@@ -158,6 +159,12 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Common\UI\MappingModule\MappingDisplayService.cs" />
+    <Compile Include="Common\UI\Standard\F_StatusBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\Standard\F_StatusBox.designer.cs">
+      <DependentUpon>F_StatusBox.cs</DependentUpon>
+    </Compile>
     <Compile Include="Series\VFP\VFPAssemble.cs" />
     <Compile Include="Series\VFP\UI\F_AxisPosTable_VFP.cs">
       <SubType>Form</SubType>
@@ -268,6 +275,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\F_ScanParam.resx">
       <DependentUpon>F_ScanParam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UI\Standard\F_StatusBox.resx">
+      <DependentUpon>F_StatusBox.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Series\VFP\UI\F_AxisPosTable_VFP.resx">
       <DependentUpon>F_AxisPosTable_VFP.cs</DependentUpon>
