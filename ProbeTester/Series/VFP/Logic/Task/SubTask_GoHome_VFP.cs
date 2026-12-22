@@ -34,6 +34,7 @@ namespace ProbeTester.Series.VFP.Logic
 
         #region parameter
         private int TimeOut = 0;
+        private int Delay = 0;
         private IMachineContext Context;
         private IF_BaseTask SubTask;                  //子流程
         private IF_StateControl F_StateControl;
@@ -226,6 +227,7 @@ namespace ProbeTester.Series.VFP.Logic
                         {
                             Deps.DIOL.SetOutputStatus(EIOName.Sphere, false);
                             TimeOut = Tool.GetCurrentTickCount();
+                            Delay = Tool.GetCurrentTickCount();
                             Transition(WORK.CHECK_SPHERE_DOWN);
                         }
                         else if(Tool.CheckTimeOverSec(TimeOut, 3))
@@ -237,6 +239,9 @@ namespace ProbeTester.Series.VFP.Logic
                     break;
                 case WORK.CHECK_SPHERE_DOWN:
                     {
+                        if (!Tool.CheckTimeOverSec(TimeOut, 1))
+                            break;
+                        
                         if(Deps.DIOL.GetInputStatus(EIOName.SphereDownSensor))
                         {
                             Deps.DIOL.SetOutputStatus(EIOName.DustCoverWork, true);

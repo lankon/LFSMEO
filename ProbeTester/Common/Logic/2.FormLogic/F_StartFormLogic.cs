@@ -42,10 +42,8 @@ namespace ProbeTester.Logic
             {
                 Machine.DIOL.AddIORule(EIOName.Sphere, true, (EIOName.SphereUpSensor, true), (EIOName.SphereDownSensor, false));
                 Machine.DIOL.AddIORule(EIOName.Sphere, false, (EIOName.SphereUpSensor, false), (EIOName.SphereDownSensor, true));
-                Machine.DIOL.AddIORule(EIOName.DustCoverIdle, true, (EIOName.DustcoverIdleSensor, true));
-                Machine.DIOL.AddIORule(EIOName.DustCoverIdle, false, (EIOName.DustcoverIdleSensor, false));
-                Machine.DIOL.AddIORule(EIOName.DustCoverWork, true, (EIOName.DustcoverWorkSensor, true));
-                Machine.DIOL.AddIORule(EIOName.DustCoverWork, false, (EIOName.DustcoverWorkSensor, false));
+                Machine.DIOL.AddIORule(EIOName.DustCoverIdle, true, (EIOName.DustcoverIdleSensor, true), (EIOName.DustcoverWorkSensor, false));
+                Machine.DIOL.AddIORule(EIOName.DustCoverWork, true, (EIOName.DustcoverWorkSensor, true), (EIOName.DustcoverIdleSensor, false));
             }
             else
             {

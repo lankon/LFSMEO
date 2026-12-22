@@ -82,8 +82,8 @@ namespace ProbeTester.UI
             this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel4.Controls.Add(this.Btn_Start, 0, 0);
             this.tableLayoutPanel4.Controls.Add(this.label6, 0, 1);
-            this.tableLayoutPanel4.Controls.Add(this.Btn_Scan, 3, 0);
-            this.tableLayoutPanel4.Controls.Add(this.label5, 3, 1);
+            this.tableLayoutPanel4.Controls.Add(this.Btn_Scan, 1, 0);
+            this.tableLayoutPanel4.Controls.Add(this.label5, 1, 1);
             this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel4.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
@@ -121,14 +121,16 @@ namespace ProbeTester.UI
             // 
             // Btn_Scan
             // 
+            this.Btn_Scan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(217)))), ((int)(((byte)(217)))));
+            this.Btn_Scan.BackgroundImage = global::ProbeTester.Properties.Resources.WaferScan;
             this.Btn_Scan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.Btn_Scan.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Btn_Scan.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.Btn_Scan.Location = new System.Drawing.Point(393, 3);
+            this.Btn_Scan.Location = new System.Drawing.Point(133, 3);
             this.Btn_Scan.Name = "Btn_Scan";
             this.Btn_Scan.Size = new System.Drawing.Size(124, 124);
             this.Btn_Scan.TabIndex = 49;
-            this.Btn_Scan.UseVisualStyleBackColor = true;
+            this.Btn_Scan.UseVisualStyleBackColor = false;
             this.Btn_Scan.Click += new System.EventHandler(this.Btn_Scan_Click);
             // 
             // label5
@@ -137,7 +139,7 @@ namespace ProbeTester.UI
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label5.Location = new System.Drawing.Point(393, 130);
+            this.label5.Location = new System.Drawing.Point(133, 130);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(124, 40);
             this.label5.TabIndex = 50;
@@ -176,9 +178,9 @@ namespace ProbeTester.UI
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(648, 303);
             this.panel4.TabIndex = 6;
-            //
+            // 
             // Btn_ResetMappingZoom
-            //
+            // 
             this.Btn_ResetMappingZoom.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.Btn_ResetMappingZoom.Location = new System.Drawing.Point(8, 8);
             this.Btn_ResetMappingZoom.Name = "Btn_ResetMappingZoom";
