@@ -125,7 +125,7 @@
     <Compile Include="Common\Logic\1.Task\Scan\SubTask_ScanGotoNextPos.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\Task_Scan.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanCalculator.cs" />
-    <Compile Include="Common\Logic\1.Task\Scan\Helper\WaferMapData.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanMapData.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />

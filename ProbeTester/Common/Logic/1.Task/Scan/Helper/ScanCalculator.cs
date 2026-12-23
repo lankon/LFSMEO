@@ -64,7 +64,7 @@ namespace ProbeTester.Logic
     {
         #region parameter
         internal const double OriginTolerancePitch = 0.5;  // 指定原點允許的最大距離，單位 Pitch
-        private WaferMapData WaferMap;           // 整片晶圓的晶粒資料
+        private ScanMapData WaferMap;           // 整片晶圓的晶粒資料
         private ScanParameter Parameter;         // 本次掃描參數
         private bool IsReferenceSet;             // 是否已建立暫時原點
         private double ReferenceX;               // 暫時原點機械 X 座標，單位 mm
@@ -141,7 +141,7 @@ namespace ProbeTester.Logic
         #endregion
 
         #region public function
-        public void Initialize(WaferMapData wafer_map, ScanParameter parameter)
+        public void Initialize(ScanMapData wafer_map, ScanParameter parameter)
         {
             WaferMap = wafer_map;
             Parameter = parameter;

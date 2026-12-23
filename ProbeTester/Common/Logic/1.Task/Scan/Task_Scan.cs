@@ -45,7 +45,7 @@ namespace ProbeTester.Logic
         private MILServer Matcher = new MILServer();
         private ScanCalculator Calculator = new ScanCalculator();       // 晶粒座標換算及補正
         private ScanParameter ScanParam = new ScanParameter();          // 外部設定的掃描參數
-        private WaferMapData WaferMapData;                              // 晶圓資料
+        private ScanMapData ScanMapData;                                // 晶圓資料
         private double CaptureX;                                        // 拍攝當下機械 X 座標，單位 mm
         private double CaptureY;                                        // 拍攝當下機械 Y 座標，單位 mm
         private IMappingDisplayService MappingDisplayService;           // 晶圓顯示服務
@@ -158,7 +158,7 @@ namespace ProbeTester.Logic
             MachineContext = Deps.ServiceProvider.GetRequiredService<IMachineContext>();
             CameraDisplayService = Deps.ServiceProvider.GetRequiredService<ICameraDisplayService>();
             MappingDisplayService = Deps.ServiceProvider.GetRequiredService<IMappingDisplayService>();
-            WaferMapData = Deps.ServiceProvider.GetRequiredService<WaferMapData>();
+            ScanMapData = Deps.ServiceProvider.GetRequiredService<ScanMapData>();
         }
         private void SetSubTask()
         {
@@ -292,7 +292,7 @@ namespace ProbeTester.Logic
                             SetScanParam(image);
                         }
 
-                        Calculator.Initialize(WaferMapData, ScanParam);
+                        Calculator.Initialize(ScanMapData, ScanParam);
 
                         Transition(WORK.GOTO_SCAN_POSITION);
                     }

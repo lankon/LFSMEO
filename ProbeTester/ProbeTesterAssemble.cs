@@ -67,7 +67,7 @@ namespace ProbeTester
             //[Logic]
             //services.AddSingleton<IWriteFile, RGBTesterDataFile>();
             services.AddSingleton<ProbeTesterFunction>();
-            services.AddSingleton<WaferMapData>();
+            services.AddSingleton<ScanMapData>();
             services.AddSingleton<IMappingDisplayService, MappingDisplayService>();
             services.AddSingleton<IMachineContext, MachineContext>();
             services.AddSingleton<IF_RecipeLogic, F_RecipeLogic>();
