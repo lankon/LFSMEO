@@ -233,7 +233,7 @@ namespace DeviceFunction
                                 //if (index > 1)  //測試用
                                     index = 0;
 
-                                string path = AppDomain.CurrentDomain.BaseDirectory + $@"\Setting\Virtual\CCD_LIVE\CCD{ccdIndex}_picture{index}.png";
+                                string path = AppDomain.CurrentDomain.BaseDirectory + $@"\Setting\Virtual\CCD_LIVE\CCD{ccdIndex}_picture{index}.bmp";
                                 if (GetImageDisplay(ccdIndex, path) == false)
                                 {
                                     Tool.SaveLogToFile($"CCD{ccdIndex} Live GET_IMAGE fail", level: "ERR");

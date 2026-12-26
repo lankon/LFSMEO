@@ -24,7 +24,8 @@ namespace ProbeTester.UI
                            ICameraDisplayService cameraDisplayService, IF_CameraButton cameraButton,
                            IFunction_Camera function_Camera, IMachineContext machineContext,
                            IF_AxisPosTable axisPosTable, IBaseMainTask mainTask,
-                           IMappingDisplayService mapping_display_service, F_StartFormLogic startFormLogic)
+                           IMappingDisplayService mapping_display_service, 
+                           F_ScanTeach f_ScanTeach, F_StartFormLogic startFormLogic)
         {
             InitializeComponent();
 
@@ -38,11 +39,13 @@ namespace ProbeTester.UI
             AxisPosTable = axisPosTable;
             MainTask = mainTask;
             MappingDisplayService = mapping_display_service;
+            ScanTeach = f_ScanTeach;
 
             InitialForm();
         }
 
         #region parameter define
+        private F_ScanTeach ScanTeach;
         private F_StartFormLogic StartFormLogic;
         private F_AxisMoveTable AxisTable;
         private IMachineContext MachineContext;
@@ -68,6 +71,9 @@ namespace ProbeTester.UI
             AxisTable = new F_AxisMoveTable(ServiceProvider, Machine.DML, MachineContext);
             Tool.SetForm(Pnl_DockAxisMove, AxisTable);
             AxisTable.Show();
+
+            Tool.SetForm(Pnl_OperateDock, ScanTeach);
+            ScanTeach.Show();
 
             var axis_pos = ServiceProvider.GetRequiredService<IF_AxisPosTable>();
             if (axis_pos is Form form)

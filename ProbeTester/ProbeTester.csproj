@@ -117,15 +117,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\Base\eElement_Form\eF_ScanParam.cs" />
+    <Compile Include="Common\Base\IF_Form\IF_OperationTips.cs" />
+    <Compile Include="Common\Base\IF_Form\IF_ScanTeach.cs" />
     <Compile Include="Common\Base\IF_Form\IF_StatusBox.cs" />
     <Compile Include="Common\Base\MappingModule\IMappingDisplayService.cs" />
     <Compile Include="Common\Base\MappingModule\MappingData.cs" />
     <Compile Include="Common\Base\MappingModule\MappingParameter.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanParameter.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\SubTask_GotoScanPos_FixCircle.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\SubTask_ScanGotoNextPos.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\Task_Scan.cs" />
-    <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanCalculator.cs" />
+    <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanMapBuilder.cs" />
     <Compile Include="Common\Logic\1.Task\Scan\Helper\ScanMapData.cs" />
+    <Compile Include="Common\Logic\1.Task\Task_Teach.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Probing.cs" />
     <Compile Include="Common\Logic\1.Task\Task_Load.cs" />
     <Compile Include="Common\Logic\ImageMethod\MILServer.cs" />
@@ -133,6 +137,12 @@
     <Compile Include="Common\Logic\MappingModule\MappingColor.cs" />
     <Compile Include="Common\Logic\MappingModule\MappingExport.cs" />
     <Compile Include="Common\Logic\MappingModule\MappingFile.cs" />
+    <Compile Include="Common\UI\F_ScanTeach.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\F_ScanTeach.designer.cs">
+      <DependentUpon>F_ScanTeach.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\UI\F_AxisMoveTable.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -159,6 +169,12 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Common\UI\MappingModule\MappingDisplayService.cs" />
+    <Compile Include="Common\UI\Standard\F_OperationTips.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UI\Standard\F_OperationTips.designer.cs">
+      <DependentUpon>F_OperationTips.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\UI\Standard\F_StatusBox.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -267,6 +283,9 @@
     <Compile Include="Series\VFP\Logic\Task\SubTask_GoHome_VFP.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Common\UI\F_ScanTeach.resx">
+      <DependentUpon>F_ScanTeach.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\F_AxisMoveTable.resx">
       <DependentUpon>F_AxisMoveTable.cs</DependentUpon>
     </EmbeddedResource>
@@ -275,6 +294,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\F_ScanParam.resx">
       <DependentUpon>F_ScanParam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UI\Standard\F_OperationTips.resx">
+      <DependentUpon>F_OperationTips.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\UI\Standard\F_StatusBox.resx">
       <DependentUpon>F_StatusBox.cs</DependentUpon>
@@ -352,6 +374,7 @@
     <Content Include="Dirty\Function\Matrox.MatroxImagingLibrary.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Common\UI\Engineer\" />
     <Folder Include="Series\VFP\Base\IF_Form\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

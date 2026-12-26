@@ -45,6 +45,8 @@ namespace ProbeTester
             services.AddSingleton<F_DataCalculate>();
             //services.AddSingleton<F_DAQ_SamplingTest>();
             services.AddSingleton<IF_StatusBox, F_StatusBox>();
+            services.AddSingleton<F_ScanTeach>();
+            services.AddSingleton<IF_ScanTeach>(sp => sp.GetRequiredService<F_ScanTeach>());
             //services.AddSingleton<IF_ProgressBar, F_ProgressBar>();
             //services.AddSingleton<F_DAQ_Chart>();
 
@@ -56,6 +58,7 @@ namespace ProbeTester
             services.AddTransient<F_ParameterSetting>();
             services.AddTransient<IF_Recipe, F_Recipe>();
             //services.AddSingleton<IF_ParameterSetting, F_ParameterSetting>();
+            services.AddTransient<IF_OperationTips, F_OperationTips>();
             services.AddTransient<IF_StateControl, F_StateControl>();   //一個Thread會有獨立的一個StateControl
 
             //[Form Logic]

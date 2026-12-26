@@ -43,7 +43,7 @@ namespace ProbeTester.Logic
         #region parameter
         private string RecipeName = ApplicationSetting.Get_String_Recipe<eF_Recipe>((int)eF_Recipe.TxtBx_RecipeName);
         private MILServer Matcher = new MILServer();
-        private ScanCalculator Calculator = new ScanCalculator();       // 晶粒座標換算及補正
+        private ScanMapBuilder ScanMapBuilder = new ScanMapBuilder();   // 晶粒座標換算及補正
         private ScanParameter ScanParam = new ScanParameter();          // 外部設定的掃描參數
         private ScanMapData ScanMapData;                                // 晶圓資料
         private double CaptureX;                                        // 拍攝當下機械 X 座標，單位 mm
@@ -292,7 +292,7 @@ namespace ProbeTester.Logic
                             SetScanParam(image);
                         }
 
-                        Calculator.Initialize(ScanMapData, ScanParam);
+                        ScanMapBuilder.Initialize(ScanMapData, ScanParam);
 
                         Transition(WORK.GOTO_SCAN_POSITION);
                     }
@@ -378,9 +378,10 @@ namespace ProbeTester.Logic
                             List<MILServer.PatternMatchResult> res = Matcher.PatternMatch(Image, path);
                             Tool.SaveLogToFile($"Scan Time:{Tool.GetTime(record, "ms")}ms");
                             
-                            var mapping = Calculator.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);  // 當張建圖結果
+                            var mapping = ScanMapBuilder.CreateMapping(res, CaptureX, CaptureY, Image.Width, Image.Height);  // 當張建圖結果
                             if (mapping.InitialView != null)
                                 MappingDisplayService.Initialize(mapping.InitialView);
+                            
                             MappingDisplayService.AddDies(mapping.NewDies);
                             
                             Transition(WORK.GOTO_SCAN_POSITION);
@@ -401,9 +402,12 @@ namespace ProbeTester.Logic
                 case WORK.RESET_MAPPING_ORIGIN:
                     {
                         SetSubTaskProcessing(false);
-                        if (!Calculator.TryResetOrigin(out Point origin))
+                        if (!ScanMapBuilder.TryResetOrigin(out Point origin))
                         {
-                            Tool.SaveLogToFile($"{TaskName} 指定原點 ({ScanParam.OriginX}, {ScanParam.OriginY}) mm 的 {ScanCalculator.OriginTolerancePitch} Pitch 範圍內未找到晶粒。", level: "ERR");
+                            string reason = ScanMapData.Count == 0
+                                ? "整片掃描未找到晶粒"
+                                : $"無法由指定座標 ({ScanParam.OriginX}, {ScanParam.OriginY}) mm 及 Pitch ({ScanParam.PitchX}, {ScanParam.PitchY}) mm 推算原點索引";
+                            Tool.SaveLogToFile($"{TaskName} 重設 Mapping 原點失敗，{reason}。", level: "ERR");
                             Transition(WORK.FAIL);
                             break;
                         }

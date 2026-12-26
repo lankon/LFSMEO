@@ -76,6 +76,10 @@ namespace ProbeTester.UI
             this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.TxtBx_DiePitch_Y = new System.Windows.Forms.TextBox();
+            this.label25 = new System.Windows.Forms.Label();
+            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.label26 = new System.Windows.Forms.Label();
+            this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
@@ -281,50 +285,56 @@ namespace ProbeTester.UI
             this.tableLayoutPanel3.ColumnCount = 2;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 296F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 23F));
-            this.tableLayoutPanel3.Controls.Add(this.textBox11, 1, 11);
-            this.tableLayoutPanel3.Controls.Add(this.TxtBx_OriginMatch_Y, 1, 10);
-            this.tableLayoutPanel3.Controls.Add(this.TxtBx_OriginMatch_X, 1, 9);
-            this.tableLayoutPanel3.Controls.Add(this.textBox8, 1, 8);
-            this.tableLayoutPanel3.Controls.Add(this.textBox7, 1, 7);
-            this.tableLayoutPanel3.Controls.Add(this.label16, 0, 7);
-            this.tableLayoutPanel3.Controls.Add(this.textBox6, 1, 1);
-            this.tableLayoutPanel3.Controls.Add(this.label15, 0, 6);
-            this.tableLayoutPanel3.Controls.Add(this.textBox5, 1, 5);
-            this.tableLayoutPanel3.Controls.Add(this.textBox4, 1, 4);
-            this.tableLayoutPanel3.Controls.Add(this.textBox2, 1, 3);
-            this.tableLayoutPanel3.Controls.Add(this.label12, 0, 3);
-            this.tableLayoutPanel3.Controls.Add(this.label6, 0, 2);
-            this.tableLayoutPanel3.Controls.Add(this.label10, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.comboBox3, 1, 8);
+            this.tableLayoutPanel3.Controls.Add(this.label26, 0, 8);
+            this.tableLayoutPanel3.Controls.Add(this.label25, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.textBox11, 1, 13);
+            this.tableLayoutPanel3.Controls.Add(this.TxtBx_OriginMatch_Y, 1, 12);
+            this.tableLayoutPanel3.Controls.Add(this.TxtBx_OriginMatch_X, 1, 11);
+            this.tableLayoutPanel3.Controls.Add(this.textBox8, 1, 10);
+            this.tableLayoutPanel3.Controls.Add(this.textBox7, 1, 9);
+            this.tableLayoutPanel3.Controls.Add(this.label16, 0, 9);
+            this.tableLayoutPanel3.Controls.Add(this.textBox6, 1, 2);
+            this.tableLayoutPanel3.Controls.Add(this.label15, 0, 7);
+            this.tableLayoutPanel3.Controls.Add(this.textBox5, 1, 6);
+            this.tableLayoutPanel3.Controls.Add(this.textBox4, 1, 5);
+            this.tableLayoutPanel3.Controls.Add(this.textBox2, 1, 4);
+            this.tableLayoutPanel3.Controls.Add(this.label12, 0, 4);
+            this.tableLayoutPanel3.Controls.Add(this.label6, 0, 3);
+            this.tableLayoutPanel3.Controls.Add(this.label10, 0, 2);
             this.tableLayoutPanel3.Controls.Add(this.label11, 0, 0);
-            this.tableLayoutPanel3.Controls.Add(this.textBox1, 1, 2);
-            this.tableLayoutPanel3.Controls.Add(this.label13, 0, 4);
-            this.tableLayoutPanel3.Controls.Add(this.label14, 0, 5);
-            this.tableLayoutPanel3.Controls.Add(this.label18, 0, 9);
-            this.tableLayoutPanel3.Controls.Add(this.label17, 0, 8);
-            this.tableLayoutPanel3.Controls.Add(this.label19, 0, 10);
-            this.tableLayoutPanel3.Controls.Add(this.label20, 0, 11);
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(12, 312);
+            this.tableLayoutPanel3.Controls.Add(this.textBox1, 1, 3);
+            this.tableLayoutPanel3.Controls.Add(this.label13, 0, 5);
+            this.tableLayoutPanel3.Controls.Add(this.label14, 0, 6);
+            this.tableLayoutPanel3.Controls.Add(this.label18, 0, 11);
+            this.tableLayoutPanel3.Controls.Add(this.label17, 0, 10);
+            this.tableLayoutPanel3.Controls.Add(this.label19, 0, 12);
+            this.tableLayoutPanel3.Controls.Add(this.label20, 0, 13);
+            this.tableLayoutPanel3.Controls.Add(this.comboBox2, 1, 1);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(12, 272);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 12;
+            this.tableLayoutPanel3.RowCount = 14;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(440, 435);
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(440, 513);
             this.tableLayoutPanel3.TabIndex = 13;
             // 
             // textBox11
             // 
             this.textBox11.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox11.Location = new System.Drawing.Point(305, 400);
+            this.textBox11.Location = new System.Drawing.Point(305, 476);
             this.textBox11.Name = "textBox11";
             this.textBox11.Size = new System.Drawing.Size(129, 29);
             this.textBox11.TabIndex = 33;
@@ -332,7 +342,7 @@ namespace ProbeTester.UI
             // TxtBx_OriginMatch_Y
             // 
             this.TxtBx_OriginMatch_Y.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.TxtBx_OriginMatch_Y.Location = new System.Drawing.Point(305, 362);
+            this.TxtBx_OriginMatch_Y.Location = new System.Drawing.Point(305, 438);
             this.TxtBx_OriginMatch_Y.Name = "TxtBx_OriginMatch_Y";
             this.TxtBx_OriginMatch_Y.Size = new System.Drawing.Size(129, 29);
             this.TxtBx_OriginMatch_Y.TabIndex = 32;
@@ -340,7 +350,7 @@ namespace ProbeTester.UI
             // TxtBx_OriginMatch_X
             // 
             this.TxtBx_OriginMatch_X.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.TxtBx_OriginMatch_X.Location = new System.Drawing.Point(305, 324);
+            this.TxtBx_OriginMatch_X.Location = new System.Drawing.Point(305, 400);
             this.TxtBx_OriginMatch_X.Name = "TxtBx_OriginMatch_X";
             this.TxtBx_OriginMatch_X.Size = new System.Drawing.Size(129, 29);
             this.TxtBx_OriginMatch_X.TabIndex = 31;
@@ -348,7 +358,7 @@ namespace ProbeTester.UI
             // textBox8
             // 
             this.textBox8.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox8.Location = new System.Drawing.Point(305, 286);
+            this.textBox8.Location = new System.Drawing.Point(305, 362);
             this.textBox8.Name = "textBox8";
             this.textBox8.Size = new System.Drawing.Size(129, 29);
             this.textBox8.TabIndex = 30;
@@ -356,7 +366,7 @@ namespace ProbeTester.UI
             // textBox7
             // 
             this.textBox7.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox7.Location = new System.Drawing.Point(305, 248);
+            this.textBox7.Location = new System.Drawing.Point(305, 324);
             this.textBox7.Name = "textBox7";
             this.textBox7.Size = new System.Drawing.Size(129, 29);
             this.textBox7.TabIndex = 29;
@@ -364,7 +374,7 @@ namespace ProbeTester.UI
             // label16
             // 
             this.label16.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label16.Location = new System.Drawing.Point(6, 245);
+            this.label16.Location = new System.Drawing.Point(6, 321);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(289, 35);
             this.label16.TabIndex = 24;
@@ -374,7 +384,7 @@ namespace ProbeTester.UI
             // textBox6
             // 
             this.textBox6.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox6.Location = new System.Drawing.Point(305, 32);
+            this.textBox6.Location = new System.Drawing.Point(305, 70);
             this.textBox6.Name = "textBox6";
             this.textBox6.Size = new System.Drawing.Size(129, 29);
             this.textBox6.TabIndex = 23;
@@ -384,7 +394,7 @@ namespace ProbeTester.UI
             this.label15.BackColor = System.Drawing.SystemColors.ActiveBorder;
             this.tableLayoutPanel3.SetColumnSpan(this.label15, 2);
             this.label15.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label15.Location = new System.Drawing.Point(6, 219);
+            this.label15.Location = new System.Drawing.Point(6, 257);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(428, 23);
             this.label15.TabIndex = 22;
@@ -394,7 +404,7 @@ namespace ProbeTester.UI
             // textBox5
             // 
             this.textBox5.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox5.Location = new System.Drawing.Point(305, 184);
+            this.textBox5.Location = new System.Drawing.Point(305, 222);
             this.textBox5.Name = "textBox5";
             this.textBox5.Size = new System.Drawing.Size(129, 29);
             this.textBox5.TabIndex = 21;
@@ -402,7 +412,7 @@ namespace ProbeTester.UI
             // textBox4
             // 
             this.textBox4.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox4.Location = new System.Drawing.Point(305, 146);
+            this.textBox4.Location = new System.Drawing.Point(305, 184);
             this.textBox4.Name = "textBox4";
             this.textBox4.Size = new System.Drawing.Size(129, 29);
             this.textBox4.TabIndex = 20;
@@ -410,7 +420,7 @@ namespace ProbeTester.UI
             // textBox2
             // 
             this.textBox2.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox2.Location = new System.Drawing.Point(305, 108);
+            this.textBox2.Location = new System.Drawing.Point(305, 146);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(129, 29);
             this.textBox2.TabIndex = 19;
@@ -418,7 +428,7 @@ namespace ProbeTester.UI
             // label12
             // 
             this.label12.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label12.Location = new System.Drawing.Point(6, 105);
+            this.label12.Location = new System.Drawing.Point(6, 143);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(289, 35);
             this.label12.TabIndex = 16;
@@ -428,7 +438,7 @@ namespace ProbeTester.UI
             // label6
             // 
             this.label6.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label6.Location = new System.Drawing.Point(6, 67);
+            this.label6.Location = new System.Drawing.Point(6, 105);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(289, 35);
             this.label6.TabIndex = 13;
@@ -438,7 +448,7 @@ namespace ProbeTester.UI
             // label10
             // 
             this.label10.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label10.Location = new System.Drawing.Point(6, 29);
+            this.label10.Location = new System.Drawing.Point(6, 67);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(289, 35);
             this.label10.TabIndex = 10;
@@ -460,7 +470,7 @@ namespace ProbeTester.UI
             // textBox1
             // 
             this.textBox1.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox1.Location = new System.Drawing.Point(305, 70);
+            this.textBox1.Location = new System.Drawing.Point(305, 108);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(129, 29);
             this.textBox1.TabIndex = 15;
@@ -468,7 +478,7 @@ namespace ProbeTester.UI
             // label13
             // 
             this.label13.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label13.Location = new System.Drawing.Point(6, 143);
+            this.label13.Location = new System.Drawing.Point(6, 181);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(289, 35);
             this.label13.TabIndex = 17;
@@ -478,7 +488,7 @@ namespace ProbeTester.UI
             // label14
             // 
             this.label14.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label14.Location = new System.Drawing.Point(6, 181);
+            this.label14.Location = new System.Drawing.Point(6, 219);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(289, 35);
             this.label14.TabIndex = 18;
@@ -488,7 +498,7 @@ namespace ProbeTester.UI
             // label18
             // 
             this.label18.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label18.Location = new System.Drawing.Point(6, 321);
+            this.label18.Location = new System.Drawing.Point(6, 397);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(289, 35);
             this.label18.TabIndex = 26;
@@ -498,7 +508,7 @@ namespace ProbeTester.UI
             // label17
             // 
             this.label17.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label17.Location = new System.Drawing.Point(6, 283);
+            this.label17.Location = new System.Drawing.Point(6, 359);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(289, 35);
             this.label17.TabIndex = 25;
@@ -508,7 +518,7 @@ namespace ProbeTester.UI
             // label19
             // 
             this.label19.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label19.Location = new System.Drawing.Point(6, 359);
+            this.label19.Location = new System.Drawing.Point(6, 435);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(289, 35);
             this.label19.TabIndex = 27;
@@ -518,7 +528,7 @@ namespace ProbeTester.UI
             // label20
             // 
             this.label20.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label20.Location = new System.Drawing.Point(6, 397);
+            this.label20.Location = new System.Drawing.Point(6, 473);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(289, 35);
             this.label20.TabIndex = 28;
@@ -615,6 +625,50 @@ namespace ProbeTester.UI
             this.TxtBx_DiePitch_Y.Size = new System.Drawing.Size(129, 29);
             this.TxtBx_DiePitch_Y.TabIndex = 15;
             // 
+            // label25
+            // 
+            this.label25.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label25.Location = new System.Drawing.Point(6, 29);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(289, 35);
+            this.label25.TabIndex = 34;
+            this.label25.Text = "Use Alignment Key";
+            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // comboBox2
+            // 
+            this.comboBox2.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.comboBox2.FormattingEnabled = true;
+            this.comboBox2.Items.AddRange(new object[] {
+            "PASS",
+            "USE"});
+            this.comboBox2.Location = new System.Drawing.Point(305, 32);
+            this.comboBox2.Name = "comboBox2";
+            this.comboBox2.Size = new System.Drawing.Size(129, 28);
+            this.comboBox2.TabIndex = 35;
+            // 
+            // label26
+            // 
+            this.label26.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label26.Location = new System.Drawing.Point(6, 283);
+            this.label26.Name = "label26";
+            this.label26.Size = new System.Drawing.Size(289, 35);
+            this.label26.TabIndex = 36;
+            this.label26.Text = "Set Method";
+            this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // comboBox3
+            // 
+            this.comboBox3.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.comboBox3.FormattingEnabled = true;
+            this.comboBox3.Items.AddRange(new object[] {
+            "Manual",
+            "Auto"});
+            this.comboBox3.Location = new System.Drawing.Point(305, 286);
+            this.comboBox3.Name = "comboBox3";
+            this.comboBox3.Size = new System.Drawing.Size(129, 28);
+            this.comboBox3.TabIndex = 37;
+            // 
             // F_ScanParam
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -689,5 +743,9 @@ namespace ProbeTester.UI
         private System.Windows.Forms.TextBox TxtBx_DiePitch_Y;
         private System.Windows.Forms.TextBox TxtBx_DieMatchScore;
         private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox comboBox3;
+        private System.Windows.Forms.Label label26;
     }
 }

@@ -39,7 +39,7 @@ namespace ProbeTester.UI
             this.label5 = new System.Windows.Forms.Label();
             this.Pnl_CurAxisPosDock = new System.Windows.Forms.Panel();
             this.Pnl_MappingDock = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.Pnl_OperateDock = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.Btn_ResetMappingZoom = new System.Windows.Forms.Button();
             this.Pnl_DockAxisMove = new System.Windows.Forms.Panel();
@@ -162,13 +162,13 @@ namespace ProbeTester.UI
             this.Pnl_MappingDock.Size = new System.Drawing.Size(650, 650);
             this.Pnl_MappingDock.TabIndex = 4;
             // 
-            // panel2
+            // Pnl_OperateDock
             // 
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Location = new System.Drawing.Point(931, 3);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(306, 728);
-            this.panel2.TabIndex = 5;
+            this.Pnl_OperateDock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Pnl_OperateDock.Location = new System.Drawing.Point(931, 3);
+            this.Pnl_OperateDock.Name = "Pnl_OperateDock";
+            this.Pnl_OperateDock.Size = new System.Drawing.Size(306, 728);
+            this.Pnl_OperateDock.TabIndex = 5;
             // 
             // panel4
             // 
@@ -205,7 +205,7 @@ namespace ProbeTester.UI
             this.ClientSize = new System.Drawing.Size(1896, 967);
             this.Controls.Add(this.Pnl_DockAxisMove);
             this.Controls.Add(this.panel4);
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.Pnl_OperateDock);
             this.Controls.Add(this.Pnl_MappingDock);
             this.Controls.Add(this.Pnl_CurAxisPosDock);
             this.Controls.Add(this.Pnl_MainButton);
@@ -230,7 +230,7 @@ namespace ProbeTester.UI
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel Pnl_MappingDock;
-        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel Pnl_OperateDock;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button Btn_ResetMappingZoom;
         private System.Windows.Forms.Button Btn_Scan;

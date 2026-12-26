@@ -8,62 +8,11 @@ using ProbeTester.Base.MappingModule;
 namespace ProbeTester.Logic
 {
     /// <summary>
-    /// 由外部在掃描前設定的掃描參數。
-    /// </summary>
-    public class ScanParameter
-    {
-        public double CenterX { get; set; }         // 晶圓中心機械 X 座標，單位 mm
-        public double CenterY { get; set; }         // 晶圓中心機械 Y 座標，單位 mm
-        public double ScanRadius { get; set; }      // 掃描半徑，單位 mm
-        public int ImageWidth { get; set; }         // 原始影像寬度，單位 Pixel
-        public int ImageHeight { get; set; }        // 原始影像高度，單位 Pixel
-        public double ScanStepX                     // X 拍攝間距，單位 mm
-        {
-            get
-            {
-                if (ImageWidth <= 0 || !(PixelSizeX > 0) || !(PitchX > 0))
-                    throw new InvalidOperationException("ImageWidth、PixelSizeX 及 PitchX 必須為正數。");
-
-                // 消除整除時的浮點誤差，再保留一個完整 Pitch 作為重疊範圍。
-                double count = Math.Floor(Math.Round(ImageWidth * PixelSizeX / PitchX, 12));
-                if (count < 2 || double.IsInfinity(count) || double.IsNaN(count))
-                    throw new InvalidOperationException("X 軸視野至少需要容納 2 個 Pitch。");
-
-                return (count - 1) * PitchX;
-            }
-        }
-        public double ScanStepY                     // Y 換行間距，單位 mm
-        {
-            get
-            {
-                if (ImageHeight <= 0 || !(PixelSizeY > 0) || !(PitchY > 0))
-                    throw new InvalidOperationException("ImageHeight、PixelSizeY 及 PitchY 必須為正數。");
-
-                // 消除整除時的浮點誤差，再保留一個完整 Pitch 作為重疊範圍。
-                double count = Math.Floor(Math.Round(ImageHeight * PixelSizeY / PitchY, 12));
-                if (count < 2 || double.IsInfinity(count) || double.IsNaN(count))
-                    throw new InvalidOperationException("Y 軸視野至少需要容納 2 個 Pitch。");
-
-                return (count - 1) * PitchY;
-            }
-        }
-        public double OriginX { get; set; }         // 手動指定原點機械 X 座標，單位 mm
-        public double OriginY { get; set; }         // 手動指定原點機械 Y 座標，單位 mm
-        public double PitchX { get; set; }          // 晶粒 X 中心間距，單位 mm
-        public double PitchY { get; set; }          // 晶粒 Y 中心間距，單位 mm
-        public double PixelSizeX { get; set; }      // 影像 X 每個 Pixel 對應的 mm
-        public double PixelSizeY { get; set; }      // 影像 Y 每個 Pixel 對應的 mm
-        public int DirectionX { get; set; } = 1;    // 影像與機械 X 同向為 1，反向為 -1
-        public int DirectionY { get; set; } = 1;    // 影像與機械 Y 同向為 1，反向為 -1
-    }
-
-    /// <summary>
     /// 逐張換算晶粒機械座標，依固定間距及影像偏差建立 Mapping。
     /// </summary>
-    public class ScanCalculator
+    public class ScanMapBuilder
     {
         #region parameter
-        internal const double OriginTolerancePitch = 0.5;  // 指定原點允許的最大距離，單位 Pitch
         private ScanMapData WaferMap;           // 整片晶圓的晶粒資料
         private ScanParameter Parameter;         // 本次掃描參數
         private bool IsReferenceSet;             // 是否已建立暫時原點
@@ -91,7 +40,6 @@ namespace ProbeTester.Logic
             double[] error_x = new double[positions.Count];  // 各晶粒 X 偏差
             double[] error_y = new double[positions.Count];  // 各晶粒 Y 偏差
 
-            // 同一張影像先用相同的補正量推算全部晶粒。
             for (int i = 0; i < positions.Count; i++)
             {
                 var position = positions[i];                                      // 晶粒實際位置
@@ -138,6 +86,42 @@ namespace ProbeTester.Logic
                 new_dies.Add(new Point(map.X, map.Y));
             }
         }
+        private DieData FindNearestDie()
+        {
+            DieData nearest = null;
+            double min_distance = double.PositiveInfinity;
+            foreach (var die in WaferMap.GetAllDies())
+            {
+                double dx = die.MachineX - Parameter.OriginX;
+                double dy = die.MachineY - Parameter.OriginY;
+                double distance = dx * dx + dy * dy;
+                if (distance < min_distance)
+                {
+                    min_distance = distance;
+                    nearest = die;
+                }
+            }
+            return nearest;
+        }
+        private bool TryGetOriginMapPosition(DieData nearest, out Point origin)
+        {
+            origin = Point.Empty;
+            double pitch_x = Parameter.PitchX;
+            double pitch_y = Parameter.PitchY;
+            if (!(pitch_x > 0) || !(pitch_y > 0) || double.IsInfinity(pitch_x) || double.IsInfinity(pitch_y))
+                return false;
+
+            // 從最近晶粒的索引推算指定位置相隔幾格，允許原點缺晶或位於掃描範圍外。
+            double offset_x = Math.Round((Parameter.OriginX - nearest.MachineX) / pitch_x);
+            double offset_y = Math.Round((Parameter.OriginY - nearest.MachineY) / pitch_y);
+            double map_x = nearest.MapX + offset_x;
+            double map_y = nearest.MapY + offset_y;
+            if (map_x < int.MinValue || map_x > int.MaxValue || map_y < int.MinValue || map_y > int.MaxValue)
+                return false;
+
+            origin = new Point((int)map_x, (int)map_y);
+            return true;
+        }
         #endregion
 
         #region public function
@@ -152,11 +136,13 @@ namespace ProbeTester.Logic
         }
         public (List<Point> NewDies, MappingViewParameter InitialView) CreateMapping(List<MILServer.PatternMatchResult> results, double capture_x, double capture_y, int image_width, int image_height)
         {
-            MappingViewParameter initial_view = null;  // 僅第一張有效影像建立顯示範圍
-            var new_dies = new List<Point>();          // 當張新增的晶粒索引
+            MappingViewParameter initial_view = null;   // 僅第一張有效影像建立顯示範圍
+            List<Point> new_dies = new List<Point>();   // 當張新增的晶粒索引
+            
             if (results.Count == 0)
                 return (new_dies, initial_view);
 
+            // 影像座標轉換成機械座標
             var positions = new List<(double X, double Y, double Distance)>(results.Count);  // 當張晶粒位置及距離
             foreach (var result in results)
             {
@@ -168,6 +154,7 @@ namespace ProbeTester.Logic
                 positions.Add((machine_x, machine_y, distance));
             }
 
+            // 建立參考點
             if (!IsReferenceSet)
             {
                 var reference = positions.OrderBy(p => p.Distance).First();  // 第一張有效影像中最靠近中心的晶粒
@@ -178,45 +165,21 @@ namespace ProbeTester.Logic
             }
 
             CalculateOffset(positions);
+            
             foreach (var position in positions)
             {
                 AddDie(position.X, position.Y, position.Distance, new_dies);
             }
+            
             return (new_dies, initial_view);
         }
         public bool TryResetOrigin(out Point origin)
         {
             origin = Point.Empty;
-            double pitch_x = Parameter.PitchX;
-            double pitch_y = Parameter.PitchY;
-            if (!(pitch_x > 0) || !(pitch_y > 0) || double.IsInfinity(pitch_x) || double.IsInfinity(pitch_y))
+            DieData nearest = FindNearestDie();
+            if (nearest == null || !TryGetOriginMapPosition(nearest, out origin))
                 return false;
 
-            DieData nearest = null;
-            double min_distance = double.MaxValue;  // 範圍內最短的機械距離平方
-            foreach (var die in WaferMap.GetAllDies())
-            {
-                double dx = die.MachineX - Parameter.OriginX;
-                double dy = die.MachineY - Parameter.OriginY;
-                double distance = dx * dx + dy * dy;
-                if (distance >= min_distance)
-                    continue;
-
-                // 分別換算成各軸的 Pitch，合併判斷距離並消除邊界浮點誤差。
-                double pitch_dx = dx / pitch_x;
-                double pitch_dy = dy / pitch_y;
-                double pitch_distance_squared = pitch_dx * pitch_dx + pitch_dy * pitch_dy;
-                if (Math.Round(pitch_distance_squared, 12) <= OriginTolerancePitch * OriginTolerancePitch)
-                {
-                    min_distance = distance;
-                    nearest = die;
-                }
-            }
-
-            if (nearest == null)
-                return false;
-
-            origin = new Point(nearest.MapX, nearest.MapY);
             if (!origin.IsEmpty)
                 WaferMap.ResetUV(origin.X, origin.Y);
             return true;
